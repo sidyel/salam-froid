@@ -7,7 +7,7 @@ import { ParametresSiteService } from '../../noyau/donnees/parametres-site.servi
  * Logo du site, lien vers l'accueil.
  * - Logo envoyé dans l'admin (`ParametresSite.logoUrl`, ou `logoSombreUrl` sur fond sombre) : affiché par
  *   `<img src>` uniquement (un SVG ne s'exécute jamais ainsi : ADR 0005 §5).
- * - Sinon, logo texte provisoire : le nom en Space Grotesk, précédé d'un petit carré bleu.
+ * - Sinon, logo texte provisoire : le nom en police de titre, précédé d'un petit carré bordeaux.
  */
 @Component({
   selector: 'bi-logo',

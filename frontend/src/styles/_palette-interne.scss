@@ -1,0 +1,32 @@
+// =====================================================================
+// Palette d'origine « Graphite & Bleu », conservée pour l'interface interne (administration, connexion de l'équipe,
+// espace technicien). Salam Froid change les couleurs et la disposition des pages CLIENTES seulement : ces écrans
+// restent tels qu'ils étaient. On ne redéfinit que les jetons qui ont changé ; les gris sont communs.
+// =====================================================================
+
+@mixin palette-interne {
+  --couleur-accent: #1e6fd9; // 4,85:1 avec du blanc
+  --couleur-accent-survol: #1f5fbf;
+  --couleur-accent-leger: #eaf2fd;
+  --couleur-accent-decor: #3b82f6;
+  --couleur-note: #3b82f6;
+  --couleur-focus: #1e6fd9;
+  --couleur-promo: #dc2626;
+  --couleur-promo-fonce: #b91c1c;
+  --couleur-promo-fond: #fdeeee;
+  --couleur-danger: #dc2626;
+  --couleur-danger-survol: #b91c1c;
+  --couleur-danger-leger: #fdeeee;
+  --couleur-danger-fonce: #b91c1c;
+  --couleur-reconditionne: #86198f;
+  --couleur-reconditionne-fond: #fbeffc;
+  --police-titre: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+
+// Racines des écrans internes (sélecteurs des composants de tête) : les variables se transmettent à tous leurs enfants.
+bi-cadre-admin,
+bi-connexion-equipe,
+bi-invitation,
+bi-espace-technicien {
+  @include palette-interne;
+}

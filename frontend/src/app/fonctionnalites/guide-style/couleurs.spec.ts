@@ -4,7 +4,7 @@ import { COULEURS, PAIRES } from './couleurs';
 describe('contrastes des couleurs du site', () => {
   it('calcule le contraste WCAG', () => {
     expect(contraste('#000000', '#FFFFFF')).toBeCloseTo(21, 5);
-    expect(formaterContraste(contraste(COULEURS.surface, COULEURS.accent))).toBe('4,85:1');
+    expect(formaterContraste(contraste(COULEURS.surface, COULEURS.accent))).toBe('10,04:1');
   });
 
   for (const paire of PAIRES) {
@@ -13,7 +13,13 @@ describe('contrastes des couleurs du site', () => {
     });
   }
 
-  it("n'autorise pas l'accent clair en texte sur son fond léger (d'où l'accent foncé à cet endroit)", () => {
-    expect(contraste(COULEURS.accent, COULEURS.accentLeger)).toBeLessThan(4.5);
+  it("le bordeaux est trop sombre pour du texte sur un fond sombre (d'où le liseré blanc du focus)", () => {
+    expect(contraste(COULEURS.accent, COULEURS.sombre)).toBeLessThan(3);
+    expect(contraste(COULEURS.surface, COULEURS.sombre)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('distingue la promotion (vermillon) du bordeaux d’action et du rouge de danger', () => {
+    expect(COULEURS.promo).not.toBe(COULEURS.danger);
+    expect(COULEURS.promo).not.toBe(COULEURS.accent);
   });
 });
