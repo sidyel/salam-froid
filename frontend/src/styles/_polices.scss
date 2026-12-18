@@ -33,7 +33,8 @@ $plage-latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02F
 }
 
 @include police('Inter', 'inter', 100 900);
-@include police('Space Grotesk', 'space-grotesk', 300 700);
+@include police('Space Grotesk', 'space-grotesk', 300 700); // admin et espace technicien
+@include police('Bricolage Grotesque', 'bricolage-grotesque', 200 800); // titres du site public (Salam Froid)
 @include police('JetBrains Mono', 'jetbrains-mono', 100 800);
 
 // Police de repli ajustée aux dimensions d'Inter : limite le décalage de mise en page (CLS)

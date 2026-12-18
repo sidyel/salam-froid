@@ -1,5 +1,5 @@
 // =====================================================================
-// Jetons de design — palette « Graphite & Bleu »
+// Jetons de design — palette « Graphite & Bordeaux » (Salam Froid)
 // SEULE source des couleurs, tailles, espacements, rayons et ombres.
 // Aucun composant n'écrit de valeur en dur : il utilise ces variables.
 // Contrastes WCAG vérifiés (texte ≥ 4,5:1, éléments d'interface ≥ 3:1) :
@@ -21,11 +21,11 @@
   --gris-900: #1c2128;
   --gris-950: #0e1116;
 
-  // --- Bleu --------------------------------------------------------------
-  --bleu-50: #eaf2fd;
-  --bleu-500: #3b82f6; // décor sans texte (icônes, barres, puces) : jamais derrière du texte
-  --bleu-600: #1e6fd9;
-  --bleu-700: #1f5fbf;
+  // --- Bordeaux (accent de Salam Froid) --------------------------------------
+  --bordeaux-50: #fbeff3;
+  --bordeaux-500: #b03a5b; // décor sans texte (icônes, barres, puces) : jamais derrière du texte
+  --bordeaux-600: #7a1f3d;
+  --bordeaux-700: #5f1730;
 
   // --- Couleurs sémantiques ---------------------------------------------
   --couleur-fond: var(--gris-50);
@@ -41,42 +41,44 @@
   --couleur-sombre: var(--gris-950);
   --couleur-sombre-texte-secondaire: var(--gris-300);
 
-  // Boutons principaux et liens : 4,85:1 avec du blanc, 4,52:1 sur le fond de page. En texte, jamais sur un fond
-  // d'accent léger (4,30:1), une surface grise ni un fond sombre : utiliser --couleur-accent-survol sur les fonds clairs,
-  // le blanc sur les fonds sombres.
-  --couleur-accent: var(--bleu-600);
-  --couleur-accent-survol: var(--bleu-700); // survol, état appuyé, texte sur fond clair teinté (5,40:1 sur le léger)
-  --couleur-accent-leger: var(--bleu-50); // encadrés, sélection
-  --couleur-accent-decor: var(--bleu-500);
+  // Boutons principaux et liens : 10,0:1 avec du blanc, 9,2:1 sur le fond de page. Le bordeaux est sombre : en texte,
+  // jamais sur un fond sombre (1,9:1) ; utiliser le blanc sur les fonds sombres. --couleur-accent-survol : survol, état
+  // appuyé, texte sur fond clair teinté. L'anneau de focus garde un liseré blanc (--anneau-focus) visible sur le sombre.
+  --couleur-accent: var(--bordeaux-600);
+  --couleur-accent-survol: var(--bordeaux-700);
+  --couleur-accent-leger: var(--bordeaux-50); // encadrés, sélection
+  --couleur-accent-decor: var(--bordeaux-500);
   // Étoiles des avis : décor (la note est aussi donnée en texte)
-  --couleur-note: var(--bleu-500);
+  --couleur-note: var(--bordeaux-500);
 
   --couleur-succes: #15803d; // « En stock »
   --couleur-succes-fond: #ecf8f0;
-  // Ambre foncé (teinte 45°), nettement distinct du bleu d'action
+  // Ambre foncé (teinte 45°), nettement distinct du bordeaux d'action
   --couleur-alerte: #806000; // « Stock faible » : 5,43:1 sur son fond, 5,85:1 sur blanc
   --couleur-alerte-fond: #fef7d6;
-  --couleur-promo: #dc2626; // prix barré, badge de réduction
-  --couleur-promo-fonce: #b91c1c;
-  --couleur-promo-fond: #fdeeee;
-  --couleur-danger: var(--couleur-promo);
-  --couleur-danger-survol: var(--couleur-promo-fonce);
+  // Promotion : vermillon, nettement distinct du bordeaux d'action (prix en promotion, badge de réduction)
+  --couleur-promo: #c2410c; // 5,2:1 avec du blanc
+  --couleur-promo-fonce: #9a3412;
+  --couleur-promo-fond: #fff1e8;
+  // Danger et erreurs : rouge, toujours accompagné d'un texte ou d'une icône
+  --couleur-danger: #b91c1c;
+  --couleur-danger-survol: #991b1b;
   // Messages de réussite et d'erreur : texte foncé sur fond léger (vert 6,5:1, rouge 5,7:1)
   --couleur-succes-leger: var(--couleur-succes-fond);
   --couleur-succes-fonce: #166534;
-  --couleur-danger-leger: var(--couleur-promo-fond);
-  --couleur-danger-fonce: var(--couleur-promo-fonce);
+  --couleur-danger-leger: #fdeeee;
+  --couleur-danger-fonce: #991b1b;
   // Information : gris ardoise, toujours accompagné d'une icône (styles/_information.scss)
   --couleur-info: #475569;
   --couleur-info-fond: #f1f5f9;
   --icone-information: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E");
-  // Produit reconditionné : prune, distincte du bleu d'action et du gris d'information
-  --couleur-reconditionne: #86198f;
-  --couleur-reconditionne-fond: #fbeffc;
+  // Produit reconditionné : vert-bleu, distinct du bordeaux d'action et du gris d'information
+  --couleur-reconditionne: #0f766e;
+  --couleur-reconditionne-fond: #e6f6f4;
   // Aperçu d'un résultat Google dans l'admin : bleu des titres du moteur de recherche
   --couleur-apercu-google: #1a0dab;
 
-  --couleur-focus: var(--bleu-600);
+  --couleur-focus: var(--couleur-accent);
 
   // WhatsApp : vert de la marque, pictogramme sombre (contraste 10:1 ; le blanc n'atteindrait pas 3:1)
   --couleur-whatsapp: #25d366;
@@ -89,10 +91,10 @@
   --couleur-squelette-reflet: var(--gris-100);
 
   // --- Typographie -------------------------------------------------------
-  --police-titre: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --police-titre: 'Bricolage Grotesque', 'Inter Repli', 'Inter', system-ui, sans-serif;
   --police-texte: 'Inter', 'Inter Repli', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --police-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  // Prix : Inter à chiffres tabulaires (le « 1 » de Space Grotesk gêne la lecture des montants)
+  // Prix : Inter à chiffres tabulaires (le « 1 » des polices de titre gêne la lecture des montants)
   --police-prix: var(--police-texte);
 
   --taille-2xs: 0.6875rem; // 11 px — mentions légales, compteurs

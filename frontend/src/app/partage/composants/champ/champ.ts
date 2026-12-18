@@ -97,7 +97,7 @@ let compteur = 0;
 
     .champ__requis {
       margin-inline-start: var(--espace-1);
-      color: var(--couleur-promo-fonce);
+      color: var(--couleur-danger-fonce);
     }
 
     .champ__zone {
@@ -181,7 +181,7 @@ let compteur = 0;
     }
 
     .champ__erreur {
-      color: var(--couleur-promo-fonce);
+      color: var(--couleur-danger-fonce);
       font-weight: var(--graisse-moyenne);
     }
 

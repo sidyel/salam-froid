@@ -58,7 +58,7 @@ export class GuideStyle {
       ],
     },
     {
-      titre: 'Accent (bleu)',
+      titre: 'Accent (bordeaux)',
       nuances: [
         nuance('--couleur-accent', 'accent', 'surface', 'avec du blanc'),
         nuance('--couleur-accent-survol', 'accentSurvol', 'surface', 'avec du blanc'),
@@ -73,6 +73,7 @@ export class GuideStyle {
         nuance('--couleur-alerte', 'alerte', 'alerteFond', 'sur son fond'),
         nuance('--couleur-promo', 'promo', 'surface', 'avec du blanc'),
         nuance('--couleur-promo-fonce', 'promoFonce', 'promoFond', 'sur son fond'),
+        nuance('--couleur-danger-fonce', 'dangerFonce', 'dangerFond', 'sur son fond'),
         nuance('--couleur-info', 'info', 'infoFond', 'sur son fond'),
         nuance('--couleur-reconditionne', 'reconditionne', 'reconditionneFond', 'sur son fond'),
       ],

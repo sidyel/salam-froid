@@ -87,8 +87,8 @@ export type TypeBadge =
     }
 
     :host(.badge--rupture) {
-      color: var(--couleur-promo-fonce);
-      background: var(--couleur-promo-fond);
+      color: var(--couleur-danger-fonce);
+      background: var(--couleur-danger-leger);
     }
 
     /* Pastille devant les badges de disponibilité */
