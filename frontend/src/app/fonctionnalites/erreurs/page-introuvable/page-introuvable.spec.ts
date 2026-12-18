@@ -33,7 +33,7 @@ describe('PageIntrouvable', () => {
     fixture.detectChanges();
     TestBed.tick();
 
-    expect(TestBed.inject(Title).getTitle()).toBe('Page introuvable | Boutique');
+    expect(TestBed.inject(Title).getTitle()).toBe('Page introuvable | Salam Froid');
     expect(TestBed.inject(Meta).getTag('name="robots"')?.content).toBe('noindex,follow');
     expect(fixture.nativeElement.querySelector('a')?.getAttribute('href')).toBe('/');
   });

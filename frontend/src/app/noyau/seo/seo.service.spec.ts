@@ -39,7 +39,7 @@ describe('SeoService', () => {
     const { seo, http } = configurer();
     seo.definirPage({ titre: 'Splits muraux', description: 'Les Splits muraux.' });
     TestBed.tick();
-    expect(TestBed.inject(Title).getTitle()).toBe('Splits muraux | Boutique');
+    expect(TestBed.inject(Title).getTitle()).toBe('Splits muraux | Salam Froid');
 
     http.expectOne('/api/parametres').flush({ ...PARAMETRES, nomSite: 'Ordi Dakar' });
     await stabiliser();
