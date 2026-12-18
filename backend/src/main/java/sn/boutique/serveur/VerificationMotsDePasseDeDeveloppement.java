@@ -29,7 +29,7 @@ public class VerificationMotsDePasseDeDeveloppement {
 
     /** Empreintes SHA-256 des mots de passe d'exemple du dépôt. Les ajouter ici avec toute nouvelle valeur d'exemple. */
     static final Set<String> EMPREINTES_EXEMPLES = Set.of(
-            "ca46247b797de40565d6d9a28696b07a7bb58eb8e7ce978eb2c93ec82c570db8");
+            "887004a983c71b5adb0cb1244dea965e5feb4ebc4ad4bfcccefda639efbb2581");
 
     /** Propriété Spring → variable d'environnement à citer dans le message (jamais la valeur). */
     private static final Map<String, String> MOTS_DE_PASSE = new LinkedHashMap<>();
