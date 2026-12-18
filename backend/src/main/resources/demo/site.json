@@ -1,0 +1,325 @@
+{
+  "parametres": {
+    "telephone": "33 800 00 00",
+    "whatsapp": "77 000 00 00",
+    "email": "contact@exemple.sn",
+    "adresse": "Dakar, Sénégal (adresse de démonstration)",
+    "horaires": "Lun.–sam. 9 h–19 h",
+    "liensReseauxSociaux": {
+      "facebook": "https://www.facebook.com/",
+      "instagram": "https://www.instagram.com/",
+      "tiktok": "https://www.tiktok.com/"
+    },
+    "messageBarreSuperieure": "Livraison à Dakar en 24 h",
+    "delaiLivraison": "Livré à Dakar en 24 h, en régions en 2 à 4 jours",
+    "elementsConfiance": [
+      {
+        "icone": "LIVRAISON",
+        "titre": "Livraison à Dakar en 24 h",
+        "texte": "Régions : 2 à 4 jours"
+      },
+      {
+        "icone": "GARANTIE",
+        "titre": "Garantie 12 mois",
+        "texte": "Sur les produits neufs"
+      },
+      {
+        "icone": "PAIEMENT",
+        "titre": "Wave, Orange Money",
+        "texte": "Ou paiement à la livraison"
+      },
+      {
+        "icone": "SAV",
+        "titre": "Installation et SAV",
+        "texte": "Nos techniciens, à Dakar"
+      },
+      {
+        "icone": "RETOUR",
+        "titre": "Retour sous 7 jours",
+        "texte": "Produit non utilisé, dans son emballage"
+      }
+    ]
+  },
+  "zones": [
+    {
+      "nom": "Dakar Plateau et centre",
+      "tarif": 2000,
+      "delaiJours": 1,
+      "villesQuartiers": [
+        "Plateau",
+        "Médina",
+        "Fann",
+        "Point E",
+        "Gueule Tapée",
+        "Colobane",
+        "Fass"
+      ],
+      "installationDisponible": true,
+      "delaiInstallationJours": 2,
+      "capaciteCreneau": 10,
+      "supplementDeplacement": 0
+    },
+    {
+      "nom": "Dakar résidentiel",
+      "tarif": 2500,
+      "delaiJours": 1,
+      "villesQuartiers": [
+        "Mermoz",
+        "Sacré-Cœur",
+        "Ouakam",
+        "Ngor",
+        "Yoff",
+        "Almadies",
+        "Liberté",
+        "Grand Yoff",
+        "Parcelles Assainies",
+        "HLM",
+        "Grand Dakar"
+      ],
+      "installationDisponible": true,
+      "delaiInstallationJours": 2,
+      "capaciteCreneau": 10,
+      "supplementDeplacement": 0
+    },
+    {
+      "nom": "Banlieue",
+      "tarif": 3500,
+      "delaiJours": 1,
+      "villesQuartiers": [
+        "Pikine",
+        "Guédiawaye",
+        "Thiaroye",
+        "Keur Massar",
+        "Malika",
+        "Mbao",
+        "Rufisque"
+      ],
+      "installationDisponible": true,
+      "delaiInstallationJours": 2,
+      "capaciteCreneau": 10,
+      "supplementDeplacement": 3000
+    },
+    {
+      "nom": "Diamniadio et Lac Rose",
+      "tarif": 4500,
+      "delaiJours": 2,
+      "villesQuartiers": [
+        "Diamniadio",
+        "Sébikotane",
+        "Bargny",
+        "Sangalkam",
+        "Lac Rose"
+      ],
+      "installationDisponible": true,
+      "delaiInstallationJours": 3,
+      "capaciteCreneau": 1,
+      "supplementDeplacement": 6000
+    },
+    {
+      "nom": "Thiès et Petite-Côte",
+      "tarif": 5000,
+      "delaiJours": 2,
+      "villesQuartiers": [
+        "Thiès",
+        "Mbour",
+        "Saly",
+        "Somone",
+        "Popenguine"
+      ],
+      "installationDisponible": false,
+      "delaiInstallationJours": 2,
+      "capaciteCreneau": 10,
+      "supplementDeplacement": 0
+    },
+    {
+      "nom": "Nord et Centre",
+      "tarif": 7000,
+      "delaiJours": 3,
+      "villesQuartiers": [
+        "Saint-Louis",
+        "Louga",
+        "Touba",
+        "Diourbel",
+        "Kaolack",
+        "Fatick"
+      ],
+      "installationDisponible": false,
+      "delaiInstallationJours": 2,
+      "capaciteCreneau": 10,
+      "supplementDeplacement": 0
+    },
+    {
+      "nom": "Sud et Est",
+      "tarif": 10000,
+      "delaiJours": 4,
+      "villesQuartiers": [
+        "Ziguinchor",
+        "Kolda",
+        "Sédhiou",
+        "Tambacounda",
+        "Kédougou"
+      ],
+      "installationDisponible": false,
+      "delaiInstallationJours": 2,
+      "capaciteCreneau": 10,
+      "supplementDeplacement": 0
+    }
+  ],
+  "pages": [
+    {
+      "slug": "cgv",
+      "titre": "Conditions générales de vente",
+      "contenu": "<h2>Paiement en plusieurs fois</h2><p>Pour certains produits, vous pouvez payer en plusieurs versements : un acompte à la commande puis le solde à la livraison, ou 2 à 4 versements égaux dont le dernier intervient au plus tard 45 jours après la commande. Le détail de chaque versement (date et montant) vous est montré avant de commander, et leur somme est exactement le total de la commande.</p><p>La commande est confirmée à la réception du premier versement ; sans ce premier versement sous 24 h, elle est annulée. Un rappel vous est envoyé par e-mail 2 jours avant chaque échéance, puis le jour même. Chaque versement donne lieu à un reçu numéroté ; la facture est émise à la livraison et mentionne les sommes déjà versées. Les articles sont livrés une fois tous les versements reçus (paiement échelonné) ou le solde réglé à la livraison (acompte).</p><p>Si une échéance n’est pas payée, vous disposez de 5 jours de grâce. Sans aucun versement, la commande est annulée. Si vous avez déjà versé une somme, nous vous appelons pour convenir d’une nouvelle date ; à défaut, la commande peut être annulée et les sommes versées vous sont remboursées, déduction faite des éventuels frais de dossier (0 FCFA, sauf mention contraire affichée avant le paiement).</p><p><em>Section à faire valider par l’avocat avant publication : modalités d’annulation, de remboursement et de frais de dossier.</em></p>"
+    },
+    {
+      "slug": "mentions-legales",
+      "titre": "Mentions légales"
+    },
+    {
+      "slug": "confidentialite",
+      "titre": "Politique de confidentialité"
+    },
+    {
+      "slug": "livraison",
+      "titre": "Livraison",
+      "contenu": "<p>Livraison à Dakar en 24 h, en banlieue sous 24 à 48 h et dans les régions sous 2 à 4 jours. Les tarifs sont affichés avant la validation de la commande. Pour un appareil volumineux (réfrigérateur, climatiseur, chambre froide), nous confirmons par téléphone l’accès et l’étage.</p><p><em>Contenu de démonstration : à remplacer par le texte validé par la boutique.</em></p>"
+    },
+    {
+      "slug": "retours-garantie",
+      "titre": "Retours et garantie",
+      "contenu": "<p>Garantie de 6 à 24 mois selon le produit, indiquée sur chaque fiche. Pour un climatiseur, la pose doit être faite par un professionnel. Signalez une panne depuis votre compte, rubrique « Mes demandes SAV ».</p><p><em>Contenu de démonstration : à remplacer par le texte validé par la boutique.</em></p>"
+    },
+    {
+      "slug": "a-propos",
+      "titre": "À propos"
+    },
+    {
+      "slug": "contact",
+      "titre": "Contact"
+    }
+  ],
+  "bannieres": [
+    {
+      "emplacement": "ACCUEIL_CARROUSEL",
+      "image": "banniere-chaleur",
+      "texteAlternatif": "Climatiseurs pour la saison chaude",
+      "titre": "Saison chaude : climatiseurs",
+      "sousTitre": "De 1 à 6 CV, Inverter ou classique",
+      "texteBouton": "Voir les climatiseurs",
+      "lien": "/categorie/climatiseurs",
+      "position": 0
+    },
+    {
+      "emplacement": "ACCUEIL_CARROUSEL",
+      "image": "banniere-installation",
+      "texteAlternatif": "Choisir la puissance d’un climatiseur",
+      "titre": "Quelle puissance pour votre pièce ?",
+      "sousTitre": "Surface, soleil, toiture : réponse en une minute",
+      "texteBouton": "Calculer",
+      "lien": "/quelle-puissance-climatiseur",
+      "position": 1
+    },
+    {
+      "emplacement": "ACCUEIL_PROMO",
+      "image": "banniere-froid",
+      "texteAlternatif": "Froid pour les commerces",
+      "titre": "Froid pour les commerces",
+      "sousTitre": "Congélateurs, vitrines, chambres froides",
+      "texteBouton": "Voir le rayon froid",
+      "lien": "/categorie/froid",
+      "position": 0
+    }
+  ],
+  "codesPromo": [
+    {
+      "code": "BIENVENUE10",
+      "type": "POURCENTAGE",
+      "valeur": 10,
+      "montantMinimum": 100000,
+      "utilisationsParClient": 1
+    },
+    {
+      "code": "LIVRAISONOFFERTE",
+      "type": "LIVRAISON_OFFERTE",
+      "valeur": 0,
+      "montantMinimum": 300000
+    }
+  ],
+  "articles": [
+    {
+      "slug": "choisir-la-puissance-de-son-climatiseur",
+      "titre": "Bien choisir la puissance de son climatiseur",
+      "extrait": "CV, BTU, soleil, toiture : ce qui compte vraiment avant d’acheter un climatiseur.",
+      "image": "guide-climatiseur",
+      "categorie": "climatiseurs",
+      "contenu": "<h2>CV et BTU, de quoi parle-t-on ?</h2><p>Au Sénégal, la puissance d’un climatiseur se dit souvent en chevaux (CV). Les fiches techniques l’indiquent en BTU par heure : 1 CV correspond à environ 9 000 BTU, 1,5 CV à 12 000 BTU et 2 CV à 18 000 BTU.</p><h2>Pourquoi la surface ne suffit pas</h2><p>Un plafond haut, de grandes fenêtres au soleil, une pièce sous la dalle ou sous les tôles, du monde dans la salle : tout cela ajoute de la chaleur à évacuer.</p><h2>Ni trop petit, ni trop gros</h2><p>Trop petit, l’appareil tourne sans arrêt et consomme. Trop gros, il coûte plus cher à l’achat et s’arrête avant d’avoir bien asséché l’air.</p><h2>Inverter ou classique ?</h2><p>Un Inverter adapte sa vitesse au besoin : il consomme moins quand il sert plusieurs heures par jour. Un modèle classique coûte moins cher à l’achat.</p><h2>La pose compte autant que l’appareil</h2><p>Longueur des liaisons, emplacement de l’unité extérieure, protection électrique : faites installer par un technicien, qui confirmera aussi la puissance.</p><p><em>Contenu de démonstration : à remplacer par le texte validé par la boutique.</em></p>",
+      "produitsLies": [
+        "lg-split-dual-inverter",
+        "samsung-split-inverter-windfree",
+        "hisense-split-classique"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "slug": "saison-chaude",
+      "titre": "Saison chaude",
+      "indexable": true,
+      "description": "Climatiseurs, ventilateurs et froid pour les mois les plus chauds.",
+      "produits": [
+        "lg-split-dual-inverter",
+        "samsung-split-inverter-windfree",
+        "hisense-split-classique",
+        "binatone-ventilateur-sur-pied",
+        "midea-ventilateur-de-plafond",
+        "hisense-refrigerateur-une-porte",
+        "hisense-congelateur-coffre",
+        "haier-vitrine-a-boissons"
+      ]
+    }
+  ],
+  "avis": [
+    {
+      "produit": "lg-split-dual-inverter",
+      "auteur": "Cliente démo",
+      "note": 5,
+      "titre": "Silencieux la nuit",
+      "commentaire": "La chambre est fraîche en dix minutes et on ne l’entend presque pas. (Avis de démonstration.)"
+    },
+    {
+      "produit": "lg-split-dual-inverter",
+      "auteur": "Client démo",
+      "note": 4,
+      "titre": "Bon appareil",
+      "commentaire": "Refroidit bien. La télécommande demande un peu d’habitude. (Avis de démonstration.)"
+    },
+    {
+      "produit": "samsung-split-inverter-windfree",
+      "auteur": "Client démo",
+      "note": 5,
+      "titre": "Très efficace",
+      "commentaire": "Posé dans un salon au dernier étage, il tient bien la température. (Avis de démonstration.)"
+    },
+    {
+      "produit": "hisense-congelateur-coffre",
+      "auteur": "Boutique démo",
+      "note": 4,
+      "titre": "Pratique pour la boutique",
+      "commentaire": "Grand volume, bonne tenue du froid. Les paniers sont un peu justes. (Avis de démonstration.)"
+    },
+    {
+      "produit": "lg-machine-a-laver-frontale-inverter",
+      "auteur": "Cliente démo",
+      "note": 5,
+      "titre": "Linge bien essoré",
+      "commentaire": "Peu de bruit et le linge sèche vite après lavage. (Avis de démonstration.)"
+    },
+    {
+      "produit": "moulinex-blender-avec-moulin",
+      "auteur": "Cliente démo",
+      "note": 3,
+      "titre": "Correct",
+      "commentaire": "Fait de bons jus, le couvercle du moulin est fragile. (Avis de démonstration.)"
+    }
+  ]
+}

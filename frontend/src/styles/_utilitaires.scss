@@ -1,0 +1,184 @@
+@use 'points-rupture' as pr;
+
+// Classes utilitaires globales (volontairement peu nombreuses).
+
+// Conteneur centré à largeur maximale
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding-inline: var(--marge-page);
+}
+
+// Masqué visuellement mais lu par les lecteurs d'écran
+.visuellement-masque {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// Pile verticale avec espacement régulier
+.pile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+// Ligne d'éléments qui passe à la ligne si besoin
+.grappe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-3);
+}
+
+// Bouton WhatsApp flottant : absent des pages qui ont déjà une barre fixe en bas ou un accès WhatsApp à l'écran (fiche
+// produit, panier, commande) ; elles n'ont donc pas besoin de l'espace réservé sous le pied de page.
+body:has(.barre-mobile, bi-bloc-achat) bi-bouton-whatsapp {
+  display: none;
+}
+
+body:has(.barre-mobile, bi-bloc-achat) .pied .pied__bas {
+  padding-block-end: var(--espace-4);
+}
+
+// Barre d'action fixée en bas de l'écran sur mobile (panier, commande) : total et bouton principal à portée du pouce.
+.barre-mobile {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--z-collant);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  min-height: var(--hauteur-barre-mobile);
+  padding: var(--espace-2) var(--marge-page) calc(var(--espace-2) + env(safe-area-inset-bottom));
+  background: var(--couleur-surface);
+  border-block-start: var(--epaisseur-bordure) solid var(--couleur-bordure);
+  box-shadow: var(--ombre-2);
+
+  @media (min-width: pr.$ordinateur) {
+    display: none;
+  }
+}
+
+.barre-mobile > .bouton {
+  // À 360 px, « Confirmer la commande » à côté du total ne tient pas sur une ligne : le texte passe à la ligne
+  // plutôt que d'être coupé
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-inline: var(--espace-3);
+  white-space: normal;
+  text-align: center;
+  line-height: var(--interligne-serre);
+}
+
+.barre-mobile__total {
+  flex: none;
+  display: grid;
+  line-height: var(--interligne-serre);
+}
+
+.barre-mobile__libelle {
+  font-size: var(--taille-xs);
+  color: var(--couleur-texte-secondaire);
+}
+
+.barre-mobile__montant {
+  font-family: var(--police-prix);
+  font-size: var(--taille-lg);
+  font-weight: var(--graisse-gras);
+  white-space: nowrap;
+}
+
+// État vide ou erreur d'une page (panier vide, lien de suivi introuvable…)
+.vide {
+  display: grid;
+  justify-items: center;
+  gap: var(--espace-3);
+  padding-block: var(--espace-12);
+  text-align: center;
+  color: var(--couleur-texte-secondaire);
+
+  p {
+    margin: 0;
+  }
+}
+
+.vide__titre {
+  font-size: var(--taille-lg);
+  font-weight: var(--graisse-semi-gras);
+  color: var(--couleur-texte);
+}
+
+// Liste déroulante native et messages de champ (zone de livraison, code promo) : même rendu que bi-champ, 16 px et 44 px.
+.champ-natif {
+  display: grid;
+  gap: var(--espace-1);
+}
+
+.champ-natif__libelle {
+  font-size: var(--taille-sm);
+  font-weight: var(--graisse-semi-gras);
+}
+
+.requis {
+  margin-inline-start: var(--espace-1);
+  color: var(--couleur-promo-fonce);
+}
+
+.champ-natif__saisie {
+  width: 100%;
+  min-height: var(--hauteur-controle-md);
+  padding-inline: var(--espace-3);
+  font-size: var(--taille-base); // 16 px : évite le zoom automatique sur iPhone
+  color: var(--couleur-texte);
+  background: var(--couleur-surface);
+  border: var(--epaisseur-bordure) solid var(--couleur-bordure-champ);
+  border-radius: var(--rayon-2);
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--couleur-focus);
+    box-shadow: var(--anneau-focus);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--couleur-danger);
+  }
+}
+
+// Aide : une information (délai indicatif…), jamais dans la couleur des erreurs
+.champ-natif__aide,
+.champ-natif__erreur {
+  margin: 0;
+  font-size: var(--taille-sm);
+}
+
+.champ-natif__aide {
+  color: var(--couleur-texte-secondaire);
+}
+
+.champ-natif__erreur {
+  color: var(--couleur-promo-fonce);
+  font-weight: var(--graisse-moyenne);
+}
+
+.lien-bouton {
+  min-height: var(--cible-tactile);
+  padding: 0;
+  font: inherit;
+  font-weight: var(--graisse-semi-gras);
+  color: var(--couleur-accent);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}

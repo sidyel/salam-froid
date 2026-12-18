@@ -1,0 +1,3867 @@
+{
+  "marques": [
+    {
+      "slug": "samsung",
+      "nom": "Samsung"
+    },
+    {
+      "slug": "lg",
+      "nom": "LG"
+    },
+    {
+      "slug": "hisense",
+      "nom": "Hisense"
+    },
+    {
+      "slug": "midea",
+      "nom": "Midea"
+    },
+    {
+      "slug": "gree",
+      "nom": "Gree"
+    },
+    {
+      "slug": "haier",
+      "nom": "Haier"
+    },
+    {
+      "slug": "beko",
+      "nom": "Beko"
+    },
+    {
+      "slug": "whirlpool",
+      "nom": "Whirlpool"
+    },
+    {
+      "slug": "electrolux",
+      "nom": "Electrolux"
+    },
+    {
+      "slug": "bosch",
+      "nom": "Bosch"
+    },
+    {
+      "slug": "sharp",
+      "nom": "Sharp"
+    },
+    {
+      "slug": "moulinex",
+      "nom": "Moulinex"
+    },
+    {
+      "slug": "philips",
+      "nom": "Philips"
+    },
+    {
+      "slug": "binatone",
+      "nom": "Binatone"
+    },
+    {
+      "slug": "tefal",
+      "nom": "Tefal"
+    },
+    {
+      "slug": "froid-pro",
+      "nom": "Froid Pro"
+    }
+  ],
+  "categories": [
+    {
+      "slug": "climatiseurs",
+      "nom": "Climatiseurs",
+      "parent": null,
+      "position": 0,
+      "image": "climatiseur-mural",
+      "categorieGoogle": "605",
+      "description": "Climatiseurs split, multi-split, cassette, gainables et armoires, de 1 à 6 CV, installation par nos techniciens sur devis.",
+      "caracteristiques": []
+    },
+    {
+      "slug": "split-mural",
+      "nom": "Split mural",
+      "parent": "climatiseurs",
+      "position": 0,
+      "image": "climatiseur-mural",
+      "categorieGoogle": "605",
+      "description": "Le climatiseur le plus courant pour une chambre, un salon ou un bureau.",
+      "caracteristiques": [
+        {
+          "cle": "puissance_cv",
+          "libelle": "Puissance",
+          "type": "LISTE",
+          "unite": "CV",
+          "groupe": "Puissance",
+          "filtrable": true,
+          "cleRecherche": true,
+          "ordreCarte": 1,
+          "libelleCourt": "Puissance",
+          "options": [
+            "1",
+            "1,5",
+            "2",
+            "2,5",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "cle": "puissance_btu",
+          "libelle": "Puissance frigorifique",
+          "type": "NOMBRE",
+          "unite": "BTU",
+          "groupe": "Puissance",
+          "filtrable": false,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Froid",
+          "options": null
+        },
+        {
+          "cle": "surface_m2",
+          "libelle": "Surface conseillée (jusqu’à)",
+          "type": "NOMBRE",
+          "unite": "m²",
+          "groupe": "Puissance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 4,
+          "libelleCourt": "Surface",
+          "options": null
+        },
+        {
+          "cle": "inverter",
+          "libelle": "Inverter",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Inverter",
+          "options": null
+        },
+        {
+          "cle": "gaz",
+          "libelle": "Gaz réfrigérant",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "R32",
+            "R410A",
+            "R22"
+          ]
+        },
+        {
+          "cle": "alimentation",
+          "libelle": "Alimentation",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "Monophasé 220 V",
+            "Triphasé 380 V"
+          ]
+        },
+        {
+          "cle": "classe_energie",
+          "libelle": "Classe énergétique",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Énergie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "A+++",
+            "A++",
+            "A+",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "cle": "tropicalise",
+          "libelle": "Tropicalisé (classe T3)",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Climat",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        },
+        {
+          "cle": "niveau_sonore_db",
+          "libelle": "Niveau sonore intérieur",
+          "type": "NOMBRE",
+          "unite": "dB",
+          "groupe": "Confort",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "multi-split",
+      "nom": "Multi-split",
+      "parent": "climatiseurs",
+      "position": 1,
+      "image": "multi-split",
+      "categorieGoogle": "605",
+      "description": "Une seule unité extérieure pour climatiser plusieurs pièces.",
+      "caracteristiques": [
+        {
+          "cle": "puissance_cv",
+          "libelle": "Puissance",
+          "type": "LISTE",
+          "unite": "CV",
+          "groupe": "Puissance",
+          "filtrable": true,
+          "cleRecherche": true,
+          "ordreCarte": 1,
+          "libelleCourt": "Puissance",
+          "options": [
+            "1",
+            "1,5",
+            "2",
+            "2,5",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "cle": "puissance_btu",
+          "libelle": "Puissance frigorifique",
+          "type": "NOMBRE",
+          "unite": "BTU",
+          "groupe": "Puissance",
+          "filtrable": false,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Froid",
+          "options": null
+        },
+        {
+          "cle": "surface_m2",
+          "libelle": "Surface conseillée (jusqu’à)",
+          "type": "NOMBRE",
+          "unite": "m²",
+          "groupe": "Puissance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 4,
+          "libelleCourt": "Surface",
+          "options": null
+        },
+        {
+          "cle": "inverter",
+          "libelle": "Inverter",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Inverter",
+          "options": null
+        },
+        {
+          "cle": "gaz",
+          "libelle": "Gaz réfrigérant",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "R32",
+            "R410A",
+            "R22"
+          ]
+        },
+        {
+          "cle": "alimentation",
+          "libelle": "Alimentation",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "Monophasé 220 V",
+            "Triphasé 380 V"
+          ]
+        },
+        {
+          "cle": "classe_energie",
+          "libelle": "Classe énergétique",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Énergie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "A+++",
+            "A++",
+            "A+",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "cle": "tropicalise",
+          "libelle": "Tropicalisé (classe T3)",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Climat",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        },
+        {
+          "cle": "niveau_sonore_db",
+          "libelle": "Niveau sonore intérieur",
+          "type": "NOMBRE",
+          "unite": "dB",
+          "groupe": "Confort",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "cassette",
+      "nom": "Cassette",
+      "parent": "climatiseurs",
+      "position": 2,
+      "image": "cassette",
+      "categorieGoogle": "605",
+      "description": "Climatiseurs encastrés au plafond pour boutiques, restaurants et salles de réunion.",
+      "caracteristiques": [
+        {
+          "cle": "puissance_cv",
+          "libelle": "Puissance",
+          "type": "LISTE",
+          "unite": "CV",
+          "groupe": "Puissance",
+          "filtrable": true,
+          "cleRecherche": true,
+          "ordreCarte": 1,
+          "libelleCourt": "Puissance",
+          "options": [
+            "1",
+            "1,5",
+            "2",
+            "2,5",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "cle": "puissance_btu",
+          "libelle": "Puissance frigorifique",
+          "type": "NOMBRE",
+          "unite": "BTU",
+          "groupe": "Puissance",
+          "filtrable": false,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Froid",
+          "options": null
+        },
+        {
+          "cle": "surface_m2",
+          "libelle": "Surface conseillée (jusqu’à)",
+          "type": "NOMBRE",
+          "unite": "m²",
+          "groupe": "Puissance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 4,
+          "libelleCourt": "Surface",
+          "options": null
+        },
+        {
+          "cle": "inverter",
+          "libelle": "Inverter",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Inverter",
+          "options": null
+        },
+        {
+          "cle": "gaz",
+          "libelle": "Gaz réfrigérant",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "R32",
+            "R410A",
+            "R22"
+          ]
+        },
+        {
+          "cle": "alimentation",
+          "libelle": "Alimentation",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "Monophasé 220 V",
+            "Triphasé 380 V"
+          ]
+        },
+        {
+          "cle": "classe_energie",
+          "libelle": "Classe énergétique",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Énergie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "A+++",
+            "A++",
+            "A+",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "cle": "tropicalise",
+          "libelle": "Tropicalisé (classe T3)",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Climat",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        },
+        {
+          "cle": "niveau_sonore_db",
+          "libelle": "Niveau sonore intérieur",
+          "type": "NOMBRE",
+          "unite": "dB",
+          "groupe": "Confort",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "gainable",
+      "nom": "Gainable",
+      "parent": "climatiseurs",
+      "position": 3,
+      "image": "gainable",
+      "categorieGoogle": "605",
+      "description": "Climatisation discrète par gaines, installée dans un faux plafond.",
+      "caracteristiques": [
+        {
+          "cle": "puissance_cv",
+          "libelle": "Puissance",
+          "type": "LISTE",
+          "unite": "CV",
+          "groupe": "Puissance",
+          "filtrable": true,
+          "cleRecherche": true,
+          "ordreCarte": 1,
+          "libelleCourt": "Puissance",
+          "options": [
+            "1",
+            "1,5",
+            "2",
+            "2,5",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "cle": "puissance_btu",
+          "libelle": "Puissance frigorifique",
+          "type": "NOMBRE",
+          "unite": "BTU",
+          "groupe": "Puissance",
+          "filtrable": false,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Froid",
+          "options": null
+        },
+        {
+          "cle": "surface_m2",
+          "libelle": "Surface conseillée (jusqu’à)",
+          "type": "NOMBRE",
+          "unite": "m²",
+          "groupe": "Puissance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 4,
+          "libelleCourt": "Surface",
+          "options": null
+        },
+        {
+          "cle": "inverter",
+          "libelle": "Inverter",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Inverter",
+          "options": null
+        },
+        {
+          "cle": "gaz",
+          "libelle": "Gaz réfrigérant",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "R32",
+            "R410A",
+            "R22"
+          ]
+        },
+        {
+          "cle": "alimentation",
+          "libelle": "Alimentation",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "Monophasé 220 V",
+            "Triphasé 380 V"
+          ]
+        },
+        {
+          "cle": "classe_energie",
+          "libelle": "Classe énergétique",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Énergie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "A+++",
+            "A++",
+            "A+",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "cle": "tropicalise",
+          "libelle": "Tropicalisé (classe T3)",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Climat",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        },
+        {
+          "cle": "niveau_sonore_db",
+          "libelle": "Niveau sonore intérieur",
+          "type": "NOMBRE",
+          "unite": "dB",
+          "groupe": "Confort",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "armoire",
+      "nom": "Armoire",
+      "parent": "climatiseurs",
+      "position": 4,
+      "image": "armoire",
+      "categorieGoogle": "605",
+      "description": "Climatiseurs sur pied pour les grandes salles et les lieux recevant du public.",
+      "caracteristiques": [
+        {
+          "cle": "puissance_cv",
+          "libelle": "Puissance",
+          "type": "LISTE",
+          "unite": "CV",
+          "groupe": "Puissance",
+          "filtrable": true,
+          "cleRecherche": true,
+          "ordreCarte": 1,
+          "libelleCourt": "Puissance",
+          "options": [
+            "1",
+            "1,5",
+            "2",
+            "2,5",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "cle": "puissance_btu",
+          "libelle": "Puissance frigorifique",
+          "type": "NOMBRE",
+          "unite": "BTU",
+          "groupe": "Puissance",
+          "filtrable": false,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Froid",
+          "options": null
+        },
+        {
+          "cle": "surface_m2",
+          "libelle": "Surface conseillée (jusqu’à)",
+          "type": "NOMBRE",
+          "unite": "m²",
+          "groupe": "Puissance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 4,
+          "libelleCourt": "Surface",
+          "options": null
+        },
+        {
+          "cle": "inverter",
+          "libelle": "Inverter",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Inverter",
+          "options": null
+        },
+        {
+          "cle": "gaz",
+          "libelle": "Gaz réfrigérant",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "R32",
+            "R410A",
+            "R22"
+          ]
+        },
+        {
+          "cle": "alimentation",
+          "libelle": "Alimentation",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Technologie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "Monophasé 220 V",
+            "Triphasé 380 V"
+          ]
+        },
+        {
+          "cle": "classe_energie",
+          "libelle": "Classe énergétique",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Énergie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "A+++",
+            "A++",
+            "A+",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "cle": "tropicalise",
+          "libelle": "Tropicalisé (classe T3)",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Climat",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        },
+        {
+          "cle": "niveau_sonore_db",
+          "libelle": "Niveau sonore intérieur",
+          "type": "NOMBRE",
+          "unite": "dB",
+          "groupe": "Confort",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "froid",
+      "nom": "Froid",
+      "parent": null,
+      "position": 1,
+      "image": "refrigerateur",
+      "categorieGoogle": "604",
+      "description": "Réfrigérateurs, congélateurs, vitrines et chambres froides pour la maison et les commerces.",
+      "caracteristiques": []
+    },
+    {
+      "slug": "refrigerateurs",
+      "nom": "Réfrigérateurs",
+      "parent": "froid",
+      "position": 0,
+      "image": "refrigerateur",
+      "categorieGoogle": "686",
+      "description": "Réfrigérateurs une porte, deux portes, combinés et américains.",
+      "caracteristiques": [
+        {
+          "cle": "capacite_l",
+          "libelle": "Volume utile",
+          "type": "NOMBRE",
+          "unite": "L",
+          "groupe": "Capacité",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Volume",
+          "options": null
+        },
+        {
+          "cle": "portes",
+          "libelle": "Nombre de portes",
+          "type": "NOMBRE",
+          "unite": null,
+          "groupe": "Froid",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Portes",
+          "options": null
+        },
+        {
+          "cle": "no_frost",
+          "libelle": "No Frost (sans givre)",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Froid",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "No Frost",
+          "options": null
+        },
+        {
+          "cle": "classe_energie",
+          "libelle": "Classe énergétique",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Énergie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 4,
+          "libelleCourt": "Classe",
+          "options": [
+            "A+++",
+            "A++",
+            "A+",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "cle": "tropicalise",
+          "libelle": "Tropicalisé (classe T3)",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Climat",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        },
+        {
+          "cle": "dimensions",
+          "libelle": "Dimensions (H × L × P)",
+          "type": "TEXTE",
+          "unite": null,
+          "groupe": "Encombrement",
+          "filtrable": false,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "congelateurs",
+      "nom": "Congélateurs",
+      "parent": "froid",
+      "position": 1,
+      "image": "congelateur",
+      "categorieGoogle": "681",
+      "description": "Congélateurs coffres et armoires pour la famille ou la boutique.",
+      "caracteristiques": [
+        {
+          "cle": "capacite_l",
+          "libelle": "Volume utile",
+          "type": "NOMBRE",
+          "unite": "L",
+          "groupe": "Capacité",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Volume",
+          "options": null
+        },
+        {
+          "cle": "format",
+          "libelle": "Format",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Froid",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Format",
+          "options": [
+            "Coffre",
+            "Armoire"
+          ]
+        },
+        {
+          "cle": "no_frost",
+          "libelle": "No Frost (sans givre)",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Froid",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "No Frost",
+          "options": null
+        },
+        {
+          "cle": "classe_energie",
+          "libelle": "Classe énergétique",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Énergie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 4,
+          "libelleCourt": "Classe",
+          "options": [
+            "A+++",
+            "A++",
+            "A+",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "cle": "tropicalise",
+          "libelle": "Tropicalisé (classe T3)",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Climat",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        },
+        {
+          "cle": "dimensions",
+          "libelle": "Dimensions (H × L × P)",
+          "type": "TEXTE",
+          "unite": null,
+          "groupe": "Encombrement",
+          "filtrable": false,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "vitrines-refrigerees",
+      "nom": "Vitrines réfrigérées",
+      "parent": "froid",
+      "position": 2,
+      "image": "vitrine",
+      "categorieGoogle": "4160",
+      "description": "Vitrines pour boissons, produits frais et pâtisserie.",
+      "caracteristiques": [
+        {
+          "cle": "capacite_l",
+          "libelle": "Volume utile",
+          "type": "NOMBRE",
+          "unite": "L",
+          "groupe": "Capacité",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Volume",
+          "options": null
+        },
+        {
+          "cle": "temperature",
+          "libelle": "Température",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Froid",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Froid",
+          "options": [
+            "Positive",
+            "Négative"
+          ]
+        },
+        {
+          "cle": "portes",
+          "libelle": "Nombre de portes",
+          "type": "NOMBRE",
+          "unite": null,
+          "groupe": "Froid",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Portes",
+          "options": null
+        },
+        {
+          "cle": "tropicalise",
+          "libelle": "Tropicalisé (classe T3)",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Climat",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        },
+        {
+          "cle": "dimensions",
+          "libelle": "Dimensions (H × L × P)",
+          "type": "TEXTE",
+          "unite": null,
+          "groupe": "Encombrement",
+          "filtrable": false,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "chambres-froides",
+      "nom": "Chambres froides",
+      "parent": "froid",
+      "position": 3,
+      "image": "chambre-froide",
+      "categorieGoogle": "135",
+      "description": "Chambres froides standard en panneaux isolants, positives ou négatives, montées sur place.",
+      "caracteristiques": [
+        {
+          "cle": "volume_m3",
+          "libelle": "Volume intérieur",
+          "type": "NOMBRE",
+          "unite": "m³",
+          "groupe": "Capacité",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Volume",
+          "options": null
+        },
+        {
+          "cle": "temperature",
+          "libelle": "Température",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Froid",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Froid",
+          "options": [
+            "Positive",
+            "Négative"
+          ]
+        },
+        {
+          "cle": "dimensions_int",
+          "libelle": "Dimensions intérieures (L × P × H)",
+          "type": "TEXTE",
+          "unite": null,
+          "groupe": "Encombrement",
+          "filtrable": false,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        },
+        {
+          "cle": "epaisseur_panneau_mm",
+          "libelle": "Épaisseur des panneaux",
+          "type": "NOMBRE",
+          "unite": "mm",
+          "groupe": "Isolation",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 4,
+          "libelleCourt": "Panneaux",
+          "options": null
+        },
+        {
+          "cle": "groupe_froid",
+          "libelle": "Groupe frigorifique",
+          "type": "TEXTE",
+          "unite": null,
+          "groupe": "Froid",
+          "filtrable": false,
+          "cleRecherche": true,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        },
+        {
+          "cle": "alimentation",
+          "libelle": "Alimentation",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Froid",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "Monophasé 220 V",
+            "Triphasé 380 V"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cuisson",
+      "nom": "Cuisson",
+      "parent": null,
+      "position": 2,
+      "image": "cuisiniere",
+      "categorieGoogle": "730",
+      "description": "Cuisinières, fours, plaques et hottes, à gaz, électriques ou mixtes.",
+      "caracteristiques": []
+    },
+    {
+      "slug": "cuisinieres",
+      "nom": "Cuisinières",
+      "parent": "cuisson",
+      "position": 0,
+      "image": "cuisiniere",
+      "categorieGoogle": "685",
+      "description": "Cuisinières à gaz, électriques ou mixtes, avec ou sans four.",
+      "caracteristiques": [
+        {
+          "cle": "feux",
+          "libelle": "Nombre de feux",
+          "type": "NOMBRE",
+          "unite": null,
+          "groupe": "Cuisson",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Feux",
+          "options": null
+        },
+        {
+          "cle": "energie",
+          "libelle": "Énergie",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Cuisson",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Énergie",
+          "options": [
+            "Gaz",
+            "Électrique",
+            "Mixte"
+          ]
+        },
+        {
+          "cle": "four",
+          "libelle": "Four",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Cuisson",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Four",
+          "options": null
+        },
+        {
+          "cle": "largeur_cm",
+          "libelle": "Largeur",
+          "type": "NOMBRE",
+          "unite": "cm",
+          "groupe": "Encombrement",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 4,
+          "libelleCourt": "Largeur",
+          "options": null
+        },
+        {
+          "cle": "capacite_four_l",
+          "libelle": "Volume du four",
+          "type": "NOMBRE",
+          "unite": "L",
+          "groupe": "Cuisson",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "fours",
+      "nom": "Fours",
+      "parent": "cuisson",
+      "position": 1,
+      "image": "four",
+      "categorieGoogle": "683",
+      "description": "Fours encastrables et posables.",
+      "caracteristiques": [
+        {
+          "cle": "capacite_l",
+          "libelle": "Volume du four",
+          "type": "NOMBRE",
+          "unite": "L",
+          "groupe": "Capacité",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Volume",
+          "options": null
+        },
+        {
+          "cle": "energie",
+          "libelle": "Énergie",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Cuisson",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Énergie",
+          "options": [
+            "Gaz",
+            "Électrique",
+            "Mixte"
+          ]
+        },
+        {
+          "cle": "nettoyage",
+          "libelle": "Nettoyage",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Cuisson",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Nettoyage",
+          "options": [
+            "Manuel",
+            "Catalyse",
+            "Pyrolyse"
+          ]
+        },
+        {
+          "cle": "largeur_cm",
+          "libelle": "Largeur",
+          "type": "NOMBRE",
+          "unite": "cm",
+          "groupe": "Encombrement",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 4,
+          "libelleCourt": "Largeur",
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "plaques-de-cuisson",
+      "nom": "Plaques de cuisson",
+      "parent": "cuisson",
+      "position": 2,
+      "image": "plaque",
+      "categorieGoogle": "679",
+      "description": "Plaques à encastrer à gaz, vitrocéramiques et à induction.",
+      "caracteristiques": [
+        {
+          "cle": "feux",
+          "libelle": "Nombre de feux",
+          "type": "NOMBRE",
+          "unite": null,
+          "groupe": "Cuisson",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Feux",
+          "options": null
+        },
+        {
+          "cle": "energie",
+          "libelle": "Énergie",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Cuisson",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Énergie",
+          "options": [
+            "Gaz",
+            "Électrique",
+            "Mixte"
+          ]
+        },
+        {
+          "cle": "largeur_cm",
+          "libelle": "Largeur",
+          "type": "NOMBRE",
+          "unite": "cm",
+          "groupe": "Encombrement",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Largeur",
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "hottes",
+      "nom": "Hottes",
+      "parent": "cuisson",
+      "position": 3,
+      "image": "hotte",
+      "categorieGoogle": "684",
+      "description": "Hottes casquettes, décoratives et encastrables.",
+      "caracteristiques": [
+        {
+          "cle": "largeur_cm",
+          "libelle": "Largeur",
+          "type": "NOMBRE",
+          "unite": "cm",
+          "groupe": "Encombrement",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Largeur",
+          "options": null
+        },
+        {
+          "cle": "type_hotte",
+          "libelle": "Type de hotte",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Aspiration",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Type",
+          "options": [
+            "Casquette",
+            "Décorative",
+            "Encastrable"
+          ]
+        },
+        {
+          "cle": "debit_m3h",
+          "libelle": "Débit d’air",
+          "type": "NOMBRE",
+          "unite": "m³/h",
+          "groupe": "Aspiration",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Débit",
+          "options": null
+        },
+        {
+          "cle": "niveau_sonore_db",
+          "libelle": "Niveau sonore",
+          "type": "NOMBRE",
+          "unite": "dB",
+          "groupe": "Aspiration",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "lavage",
+      "nom": "Lavage",
+      "parent": null,
+      "position": 3,
+      "image": "lave-linge",
+      "categorieGoogle": "604",
+      "description": "Machines à laver, sèche-linge et lave-vaisselle.",
+      "caracteristiques": []
+    },
+    {
+      "slug": "machines-a-laver",
+      "nom": "Machines à laver",
+      "parent": "lavage",
+      "position": 0,
+      "image": "lave-linge",
+      "categorieGoogle": "2549",
+      "description": "Machines à laver à hublot, à chargement par le dessus et semi-automatiques.",
+      "caracteristiques": [
+        {
+          "cle": "capacite_kg",
+          "libelle": "Capacité de linge",
+          "type": "NOMBRE",
+          "unite": "kg",
+          "groupe": "Capacité",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Capacité",
+          "options": null
+        },
+        {
+          "cle": "essorage_tr_min",
+          "libelle": "Essorage",
+          "type": "NOMBRE",
+          "unite": "tr/min",
+          "groupe": "Performance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Essorage",
+          "options": null
+        },
+        {
+          "cle": "chargement",
+          "libelle": "Chargement",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Performance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Type",
+          "options": [
+            "Hublot",
+            "Dessus",
+            "Semi-auto"
+          ]
+        },
+        {
+          "cle": "classe_energie",
+          "libelle": "Classe énergétique",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Énergie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 4,
+          "libelleCourt": "Classe",
+          "options": [
+            "A+++",
+            "A++",
+            "A+",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "cle": "inverter",
+          "libelle": "Moteur Inverter",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Performance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "seche-linge",
+      "nom": "Sèche-linge",
+      "parent": "lavage",
+      "position": 1,
+      "image": "seche-linge",
+      "categorieGoogle": "2612",
+      "description": "Sèche-linge à évacuation, à condensation et à pompe à chaleur.",
+      "caracteristiques": [
+        {
+          "cle": "capacite_kg",
+          "libelle": "Capacité de linge",
+          "type": "NOMBRE",
+          "unite": "kg",
+          "groupe": "Capacité",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Capacité",
+          "options": null
+        },
+        {
+          "cle": "sechage",
+          "libelle": "Séchage",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Performance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Type",
+          "options": [
+            "Évacuation",
+            "Condensation",
+            "Pompe à chaleur"
+          ]
+        },
+        {
+          "cle": "classe_energie",
+          "libelle": "Classe énergétique",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Énergie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Classe",
+          "options": [
+            "A+++",
+            "A++",
+            "A+",
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "lave-vaisselle",
+      "nom": "Lave-vaisselle",
+      "parent": "lavage",
+      "position": 2,
+      "image": "lave-vaisselle",
+      "categorieGoogle": "680",
+      "description": "Lave-vaisselle posables et encastrables.",
+      "caracteristiques": [
+        {
+          "cle": "couverts",
+          "libelle": "Nombre de couverts",
+          "type": "NOMBRE",
+          "unite": null,
+          "groupe": "Capacité",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Couverts",
+          "options": null
+        },
+        {
+          "cle": "classe_energie",
+          "libelle": "Classe énergétique",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Énergie",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Classe",
+          "options": [
+            "A+++",
+            "A++",
+            "A+",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "cle": "niveau_sonore_db",
+          "libelle": "Niveau sonore",
+          "type": "NOMBRE",
+          "unite": "dB",
+          "groupe": "Confort",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Bruit",
+          "options": null
+        },
+        {
+          "cle": "largeur_cm",
+          "libelle": "Largeur",
+          "type": "NOMBRE",
+          "unite": "cm",
+          "groupe": "Encombrement",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 4,
+          "libelleCourt": "Largeur",
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "petit-electromenager",
+      "nom": "Petit électroménager",
+      "parent": null,
+      "position": 4,
+      "image": "mixeur",
+      "categorieGoogle": "604",
+      "description": "Ventilateurs, micro-ondes, mixeurs et fers à repasser.",
+      "caracteristiques": []
+    },
+    {
+      "slug": "ventilateurs",
+      "nom": "Ventilateurs",
+      "parent": "petit-electromenager",
+      "position": 0,
+      "image": "ventilateur",
+      "categorieGoogle": "608",
+      "description": "Ventilateurs sur pied, muraux, de table et de plafond.",
+      "caracteristiques": [
+        {
+          "cle": "type_ventilateur",
+          "libelle": "Type",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Ventilation",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Type",
+          "options": [
+            "Sur pied",
+            "Plafond",
+            "Mural",
+            "De table"
+          ]
+        },
+        {
+          "cle": "diametre_cm",
+          "libelle": "Diamètre",
+          "type": "NOMBRE",
+          "unite": "cm",
+          "groupe": "Ventilation",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Diamètre",
+          "options": null
+        },
+        {
+          "cle": "vitesses",
+          "libelle": "Nombre de vitesses",
+          "type": "NOMBRE",
+          "unite": null,
+          "groupe": "Ventilation",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Vitesses",
+          "options": null
+        },
+        {
+          "cle": "puissance_w",
+          "libelle": "Puissance",
+          "type": "NOMBRE",
+          "unite": "W",
+          "groupe": "Performance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 4,
+          "libelleCourt": "Puissance",
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "micro-ondes",
+      "nom": "Micro-ondes",
+      "parent": "petit-electromenager",
+      "position": 1,
+      "image": "micro-ondes",
+      "categorieGoogle": "753",
+      "description": "Fours à micro-ondes, avec ou sans gril.",
+      "caracteristiques": [
+        {
+          "cle": "capacite_l",
+          "libelle": "Volume",
+          "type": "NOMBRE",
+          "unite": "L",
+          "groupe": "Capacité",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Volume",
+          "options": null
+        },
+        {
+          "cle": "puissance_w",
+          "libelle": "Puissance",
+          "type": "NOMBRE",
+          "unite": "W",
+          "groupe": "Performance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Puissance",
+          "options": null
+        },
+        {
+          "cle": "gril",
+          "libelle": "Gril",
+          "type": "BOOLEEN",
+          "unite": null,
+          "groupe": "Performance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Gril",
+          "options": null
+        }
+      ]
+    },
+    {
+      "slug": "mixeurs",
+      "nom": "Mixeurs",
+      "parent": "petit-electromenager",
+      "position": 2,
+      "image": "mixeur",
+      "categorieGoogle": "505666",
+      "description": "Mixeurs et blenders pour les jus, les sauces et les soupes.",
+      "caracteristiques": [
+        {
+          "cle": "puissance_w",
+          "libelle": "Puissance",
+          "type": "NOMBRE",
+          "unite": "W",
+          "groupe": "Performance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Puissance",
+          "options": null
+        },
+        {
+          "cle": "bol_l",
+          "libelle": "Contenance du bol",
+          "type": "NOMBRE",
+          "unite": "L",
+          "groupe": "Capacité",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Bol",
+          "options": null
+        },
+        {
+          "cle": "bol_matiere",
+          "libelle": "Matière du bol",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Capacité",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 3,
+          "libelleCourt": "Matière",
+          "options": [
+            "Verre",
+            "Plastique",
+            "Inox"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fers-a-repasser",
+      "nom": "Fers à repasser",
+      "parent": "petit-electromenager",
+      "position": 3,
+      "image": "fer",
+      "categorieGoogle": "5139",
+      "description": "Fers à vapeur, fers à sec et centrales vapeur.",
+      "caracteristiques": [
+        {
+          "cle": "puissance_w",
+          "libelle": "Puissance",
+          "type": "NOMBRE",
+          "unite": "W",
+          "groupe": "Performance",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 1,
+          "libelleCourt": "Puissance",
+          "options": null
+        },
+        {
+          "cle": "type_fer",
+          "libelle": "Type",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Repassage",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": 2,
+          "libelleCourt": "Type",
+          "options": [
+            "Vapeur",
+            "À sec",
+            "Centrale"
+          ]
+        },
+        {
+          "cle": "semelle",
+          "libelle": "Semelle",
+          "type": "LISTE",
+          "unite": null,
+          "groupe": "Repassage",
+          "filtrable": true,
+          "cleRecherche": false,
+          "ordreCarte": null,
+          "libelleCourt": null,
+          "options": [
+            "Céramique",
+            "Inox",
+            "Antiadhésive"
+          ]
+        }
+      ]
+    }
+  ],
+  "produits": [
+    {
+      "slug": "samsung-split-inverter-windfree",
+      "nom": "Split Inverter WindFree",
+      "marque": "samsung",
+      "categorie": "split-mural",
+      "etat": "NEUF",
+      "garantieMois": 24,
+      "mpn": null,
+      "misEnAvant": true,
+      "descriptionCourte": "Climatiseur mural Inverter au gaz R32, conçu pour les fortes chaleurs.",
+      "descriptionLongue": "<p>Climatiseur mural Inverter au gaz R32, conçu pour les fortes chaleurs.</p><p>Installation par nos techniciens sur devis : support, liaisons et mise en service.</p>",
+      "image": "climatiseur-mural",
+      "caracteristiques": {
+        "inverter": true,
+        "gaz": "R32",
+        "classe_energie": "A++",
+        "niveau_sonore_db": 21,
+        "tropicalise": true,
+        "alimentation": "Monophasé 220 V"
+      },
+      "variantes": [
+        {
+          "sku": "SAM-WF-15CV",
+          "libelle": "1,5 CV (12 000 BTU)",
+          "attributs": {
+            "puissance": "1,5 CV"
+          },
+          "prix": 359000,
+          "prixBarre": 389000,
+          "stock": 8,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "1,5",
+            "puissance_btu": 12000,
+            "surface_m2": 20
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "SAM-WF-2CV",
+          "libelle": "2 CV (18 000 BTU)",
+          "attributs": {
+            "puissance": "2 CV"
+          },
+          "prix": 469000,
+          "prixBarre": null,
+          "stock": 5,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "2",
+            "puissance_btu": 18000,
+            "surface_m2": 30
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "SAM-WF-25CV",
+          "libelle": "2,5 CV (24 000 BTU)",
+          "attributs": {
+            "puissance": "2,5 CV"
+          },
+          "prix": 579000,
+          "prixBarre": null,
+          "stock": 3,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "2,5",
+            "puissance_btu": 24000,
+            "surface_m2": 40
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "lg-split-dual-inverter",
+      "nom": "Split Dual Inverter",
+      "marque": "lg",
+      "categorie": "split-mural",
+      "etat": "NEUF",
+      "garantieMois": 24,
+      "mpn": null,
+      "misEnAvant": true,
+      "descriptionCourte": "Climatiseur mural Dual Inverter, silencieux et économe pour la chambre et le salon.",
+      "descriptionLongue": "<p>Climatiseur mural Dual Inverter, silencieux et économe pour la chambre et le salon.</p><p>Installation par nos techniciens sur devis : support, liaisons et mise en service.</p>",
+      "image": "climatiseur-mural",
+      "caracteristiques": {
+        "inverter": true,
+        "gaz": "R32",
+        "classe_energie": "A++",
+        "niveau_sonore_db": 23,
+        "tropicalise": true,
+        "alimentation": "Monophasé 220 V"
+      },
+      "variantes": [
+        {
+          "sku": "LG-DI-1CV",
+          "libelle": "1 CV (9 000 BTU)",
+          "attributs": {
+            "puissance": "1 CV"
+          },
+          "prix": 289000,
+          "prixBarre": null,
+          "stock": 6,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "1",
+            "puissance_btu": 9000,
+            "surface_m2": 15
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "LG-DI-15CV",
+          "libelle": "1,5 CV (12 000 BTU)",
+          "attributs": {
+            "puissance": "1,5 CV"
+          },
+          "prix": 339000,
+          "prixBarre": null,
+          "stock": 9,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "1,5",
+            "puissance_btu": 12000,
+            "surface_m2": 20
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "LG-DI-2CV",
+          "libelle": "2 CV (18 000 BTU)",
+          "attributs": {
+            "puissance": "2 CV"
+          },
+          "prix": 445000,
+          "prixBarre": null,
+          "stock": 4,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "2",
+            "puissance_btu": 18000,
+            "surface_m2": 30
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "hisense-split-classique",
+      "nom": "Split Classique",
+      "marque": "hisense",
+      "categorie": "split-mural",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": true,
+      "descriptionCourte": "Climatiseur mural simple et robuste, à petit prix.",
+      "descriptionLongue": "<p>Climatiseur mural simple et robuste, à petit prix.</p><p>Installation par nos techniciens sur devis : support, liaisons et mise en service.</p>",
+      "image": "climatiseur-mural",
+      "caracteristiques": {
+        "inverter": false,
+        "gaz": "R410A",
+        "classe_energie": "B",
+        "niveau_sonore_db": 32,
+        "tropicalise": true,
+        "alimentation": "Monophasé 220 V"
+      },
+      "variantes": [
+        {
+          "sku": "HIS-CL-1CV",
+          "libelle": "1 CV (9 000 BTU)",
+          "attributs": {
+            "puissance": "1 CV"
+          },
+          "prix": 185000,
+          "prixBarre": null,
+          "stock": 12,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "1",
+            "puissance_btu": 9000,
+            "surface_m2": 15
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "HIS-CL-15CV",
+          "libelle": "1,5 CV (12 000 BTU)",
+          "attributs": {
+            "puissance": "1,5 CV"
+          },
+          "prix": 229000,
+          "prixBarre": null,
+          "stock": 10,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "1,5",
+            "puissance_btu": 12000,
+            "surface_m2": 20
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "HIS-CL-2CV",
+          "libelle": "2 CV (18 000 BTU)",
+          "attributs": {
+            "puissance": "2 CV"
+          },
+          "prix": 315000,
+          "prixBarre": null,
+          "stock": 7,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "2",
+            "puissance_btu": 18000,
+            "surface_m2": 30
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "midea-split-inverter-xtreme",
+      "nom": "Split Inverter Xtreme",
+      "marque": "midea",
+      "categorie": "split-mural",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Inverter au gaz R32 avec traitement anticorrosion, adapté au bord de mer.",
+      "descriptionLongue": "<p>Inverter au gaz R32 avec traitement anticorrosion, adapté au bord de mer.</p><p>Installation par nos techniciens sur devis : support, liaisons et mise en service.</p>",
+      "image": "climatiseur-mural",
+      "caracteristiques": {
+        "inverter": true,
+        "gaz": "R32",
+        "classe_energie": "A+",
+        "niveau_sonore_db": 24,
+        "tropicalise": true,
+        "alimentation": "Monophasé 220 V"
+      },
+      "variantes": [
+        {
+          "sku": "MID-XT-15CV",
+          "libelle": "1,5 CV (12 000 BTU)",
+          "attributs": {
+            "puissance": "1,5 CV"
+          },
+          "prix": 295000,
+          "prixBarre": null,
+          "stock": 7,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "1,5",
+            "puissance_btu": 12000,
+            "surface_m2": 20
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "MID-XT-2CV",
+          "libelle": "2 CV (18 000 BTU)",
+          "attributs": {
+            "puissance": "2 CV"
+          },
+          "prix": 389000,
+          "prixBarre": null,
+          "stock": 0,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "2",
+            "puissance_btu": 18000,
+            "surface_m2": 30
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "gree-split-fairy-inverter",
+      "nom": "Split Fairy Inverter",
+      "marque": "gree",
+      "categorie": "split-mural",
+      "etat": "NEUF",
+      "garantieMois": 24,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Climatiseur Inverter avec filtre anti-poussière lavable, utile en période d’harmattan.",
+      "descriptionLongue": "<p>Climatiseur Inverter avec filtre anti-poussière lavable, utile en période d’harmattan.</p><p>Installation par nos techniciens sur devis : support, liaisons et mise en service.</p>",
+      "image": "climatiseur-mural",
+      "caracteristiques": {
+        "inverter": true,
+        "gaz": "R32",
+        "classe_energie": "A++",
+        "niveau_sonore_db": 22,
+        "tropicalise": true,
+        "alimentation": "Monophasé 220 V"
+      },
+      "variantes": [
+        {
+          "sku": "GRE-FA-1CV",
+          "libelle": "1 CV (9 000 BTU)",
+          "attributs": {
+            "puissance": "1 CV"
+          },
+          "prix": 275000,
+          "prixBarre": null,
+          "stock": 5,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "1",
+            "puissance_btu": 9000,
+            "surface_m2": 15
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "GRE-FA-25CV",
+          "libelle": "2,5 CV (24 000 BTU)",
+          "attributs": {
+            "puissance": "2,5 CV"
+          },
+          "prix": 549000,
+          "prixBarre": null,
+          "stock": 2,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "2,5",
+            "puissance_btu": 24000,
+            "surface_m2": 40
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "GRE-FA-3CV",
+          "libelle": "3 CV (30 000 BTU)",
+          "attributs": {
+            "puissance": "3 CV"
+          },
+          "prix": 689000,
+          "prixBarre": null,
+          "stock": 2,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "3",
+            "puissance_btu": 30000,
+            "surface_m2": 50
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "haier-split-reconditionne",
+      "nom": "Split reconditionné",
+      "marque": "haier",
+      "categorie": "split-mural",
+      "etat": "RECONDITIONNE",
+      "garantieMois": 6,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Climatiseur contrôlé et nettoyé en atelier, garanti 6 mois.",
+      "descriptionLongue": "<p>Climatiseur contrôlé et nettoyé en atelier, garanti 6 mois.</p><p>Installation par nos techniciens sur devis : support, liaisons et mise en service.</p>",
+      "image": "climatiseur-mural",
+      "caracteristiques": {
+        "inverter": false,
+        "gaz": "R410A",
+        "classe_energie": "B",
+        "niveau_sonore_db": 34,
+        "tropicalise": false,
+        "alimentation": "Monophasé 220 V"
+      },
+      "variantes": [
+        {
+          "sku": "HAI-RE-15CV",
+          "libelle": "1,5 CV (12 000 BTU)",
+          "attributs": {
+            "puissance": "1,5 CV"
+          },
+          "prix": 145000,
+          "prixBarre": null,
+          "stock": 3,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "1,5",
+            "puissance_btu": 12000,
+            "surface_m2": 20
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "lg-multi-split-inverter",
+      "nom": "Multi-split Inverter",
+      "marque": "lg",
+      "categorie": "multi-split",
+      "etat": "NEUF",
+      "garantieMois": 24,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Une unité extérieure pour deux ou trois unités intérieures.",
+      "descriptionLongue": "<p>Une unité extérieure pour deux ou trois unités intérieures.</p><p>Installation par nos techniciens sur devis : support, liaisons et mise en service.</p>",
+      "image": "multi-split",
+      "caracteristiques": {
+        "inverter": true,
+        "gaz": "R32",
+        "classe_energie": "A++",
+        "niveau_sonore_db": 23,
+        "tropicalise": true,
+        "alimentation": "Monophasé 220 V"
+      },
+      "variantes": [
+        {
+          "sku": "LG-MS-3CV",
+          "libelle": "3 CV (30 000 BTU)",
+          "attributs": {
+            "puissance": "3 CV"
+          },
+          "prix": 1150000,
+          "prixBarre": null,
+          "stock": 2,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "3",
+            "puissance_btu": 30000,
+            "surface_m2": 50
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "LG-MS-4CV",
+          "libelle": "4 CV (36 000 BTU)",
+          "attributs": {
+            "puissance": "4 CV"
+          },
+          "prix": 1490000,
+          "prixBarre": null,
+          "stock": 1,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "4",
+            "puissance_btu": 36000,
+            "surface_m2": 60
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "midea-cassette-4-voies",
+      "nom": "Cassette 4 voies",
+      "marque": "midea",
+      "categorie": "cassette",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Diffusion sur quatre côtés pour les boutiques et les salles de réunion.",
+      "descriptionLongue": "<p>Diffusion sur quatre côtés pour les boutiques et les salles de réunion.</p><p>Installation par nos techniciens sur devis : support, liaisons et mise en service.</p>",
+      "image": "cassette",
+      "caracteristiques": {
+        "inverter": true,
+        "gaz": "R32",
+        "classe_energie": "A+",
+        "niveau_sonore_db": 38,
+        "tropicalise": true,
+        "alimentation": "Monophasé 220 V"
+      },
+      "variantes": [
+        {
+          "sku": "MID-CA-3CV",
+          "libelle": "3 CV (30 000 BTU)",
+          "attributs": {
+            "puissance": "3 CV"
+          },
+          "prix": 895000,
+          "prixBarre": null,
+          "stock": 3,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "3",
+            "puissance_btu": 30000,
+            "surface_m2": 50
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "MID-CA-5CV",
+          "libelle": "5 CV (48 000 BTU)",
+          "attributs": {
+            "puissance": "5 CV"
+          },
+          "prix": 1295000,
+          "prixBarre": null,
+          "stock": 2,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "5",
+            "puissance_btu": 48000,
+            "surface_m2": 80
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "gree-gainable-inverter",
+      "nom": "Gainable Inverter",
+      "marque": "gree",
+      "categorie": "gainable",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Climatisation invisible par gaines pour villa ou bureaux.",
+      "descriptionLongue": "<p>Climatisation invisible par gaines pour villa ou bureaux.</p><p>Installation par nos techniciens sur devis : support, liaisons et mise en service.</p>",
+      "image": "gainable",
+      "caracteristiques": {
+        "inverter": true,
+        "gaz": "R32",
+        "classe_energie": "A+",
+        "niveau_sonore_db": 36,
+        "tropicalise": true,
+        "alimentation": "Triphasé 380 V"
+      },
+      "variantes": [
+        {
+          "sku": "GRE-GA-4CV",
+          "libelle": "4 CV (36 000 BTU)",
+          "attributs": {
+            "puissance": "4 CV"
+          },
+          "prix": 1350000,
+          "prixBarre": null,
+          "stock": 1,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "4",
+            "puissance_btu": 36000,
+            "surface_m2": 60
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "GRE-GA-5CV",
+          "libelle": "5 CV (48 000 BTU)",
+          "attributs": {
+            "puissance": "5 CV"
+          },
+          "prix": 1650000,
+          "prixBarre": null,
+          "stock": 1,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "5",
+            "puissance_btu": 48000,
+            "surface_m2": 80
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "hisense-climatiseur-armoire",
+      "nom": "Climatiseur armoire",
+      "marque": "hisense",
+      "categorie": "armoire",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Grand débit d’air pour restaurant, salle de fête ou lieu de prière.",
+      "descriptionLongue": "<p>Grand débit d’air pour restaurant, salle de fête ou lieu de prière.</p><p>Installation par nos techniciens sur devis : support, liaisons et mise en service.</p>",
+      "image": "armoire",
+      "caracteristiques": {
+        "inverter": false,
+        "gaz": "R410A",
+        "classe_energie": "B",
+        "niveau_sonore_db": 46,
+        "tropicalise": true,
+        "alimentation": "Triphasé 380 V"
+      },
+      "variantes": [
+        {
+          "sku": "HIS-AR-5CV",
+          "libelle": "5 CV (48 000 BTU)",
+          "attributs": {
+            "puissance": "5 CV"
+          },
+          "prix": 1250000,
+          "prixBarre": null,
+          "stock": 2,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "5",
+            "puissance_btu": 48000,
+            "surface_m2": 80
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "HIS-AR-6CV",
+          "libelle": "6 CV (60 000 BTU)",
+          "attributs": {
+            "puissance": "6 CV"
+          },
+          "prix": 1520000,
+          "prixBarre": null,
+          "stock": 1,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "puissance_cv": "6",
+            "puissance_btu": 60000,
+            "surface_m2": 100
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "samsung-refrigerateur-combine-no-frost",
+      "nom": "Réfrigérateur combiné No Frost",
+      "marque": "samsung",
+      "categorie": "refrigerateurs",
+      "etat": "NEUF",
+      "garantieMois": 24,
+      "mpn": null,
+      "misEnAvant": true,
+      "descriptionCourte": "Combiné sans givre à deux portes, avec bac fraîcheur.",
+      "descriptionLongue": "<p>Combiné sans givre à deux portes, avec bac fraîcheur.</p><p>Mesurez la porte et le passage avant de commander : la livraison à l’étage se confirme par téléphone.</p>",
+      "image": "refrigerateur",
+      "caracteristiques": {
+        "portes": 2,
+        "no_frost": true,
+        "classe_energie": "A+",
+        "dimensions": "178 × 60 × 66 cm",
+        "tropicalise": true
+      },
+      "variantes": [
+        {
+          "sku": "SAM-CB-340-INO",
+          "libelle": "340 L inox",
+          "attributs": {
+            "volume": "340 L",
+            "couleur": "Inox"
+          },
+          "prix": 429000,
+          "prixBarre": null,
+          "stock": 5,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 340
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "SAM-CB-340-BLA",
+          "libelle": "340 L blanc",
+          "attributs": {
+            "volume": "340 L",
+            "couleur": "Blanc"
+          },
+          "prix": 409000,
+          "prixBarre": null,
+          "stock": 3,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 340
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "lg-refrigerateur-deux-portes-smart-inverter",
+      "nom": "Réfrigérateur deux portes Smart Inverter",
+      "marque": "lg",
+      "categorie": "refrigerateurs",
+      "etat": "NEUF",
+      "garantieMois": 24,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Congélateur en haut et compresseur Inverter qui supporte les variations de courant.",
+      "descriptionLongue": "<p>Congélateur en haut et compresseur Inverter qui supporte les variations de courant.</p><p>Mesurez la porte et le passage avant de commander : la livraison à l’étage se confirme par téléphone.</p>",
+      "image": "refrigerateur",
+      "caracteristiques": {
+        "portes": 2,
+        "no_frost": true,
+        "classe_energie": "A++",
+        "dimensions": "168 × 60 × 71 cm",
+        "tropicalise": true
+      },
+      "variantes": [
+        {
+          "sku": "LG-2P-335",
+          "libelle": "335 L",
+          "attributs": {
+            "volume": "335 L"
+          },
+          "prix": 385000,
+          "prixBarre": 419000,
+          "stock": 6,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 335
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "LG-2P-423",
+          "libelle": "423 L",
+          "attributs": {
+            "volume": "423 L"
+          },
+          "prix": 515000,
+          "prixBarre": null,
+          "stock": 3,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 423
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "hisense-refrigerateur-une-porte",
+      "nom": "Réfrigérateur une porte",
+      "marque": "hisense",
+      "categorie": "refrigerateurs",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Petit réfrigérateur économique pour chambre, studio ou bureau.",
+      "descriptionLongue": "<p>Petit réfrigérateur économique pour chambre, studio ou bureau.</p><p>Mesurez la porte et le passage avant de commander : la livraison à l’étage se confirme par téléphone.</p>",
+      "image": "refrigerateur",
+      "caracteristiques": {
+        "portes": 1,
+        "no_frost": false,
+        "classe_energie": "A",
+        "dimensions": "85 × 50 × 52 cm",
+        "tropicalise": true
+      },
+      "variantes": [
+        {
+          "sku": "HIS-1P-94",
+          "libelle": "94 L",
+          "attributs": {
+            "volume": "94 L"
+          },
+          "prix": 89000,
+          "prixBarre": null,
+          "stock": 15,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 94
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "HIS-1P-150",
+          "libelle": "150 L",
+          "attributs": {
+            "volume": "150 L"
+          },
+          "prix": 135000,
+          "prixBarre": null,
+          "stock": 8,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 150
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "beko-refrigerateur-combine-trois-tiroirs",
+      "nom": "Réfrigérateur combiné trois tiroirs",
+      "marque": "beko",
+      "categorie": "refrigerateurs",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Réfrigérateur en haut, congélateur à trois tiroirs en bas.",
+      "descriptionLongue": "<p>Réfrigérateur en haut, congélateur à trois tiroirs en bas.</p><p>Mesurez la porte et le passage avant de commander : la livraison à l’étage se confirme par téléphone.</p>",
+      "image": "refrigerateur",
+      "caracteristiques": {
+        "portes": 2,
+        "no_frost": false,
+        "classe_energie": "A+",
+        "dimensions": "171 × 54 × 57 cm",
+        "tropicalise": true
+      },
+      "variantes": [
+        {
+          "sku": "BEK-3T-270",
+          "libelle": "270 L",
+          "attributs": {
+            "volume": "270 L"
+          },
+          "prix": 295000,
+          "prixBarre": null,
+          "stock": 4,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 270
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "haier-refrigerateur-americain",
+      "nom": "Réfrigérateur américain",
+      "marque": "haier",
+      "categorie": "refrigerateurs",
+      "etat": "NEUF",
+      "garantieMois": 24,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Grand volume à portes battantes, avec distributeur d’eau.",
+      "descriptionLongue": "<p>Grand volume à portes battantes, avec distributeur d’eau.</p><p>Mesurez la porte et le passage avant de commander : la livraison à l’étage se confirme par téléphone.</p>",
+      "image": "refrigerateur",
+      "caracteristiques": {
+        "portes": 2,
+        "no_frost": true,
+        "classe_energie": "A+",
+        "dimensions": "177 × 91 × 70 cm",
+        "tropicalise": true
+      },
+      "variantes": [
+        {
+          "sku": "HAI-AM-521",
+          "libelle": "521 L",
+          "attributs": {
+            "volume": "521 L"
+          },
+          "prix": 895000,
+          "prixBarre": null,
+          "stock": 2,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 521
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "sharp-refrigerateur-deux-portes-compact",
+      "nom": "Réfrigérateur deux portes compact",
+      "marque": "sharp",
+      "categorie": "refrigerateurs",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Deux portes compact et tropicalisé.",
+      "descriptionLongue": "<p>Deux portes compact et tropicalisé.</p><p>Mesurez la porte et le passage avant de commander : la livraison à l’étage se confirme par téléphone.</p>",
+      "image": "refrigerateur",
+      "caracteristiques": {
+        "portes": 2,
+        "no_frost": false,
+        "classe_energie": "A",
+        "dimensions": "143 × 54 × 55 cm",
+        "tropicalise": true
+      },
+      "variantes": [
+        {
+          "sku": "SHA-2P-205",
+          "libelle": "205 L",
+          "attributs": {
+            "volume": "205 L"
+          },
+          "prix": 215000,
+          "prixBarre": null,
+          "stock": 0,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 205
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "hisense-congelateur-coffre",
+      "nom": "Congélateur coffre",
+      "marque": "hisense",
+      "categorie": "congelateurs",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": true,
+      "descriptionCourte": "Coffre à congélation rapide, très utilisé en boutique et en poissonnerie.",
+      "descriptionLongue": "<p>Coffre à congélation rapide, très utilisé en boutique et en poissonnerie.</p><p>En cas de coupure de courant, gardez la porte fermée pour conserver le froid plus longtemps.</p>",
+      "image": "congelateur",
+      "caracteristiques": {
+        "format": "Coffre",
+        "no_frost": false,
+        "classe_energie": "A",
+        "dimensions": "85 × 94 × 56 cm",
+        "tropicalise": true
+      },
+      "variantes": [
+        {
+          "sku": "HIS-CO-198",
+          "libelle": "198 L",
+          "attributs": {
+            "volume": "198 L"
+          },
+          "prix": 175000,
+          "prixBarre": null,
+          "stock": 10,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 198
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "HIS-CO-297",
+          "libelle": "297 L",
+          "attributs": {
+            "volume": "297 L"
+          },
+          "prix": 245000,
+          "prixBarre": null,
+          "stock": 6,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 297
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "HIS-CO-420",
+          "libelle": "420 L",
+          "attributs": {
+            "volume": "420 L"
+          },
+          "prix": 345000,
+          "prixBarre": null,
+          "stock": 3,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 420
+          },
+          "classeLivraison": "TRES_VOLUMINEUX"
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "beko-congelateur-armoire",
+      "nom": "Congélateur armoire",
+      "marque": "beko",
+      "categorie": "congelateurs",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Congélateur vertical à tiroirs, facile à ranger.",
+      "descriptionLongue": "<p>Congélateur vertical à tiroirs, facile à ranger.</p><p>En cas de coupure de courant, gardez la porte fermée pour conserver le froid plus longtemps.</p>",
+      "image": "congelateur",
+      "caracteristiques": {
+        "format": "Armoire",
+        "no_frost": true,
+        "classe_energie": "A+",
+        "dimensions": "171 × 60 × 65 cm",
+        "tropicalise": true
+      },
+      "variantes": [
+        {
+          "sku": "BEK-CA-250",
+          "libelle": "250 L",
+          "attributs": {
+            "volume": "250 L"
+          },
+          "prix": 385000,
+          "prixBarre": null,
+          "stock": 3,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 250
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "midea-congelateur-coffre-double-porte",
+      "nom": "Congélateur coffre double porte",
+      "marque": "midea",
+      "categorie": "congelateurs",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Deux compartiments séparés pour les commerces.",
+      "descriptionLongue": "<p>Deux compartiments séparés pour les commerces.</p><p>En cas de coupure de courant, gardez la porte fermée pour conserver le froid plus longtemps.</p>",
+      "image": "congelateur",
+      "caracteristiques": {
+        "format": "Coffre",
+        "no_frost": false,
+        "classe_energie": "A",
+        "dimensions": "85 × 141 × 70 cm",
+        "tropicalise": true
+      },
+      "variantes": [
+        {
+          "sku": "MID-DP-510",
+          "libelle": "510 L",
+          "attributs": {
+            "volume": "510 L"
+          },
+          "prix": 465000,
+          "prixBarre": null,
+          "stock": 2,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 510
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "haier-vitrine-a-boissons",
+      "nom": "Vitrine à boissons",
+      "marque": "haier",
+      "categorie": "vitrines-refrigerees",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Vitrine verticale à porte vitrée pour boissons fraîches.",
+      "descriptionLongue": "<p>Vitrine verticale à porte vitrée pour boissons fraîches.</p><p>Éclairage intérieur et clayettes réglables.</p>",
+      "image": "vitrine",
+      "caracteristiques": {
+        "temperature": "Positive",
+        "portes": 1,
+        "dimensions": "190 × 60 × 60 cm",
+        "tropicalise": true
+      },
+      "variantes": [
+        {
+          "sku": "HAI-VB-310",
+          "libelle": "310 L",
+          "attributs": {
+            "volume": "310 L"
+          },
+          "prix": 395000,
+          "prixBarre": null,
+          "stock": 4,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 310
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "HAI-VB-420",
+          "libelle": "420 L",
+          "attributs": {
+            "volume": "420 L"
+          },
+          "prix": 485000,
+          "prixBarre": null,
+          "stock": 2,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 420
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "hisense-vitrine-double-porte",
+      "nom": "Vitrine double porte",
+      "marque": "hisense",
+      "categorie": "vitrines-refrigerees",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Grande vitrine à deux portes pour supérette.",
+      "descriptionLongue": "<p>Grande vitrine à deux portes pour supérette.</p><p>Éclairage intérieur et clayettes réglables.</p>",
+      "image": "vitrine",
+      "caracteristiques": {
+        "temperature": "Positive",
+        "portes": 2,
+        "dimensions": "199 × 110 × 71 cm",
+        "tropicalise": true
+      },
+      "variantes": [
+        {
+          "sku": "HIS-VD-758",
+          "libelle": "758 L",
+          "attributs": {
+            "volume": "758 L"
+          },
+          "prix": 895000,
+          "prixBarre": null,
+          "stock": 1,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_l": 758
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "froid-pro-chambre-froide-positive",
+      "nom": "Chambre froide positive",
+      "marque": "froid-pro",
+      "categorie": "chambres-froides",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": true,
+      "descriptionCourte": "Chambre froide standard pour fruits, légumes, boissons et produits laitiers.",
+      "descriptionLongue": "<p>Chambre froide standard pour fruits, légumes, boissons et produits laitiers.</p><p>Montage et mise en service sur place après visite technique. Prix hors maçonnerie et arrivée électrique.</p>",
+      "image": "chambre-froide",
+      "caracteristiques": {},
+      "variantes": [
+        {
+          "sku": "FP-CFP-6",
+          "libelle": "6 m³ positive",
+          "attributs": {
+            "volume": "6 m³"
+          },
+          "prix": 2450000,
+          "prixBarre": null,
+          "stock": 1,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "volume_m3": 6,
+            "dimensions_int": "2,00 × 1,50 × 2,00 m",
+            "epaisseur_panneau_mm": 80,
+            "temperature": "Positive",
+            "groupe_froid": "Monobloc 1,5 CV",
+            "alimentation": "Monophasé 220 V"
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "FP-CFP-12",
+          "libelle": "12 m³ positive",
+          "attributs": {
+            "volume": "12 m³"
+          },
+          "prix": 3650000,
+          "prixBarre": null,
+          "stock": 1,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "volume_m3": 12,
+            "dimensions_int": "3,00 × 2,00 × 2,00 m",
+            "epaisseur_panneau_mm": 80,
+            "temperature": "Positive",
+            "groupe_froid": "Split 2,5 CV",
+            "alimentation": "Triphasé 380 V"
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "froid-pro-chambre-froide-negative",
+      "nom": "Chambre froide négative",
+      "marque": "froid-pro",
+      "categorie": "chambres-froides",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Chambre froide standard pour poisson, viande et produits surgelés.",
+      "descriptionLongue": "<p>Chambre froide standard pour poisson, viande et produits surgelés.</p><p>Montage et mise en service sur place après visite technique. Prix hors maçonnerie et arrivée électrique.</p>",
+      "image": "chambre-froide",
+      "caracteristiques": {},
+      "variantes": [
+        {
+          "sku": "FP-CFN-6",
+          "libelle": "6 m³ négative",
+          "attributs": {
+            "volume": "6 m³"
+          },
+          "prix": 3250000,
+          "prixBarre": null,
+          "stock": 1,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "volume_m3": 6,
+            "dimensions_int": "2,00 × 1,50 × 2,00 m",
+            "epaisseur_panneau_mm": 100,
+            "temperature": "Négative",
+            "groupe_froid": "Split 2,5 CV",
+            "alimentation": "Monophasé 220 V"
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "FP-CFN-12",
+          "libelle": "12 m³ négative",
+          "attributs": {
+            "volume": "12 m³"
+          },
+          "prix": 4850000,
+          "prixBarre": null,
+          "stock": 1,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "volume_m3": 12,
+            "dimensions_int": "3,00 × 2,00 × 2,00 m",
+            "epaisseur_panneau_mm": 120,
+            "temperature": "Négative",
+            "groupe_froid": "Split 4 CV",
+            "alimentation": "Triphasé 380 V"
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "TRES_VOLUMINEUX"
+    },
+    {
+      "slug": "beko-cuisiniere-4-feux-avec-four",
+      "nom": "Cuisinière 4 feux avec four",
+      "marque": "beko",
+      "categorie": "cuisinieres",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": true,
+      "descriptionCourte": "Quatre feux gaz, four à gaz et couvercle en verre.",
+      "descriptionLongue": "<p>Quatre feux gaz, four à gaz et couvercle en verre.</p><p>Bouteille de gaz et détendeur non fournis.</p>",
+      "image": "cuisiniere",
+      "caracteristiques": {
+        "feux": 4,
+        "energie": "Gaz",
+        "four": true,
+        "largeur_cm": 60,
+        "capacite_four_l": 65
+      },
+      "variantes": [
+        {
+          "sku": "BEK-C4-INO",
+          "libelle": "Inox",
+          "attributs": {
+            "couleur": "Inox"
+          },
+          "prix": 189000,
+          "prixBarre": 209000,
+          "stock": 6,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        },
+        {
+          "sku": "BEK-C4-NOI",
+          "libelle": "Noir",
+          "attributs": {
+            "couleur": "Noir"
+          },
+          "prix": 189000,
+          "prixBarre": 209000,
+          "stock": 4,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "midea-cuisiniere-5-feux-mixte",
+      "nom": "Cuisinière 5 feux mixte",
+      "marque": "midea",
+      "categorie": "cuisinieres",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Cinq feux gaz et four électrique pour les grandes familles.",
+      "descriptionLongue": "<p>Cinq feux gaz et four électrique pour les grandes familles.</p><p>Bouteille de gaz et détendeur non fournis.</p>",
+      "image": "cuisiniere",
+      "caracteristiques": {
+        "feux": 5,
+        "energie": "Mixte",
+        "four": true,
+        "largeur_cm": 90,
+        "capacite_four_l": 100
+      },
+      "variantes": [
+        {
+          "sku": "MID-C5-INO",
+          "libelle": "Inox",
+          "attributs": {
+            "couleur": "Inox"
+          },
+          "prix": 345000,
+          "prixBarre": null,
+          "stock": 3,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "hisense-cuisiniere-3-feux-et-1-plaque",
+      "nom": "Cuisinière 3 feux et 1 plaque",
+      "marque": "hisense",
+      "categorie": "cuisinieres",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Format compact de 50 cm, avec une plaque électrique pour les jours sans gaz.",
+      "descriptionLongue": "<p>Format compact de 50 cm, avec une plaque électrique pour les jours sans gaz.</p><p>Bouteille de gaz et détendeur non fournis.</p>",
+      "image": "cuisiniere",
+      "caracteristiques": {
+        "feux": 4,
+        "energie": "Mixte",
+        "four": true,
+        "largeur_cm": 50,
+        "capacite_four_l": 55
+      },
+      "variantes": [
+        {
+          "sku": "HIS-C3-BLA",
+          "libelle": "Blanc",
+          "attributs": {
+            "couleur": "Blanc"
+          },
+          "prix": 129000,
+          "prixBarre": null,
+          "stock": 8,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "bosch-four-encastrable-multifonction",
+      "nom": "Four encastrable multifonction",
+      "marque": "bosch",
+      "categorie": "fours",
+      "etat": "NEUF",
+      "garantieMois": 24,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Four à chaleur tournante.",
+      "descriptionLongue": "<p>Four à chaleur tournante.</p><p>Encastrement standard de 60 cm.</p>",
+      "image": "four",
+      "caracteristiques": {
+        "capacite_l": 71,
+        "energie": "Électrique",
+        "nettoyage": "Catalyse",
+        "largeur_cm": 60
+      },
+      "variantes": [
+        {
+          "sku": "BOS-FOUR-71",
+          "libelle": "Inox",
+          "attributs": {
+            "couleur": "Inox"
+          },
+          "prix": 285000,
+          "prixBarre": null,
+          "stock": 3,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "MOYEN"
+    },
+    {
+      "slug": "electrolux-plaque-4-feux-gaz",
+      "nom": "Plaque 4 feux gaz",
+      "marque": "electrolux",
+      "categorie": "plaques-de-cuisson",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Plaque à encastrer avec allumage intégré et supports en fonte.",
+      "descriptionLongue": "<p>Plaque à encastrer avec allumage intégré et supports en fonte.</p><p>Bouteille de gaz et détendeur non fournis.</p>",
+      "image": "plaque",
+      "caracteristiques": {
+        "feux": 4,
+        "energie": "Gaz",
+        "largeur_cm": 60
+      },
+      "variantes": [
+        {
+          "sku": "ELX-PL-60",
+          "libelle": "Inox",
+          "attributs": {
+            "couleur": "Inox"
+          },
+          "prix": 98000,
+          "prixBarre": null,
+          "stock": 7,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "MOYEN"
+    },
+    {
+      "slug": "whirlpool-hotte-decorative",
+      "nom": "Hotte décorative",
+      "marque": "whirlpool",
+      "categorie": "hottes",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Hotte murale à trois vitesses avec filtres lavables.",
+      "descriptionLongue": "<p>Hotte murale à trois vitesses avec filtres lavables.</p><p>Évacuation extérieure ou recyclage.</p>",
+      "image": "hotte",
+      "caracteristiques": {
+        "type_hotte": "Décorative",
+        "debit_m3h": 430,
+        "niveau_sonore_db": 62
+      },
+      "variantes": [
+        {
+          "sku": "WHI-HO-60",
+          "libelle": "60 cm",
+          "attributs": {
+            "largeur": "60 cm"
+          },
+          "prix": 95000,
+          "prixBarre": null,
+          "stock": 5,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "largeur_cm": 60
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "WHI-HO-90",
+          "libelle": "90 cm",
+          "attributs": {
+            "largeur": "90 cm"
+          },
+          "prix": 139000,
+          "prixBarre": null,
+          "stock": 2,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "largeur_cm": 90
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "MOYEN"
+    },
+    {
+      "slug": "lg-machine-a-laver-frontale-inverter",
+      "nom": "Machine à laver frontale Inverter",
+      "marque": "lg",
+      "categorie": "machines-a-laver",
+      "etat": "NEUF",
+      "garantieMois": 24,
+      "mpn": null,
+      "misEnAvant": true,
+      "descriptionCourte": "Moteur à entraînement direct et programmes rapides.",
+      "descriptionLongue": "<p>Moteur à entraînement direct et programmes rapides.</p><p>Prévoyez une arrivée d’eau, une évacuation et une prise avec terre.</p>",
+      "image": "lave-linge",
+      "caracteristiques": {
+        "chargement": "Hublot",
+        "classe_energie": "A+++",
+        "inverter": true
+      },
+      "variantes": [
+        {
+          "sku": "LG-ML-7KG",
+          "libelle": "7 kg",
+          "attributs": {
+            "capacite": "7 kg"
+          },
+          "prix": 289000,
+          "prixBarre": null,
+          "stock": 6,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_kg": 7,
+            "essorage_tr_min": 1200
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "LG-ML-9KG",
+          "libelle": "9 kg",
+          "attributs": {
+            "capacite": "9 kg"
+          },
+          "prix": 375000,
+          "prixBarre": 399000,
+          "stock": 4,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_kg": 9,
+            "essorage_tr_min": 1400
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "samsung-machine-a-laver-a-chargement-par-le-dessus",
+      "nom": "Machine à laver à chargement par le dessus",
+      "marque": "samsung",
+      "categorie": "machines-a-laver",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Lavage automatique avec tambour inox.",
+      "descriptionLongue": "<p>Lavage automatique avec tambour inox.</p><p>Prévoyez une arrivée d’eau, une évacuation et une prise avec terre.</p>",
+      "image": "lave-linge",
+      "caracteristiques": {
+        "chargement": "Dessus",
+        "classe_energie": "A",
+        "inverter": false
+      },
+      "variantes": [
+        {
+          "sku": "SAM-TOP-8KG",
+          "libelle": "8 kg",
+          "attributs": {
+            "capacite": "8 kg"
+          },
+          "prix": 215000,
+          "prixBarre": null,
+          "stock": 5,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_kg": 8,
+            "essorage_tr_min": 700
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "SAM-TOP-12KG",
+          "libelle": "12 kg",
+          "attributs": {
+            "capacite": "12 kg"
+          },
+          "prix": 295000,
+          "prixBarre": null,
+          "stock": 2,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_kg": 12,
+            "essorage_tr_min": 700
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "hisense-machine-a-laver-semi-automatique",
+      "nom": "Machine à laver semi-automatique",
+      "marque": "hisense",
+      "categorie": "machines-a-laver",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Deux bacs et faible consommation d’eau.",
+      "descriptionLongue": "<p>Deux bacs et faible consommation d’eau.</p><p>Fonctionne aussi sans arrivée d’eau : remplissage à la main.</p>",
+      "image": "lave-linge",
+      "caracteristiques": {
+        "chargement": "Semi-auto",
+        "classe_energie": "B",
+        "inverter": false
+      },
+      "variantes": [
+        {
+          "sku": "HIS-SA-7KG",
+          "libelle": "7 kg",
+          "attributs": {
+            "capacite": "7 kg"
+          },
+          "prix": 95000,
+          "prixBarre": null,
+          "stock": 14,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_kg": 7,
+            "essorage_tr_min": 1300
+          },
+          "classeLivraison": null
+        },
+        {
+          "sku": "HIS-SA-10KG",
+          "libelle": "10 kg",
+          "attributs": {
+            "capacite": "10 kg"
+          },
+          "prix": 129000,
+          "prixBarre": null,
+          "stock": 9,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_kg": 10,
+            "essorage_tr_min": 1300
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "beko-seche-linge-a-condensation",
+      "nom": "Sèche-linge à condensation",
+      "marque": "beko",
+      "categorie": "seche-linge",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Pour la saison des pluies : pas de gaine d’évacuation à prévoir.",
+      "descriptionLongue": "<p>Pour la saison des pluies : pas de gaine d’évacuation à prévoir.</p><p>Bac d’eau à vider après chaque cycle.</p>",
+      "image": "seche-linge",
+      "caracteristiques": {
+        "sechage": "Condensation",
+        "classe_energie": "B"
+      },
+      "variantes": [
+        {
+          "sku": "BEK-SL-8",
+          "libelle": "8 kg",
+          "attributs": {
+            "capacite": "8 kg"
+          },
+          "prix": 319000,
+          "prixBarre": null,
+          "stock": 2,
+          "poidsGrammes": null,
+          "caracteristiques": {
+            "capacite_kg": 8
+          },
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "bosch-lave-vaisselle-13-couverts",
+      "nom": "Lave-vaisselle 13 couverts",
+      "marque": "bosch",
+      "categorie": "lave-vaisselle",
+      "etat": "NEUF",
+      "garantieMois": 24,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Lave-vaisselle posable silencieux avec demi-charge.",
+      "descriptionLongue": "<p>Lave-vaisselle posable silencieux avec demi-charge.</p><p>Prévoyez une arrivée d’eau, une évacuation et une prise avec terre.</p>",
+      "image": "lave-vaisselle",
+      "caracteristiques": {
+        "couverts": 13,
+        "classe_energie": "A++",
+        "niveau_sonore_db": 46,
+        "largeur_cm": 60
+      },
+      "variantes": [
+        {
+          "sku": "BOS-LV-13",
+          "libelle": "Inox",
+          "attributs": {
+            "couleur": "Inox"
+          },
+          "prix": 365000,
+          "prixBarre": null,
+          "stock": 3,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "VOLUMINEUX"
+    },
+    {
+      "slug": "binatone-ventilateur-sur-pied",
+      "nom": "Ventilateur sur pied",
+      "marque": "binatone",
+      "categorie": "ventilateurs",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Hauteur réglable, trois vitesses et oscillation.",
+      "descriptionLongue": "<p>Hauteur réglable, trois vitesses et oscillation.</p><p>Grille démontable pour le nettoyage.</p>",
+      "image": "ventilateur",
+      "caracteristiques": {
+        "type_ventilateur": "Sur pied",
+        "diametre_cm": 40,
+        "vitesses": 3,
+        "puissance_w": 55
+      },
+      "variantes": [
+        {
+          "sku": "BIN-VP-NOI",
+          "libelle": "Noir",
+          "attributs": {
+            "couleur": "Noir"
+          },
+          "prix": 19500,
+          "prixBarre": null,
+          "stock": 30,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        },
+        {
+          "sku": "BIN-VP-BLA",
+          "libelle": "Blanc",
+          "attributs": {
+            "couleur": "Blanc"
+          },
+          "prix": 19500,
+          "prixBarre": null,
+          "stock": 22,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "PETIT"
+    },
+    {
+      "slug": "midea-ventilateur-de-plafond",
+      "nom": "Ventilateur de plafond",
+      "marque": "midea",
+      "categorie": "ventilateurs",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Grand brassage d’air et télécommande.",
+      "descriptionLongue": "<p>Grand brassage d’air et télécommande.</p><p>Pose au plafond à prévoir.</p>",
+      "image": "ventilateur",
+      "caracteristiques": {
+        "type_ventilateur": "Plafond",
+        "diametre_cm": 142,
+        "vitesses": 5,
+        "puissance_w": 70
+      },
+      "variantes": [
+        {
+          "sku": "MID-VPL",
+          "libelle": "Blanc",
+          "attributs": {
+            "couleur": "Blanc"
+          },
+          "prix": 39500,
+          "prixBarre": null,
+          "stock": 11,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "MOYEN"
+    },
+    {
+      "slug": "samsung-micro-ondes-avec-gril",
+      "nom": "Micro-ondes avec gril",
+      "marque": "samsung",
+      "categorie": "micro-ondes",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Réchauffe, décongèle et grille.",
+      "descriptionLongue": "<p>Réchauffe, décongèle et grille.</p><p>Plateau tournant en verre.</p>",
+      "image": "micro-ondes",
+      "caracteristiques": {
+        "capacite_l": 28,
+        "puissance_w": 900,
+        "gril": true
+      },
+      "variantes": [
+        {
+          "sku": "SAM-MO-28",
+          "libelle": "Noir",
+          "attributs": {
+            "couleur": "Noir"
+          },
+          "prix": 79000,
+          "prixBarre": 89000,
+          "stock": 9,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "MOYEN"
+    },
+    {
+      "slug": "sharp-micro-ondes-simple",
+      "nom": "Micro-ondes simple",
+      "marque": "sharp",
+      "categorie": "micro-ondes",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Commandes mécaniques faciles à utiliser.",
+      "descriptionLongue": "<p>Commandes mécaniques faciles à utiliser.</p><p>Idéal pour réchauffer au quotidien.</p>",
+      "image": "micro-ondes",
+      "caracteristiques": {
+        "capacite_l": 20,
+        "puissance_w": 700,
+        "gril": false
+      },
+      "variantes": [
+        {
+          "sku": "SHA-MO-20",
+          "libelle": "Blanc",
+          "attributs": {
+            "couleur": "Blanc"
+          },
+          "prix": 49000,
+          "prixBarre": null,
+          "stock": 12,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "MOYEN"
+    },
+    {
+      "slug": "moulinex-blender-avec-moulin",
+      "nom": "Blender avec moulin",
+      "marque": "moulinex",
+      "categorie": "mixeurs",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": true,
+      "descriptionCourte": "Pour les jus de bouye et de bissap, les sauces et les épices.",
+      "descriptionLongue": "<p>Pour les jus de bouye et de bissap, les sauces et les épices.</p><p>Lames inox et moulin à épices.</p>",
+      "image": "mixeur",
+      "caracteristiques": {
+        "puissance_w": 600,
+        "bol_l": 1.5,
+        "bol_matiere": "Plastique"
+      },
+      "variantes": [
+        {
+          "sku": "MOU-BL-15",
+          "libelle": "Blanc",
+          "attributs": {
+            "couleur": "Blanc"
+          },
+          "prix": 34500,
+          "prixBarre": null,
+          "stock": 18,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "PETIT"
+    },
+    {
+      "slug": "philips-blender-bol-en-verre",
+      "nom": "Blender bol en verre",
+      "marque": "philips",
+      "categorie": "mixeurs",
+      "etat": "NEUF",
+      "garantieMois": 24,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Bol en verre résistant et moteur puissant.",
+      "descriptionLongue": "<p>Bol en verre résistant et moteur puissant.</p><p>Pile la glace.</p>",
+      "image": "mixeur",
+      "caracteristiques": {
+        "puissance_w": 800,
+        "bol_l": 2,
+        "bol_matiere": "Verre"
+      },
+      "variantes": [
+        {
+          "sku": "PHI-BL-20",
+          "libelle": "Noir",
+          "attributs": {
+            "couleur": "Noir"
+          },
+          "prix": 52000,
+          "prixBarre": null,
+          "stock": 7,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "PETIT"
+    },
+    {
+      "slug": "tefal-fer-a-vapeur",
+      "nom": "Fer à vapeur",
+      "marque": "tefal",
+      "categorie": "fers-a-repasser",
+      "etat": "NEUF",
+      "garantieMois": 12,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Semelle antiadhésive et jet de vapeur pour les boubous et le bazin.",
+      "descriptionLongue": "<p>Semelle antiadhésive et jet de vapeur pour les boubous et le bazin.</p><p>Réservoir facile à remplir.</p>",
+      "image": "fer",
+      "caracteristiques": {
+        "puissance_w": 2400,
+        "type_fer": "Vapeur",
+        "semelle": "Antiadhésive"
+      },
+      "variantes": [
+        {
+          "sku": "TEF-FV-24",
+          "libelle": "Bleu",
+          "attributs": {
+            "couleur": "Bleu"
+          },
+          "prix": 27500,
+          "prixBarre": null,
+          "stock": 20,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "PETIT"
+    },
+    {
+      "slug": "philips-centrale-vapeur",
+      "nom": "Centrale vapeur",
+      "marque": "philips",
+      "categorie": "fers-a-repasser",
+      "etat": "NEUF",
+      "garantieMois": 24,
+      "mpn": null,
+      "misEnAvant": false,
+      "descriptionCourte": "Pour repasser vite de grandes quantités de linge.",
+      "descriptionLongue": "<p>Pour repasser vite de grandes quantités de linge.</p><p>Réservoir amovible.</p>",
+      "image": "fer",
+      "caracteristiques": {
+        "puissance_w": 2600,
+        "type_fer": "Centrale",
+        "semelle": "Céramique"
+      },
+      "variantes": [
+        {
+          "sku": "PHI-CV-26",
+          "libelle": "Blanc",
+          "attributs": {
+            "couleur": "Blanc"
+          },
+          "prix": 98000,
+          "prixBarre": null,
+          "stock": 4,
+          "poidsGrammes": null,
+          "caracteristiques": {},
+          "classeLivraison": null
+        }
+      ],
+      "classeLivraison": "PETIT"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# Secrets
+.env
+.env.*
+!.env.exemple
+
+# Java / Maven
+backend/target/
+*.class
+*.log
+hs_err_pid*
+
+# Node / Angular
+node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+
+# IDE et système
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Claude Code (réglages locaux)
+.claude/settings.local.json
+
+# Certificats TLS (autosignés en local et en CI, Let's Encrypt en production) : jamais dans Git
+infra/certificats/
+*.pem
+*.key
+
+# Captures d'écran de recette (lourdes, régénérables)
+/docs/captures/
+/infra/scripts/captures/sorties*/
+
+# Sauvegardes : configuration, clés privées et fichiers de base
+sauvegarde.env
+surveillance.env
+*.cle-age
+*.dump
+*.dump.age
+
+# Python
+__pycache__/

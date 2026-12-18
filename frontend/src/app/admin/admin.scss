@@ -1,0 +1,196 @@
+// Styles partagés du back-office : dense, sobre, uniquement des variables de design.
+:host {
+  display: block;
+}
+
+.adm-page {
+  padding-block: var(--espace-6);
+}
+
+.adm-titre {
+  margin: 0 0 var(--espace-4);
+  font-size: var(--taille-xl);
+}
+
+.adm-carte {
+  padding: var(--espace-4);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-md);
+}
+
+.adm-formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+
+.adm-etiquette {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-1);
+  font-size: var(--taille-sm);
+  font-weight: 600;
+}
+
+.adm-saisie {
+  min-height: 2.75rem;
+  padding: var(--espace-2) var(--espace-3);
+  font: inherit;
+  font-size: 1rem; // 16 px : pas de zoom sur iPhone
+  font-weight: 400;
+  color: var(--couleur-texte);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure-forte, var(--couleur-bordure));
+  border-radius: var(--rayon-sm);
+}
+
+.adm-code {
+  font-family: var(--police-mono);
+  letter-spacing: 0.15em;
+  text-align: center;
+}
+
+.adm-erreur,
+.adm-info,
+.adm-alerte {
+  margin: 0;
+  padding: var(--espace-3) var(--espace-4);
+  border-radius: var(--rayon-sm);
+  border-inline-start: 4px solid;
+}
+
+.adm-erreur {
+  color: var(--couleur-danger-fonce);
+  background: var(--couleur-danger-leger);
+  border-color: var(--couleur-danger);
+}
+
+.adm-info {
+  color: var(--couleur-succes-fonce);
+  background: var(--couleur-succes-leger);
+  border-color: var(--couleur-succes);
+}
+
+.adm-alerte {
+  color: var(--couleur-texte);
+  background: var(--couleur-alerte-fond);
+  border-color: var(--couleur-alerte);
+}
+
+.adm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+
+.adm-tableau-conteneur {
+  overflow-x: auto;
+}
+
+.adm-tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--taille-sm);
+
+  th,
+  td {
+    padding: var(--espace-2) var(--espace-3);
+    text-align: start;
+    vertical-align: top;
+    border-bottom: 1px solid var(--couleur-bordure);
+  }
+
+  th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+// Petit écran : chaque ligne devient une fiche (libellé de colonne devant chaque valeur), sans défilement horizontal
+@media (max-width: 47.99rem) {
+  .adm-tableau--fiches {
+    thead {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tr {
+      display: block;
+      padding-block: var(--espace-3);
+      border-bottom: 1px solid var(--couleur-bordure);
+    }
+
+    td {
+      display: block;
+      padding: var(--espace-1) 0;
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+
+    td[data-libelle]::before {
+      content: attr(data-libelle) ' : ';
+      font-weight: 600;
+    }
+  }
+}
+
+.adm-mono {
+  font-family: var(--police-mono);
+}
+
+.adm-codes-secours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-2);
+  margin: 0;
+  padding: var(--espace-3);
+  list-style: none;
+  background: var(--couleur-fond);
+  border: 1px dashed var(--couleur-bordure);
+
+  li {
+    font-family: var(--police-mono);
+    font-size: var(--taille-base);
+  }
+}
+
+.adm-case {
+  display: flex;
+  gap: var(--espace-3);
+  align-items: flex-start;
+  min-height: 2.75rem;
+  font-size: var(--taille-sm);
+
+  input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+@media print {
+  .adm-codes-secours {
+    border: 0;
+  }
+}
+
+/* Bouton d'apparence de lien (actions de tableau) : zone tactile d'au moins 44 px. */
+.adm-lien {
+  min-height: 2.75rem;
+  padding: 0 var(--espace-2);
+  border: 0;
+  background: none;
+  color: var(--couleur-accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+// Un fieldset ou un champ fichier ne doit jamais élargir la page (largeur minimale intrinsèque)
+fieldset { min-width: 0; margin: 0; }
+.adm-etiquette { min-width: 0; }
+input[type='file'] { width: 100%; max-width: 100%; }

@@ -1,0 +1,303 @@
+name: CI
+
+on:
+  # Branches de phase et main, à chaque push : les tests backend et frontend seulement.
+  push:
+    branches: [main, 'phase-**']
+    # Un push de documentation seule ne lance rien (quota de minutes partagé)
+    paths-ignore: ['docs/**', '**.md']
+  # Tout le reste (contrôles d'infra, parcours d'achat, image Docker) : pull request vers main et lancement à la main.
+  # N'ouvrir la pull request qu'à la fin d'une phase : chacun de ses push relance tout.
+  pull_request:
+    branches: [main]
+    # Pas de paths-ignore ici : une pull request de documentation seule doit aussi rendre les contrôles obligatoires du
+    # ruleset (sinon elle reste bloquée). Le filtre « changements » ignore les jobs inutiles ; ils rendent alors « skipping ».
+  workflow_dispatch:
+
+# Hors de main, un nouveau push annule le run précédent de la même branche. Rien n'est perdu : le filtre ci-dessous
+# compare au dernier push dont la CI a RÉUSSI, donc ce qu'un run annulé ou rouge devait tester l'est au suivant.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  # Détecte les parties du dépôt modifiées pour ne lancer que les jobs utiles.
+  changements:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      backend: ${{ github.event_name == 'workflow_dispatch' || steps.filtre.outputs.backend == 'true' }}
+      frontend: ${{ github.event_name == 'workflow_dispatch' || steps.filtre.outputs.frontend == 'true' }}
+      infra: ${{ github.event_name == 'workflow_dispatch' || steps.filtre.outputs.infra == 'true' }}
+      image: ${{ github.event_name == 'workflow_dispatch' || steps.filtre.outputs.image == 'true' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # Historique complet : le filtre et le contrôle des migrations comparent à un commit antérieur
+          fetch-depth: 0
+
+      # Push : le dernier commit de la branche dont la CI a réussi (le plus souvent, le push précédent). À défaut
+      # (premier push d'une branche, historique réécrit) : le point de départ depuis main.
+      - name: Point de comparaison
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+          BRANCHE: ${{ github.ref_name }}
+        run: |
+          base="$BASE_PR"
+          if [ -z "$base" ]; then
+            base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=$BRANCHE&event=push&status=success&per_page=1"               --jq '.workflow_runs[0].head_sha // ""') || base=""
+            git merge-base --is-ancestor "$base" HEAD 2>/dev/null || base=""
+          fi
+          [ -n "$base" ] || base=$(git merge-base origin/main HEAD)
+          [ "$base" != "$(git rev-parse HEAD)" ] || base=$(git rev-parse HEAD~1)
+          echo "Comparaison avec $base"
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+
+      # Ici et non dans un job à part : quelques secondes, sans minute facturée de plus (CLAUDE.md, règle 12)
+      - name: Migrations compatibles avec la version précédente
+        run: |
+          python3 infra/scripts/verifier_migrations.py --auto-test
+          python3 infra/scripts/verifier_migrations.py --base "${{ steps.base.outputs.sha }}"
+
+      - uses: dorny/paths-filter@v4
+        id: filtre
+        if: github.event_name != 'workflow_dispatch'
+        with:
+          base: ${{ steps.base.outputs.sha }}
+          filters: |
+            backend:
+              - 'backend/**'
+              - '.github/workflows/ci.yml'
+            frontend:
+              - 'frontend/**'
+              - '.github/workflows/ci.yml'
+            infra:
+              - 'infra/**'
+              - '.env.exemple'
+              - '.github/workflows/ci.yml'
+            image:
+              - 'frontend/Dockerfile'
+              - 'frontend/.dockerignore'
+              - 'frontend/angular.json'
+              - 'frontend/public/**'
+              - 'infra/scripts/verifier_image_sans_demo.sh'
+              - '.github/workflows/ci.yml'
+
+  # Le ruleset de main exige le contrôle « Backend (compilation et tests) (20261127) » (nom de la matrice, graine fixe). Quand
+  # le backend n'a pas changé, le vrai job est ignoré et ce nom ne serait jamais rendu : la fusion resterait bloquée.
+  # Ce job porte le même nom et rend toujours un statut dans ce cas ; les deux ne tournent jamais ensemble.
+  backend-inchange:
+    name: Backend (compilation et tests) (20261127)
+    needs: changements
+    if: needs.changements.outputs.backend != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Aucun changement du backend, tests non nécessaires."
+
+  backend:
+    name: Backend (compilation et tests)
+    needs: changements
+    if: needs.changements.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    # Les tests tournent dans un ordre aléatoire : trois graines différentes révèlent les dépendances à l'ordre.
+    # Sur une branche de phase et sur la pull request, une seule graine (quota de minutes partagé) ; les trois sur main.
+    # Pour rejouer un échec : -Dsurefire.runOrder.random.seed=N -Djunit.jupiter.execution.order.random.seed=N
+    strategy:
+      fail-fast: false
+      matrix:
+        graine: ${{ fromJSON((github.event_name == 'pull_request' || startsWith(github.ref, 'refs/heads/phase-')) && '[20261127]' || '[20261127, 7919, 314159265]') }}
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # Docker est disponible sur ubuntu-latest : Testcontainers démarre PostgreSQL et Redis.
+      - name: Compilation et tests (graine ${{ matrix.graine }})
+        run: >-
+          ./mvnw -B verify
+          -Dsurefire.runOrder.random.seed=${{ matrix.graine }}
+          -Djunit.jupiter.execution.order.random.seed=${{ matrix.graine }}
+
+      - name: Rapports de tests
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapports-tests-backend-${{ matrix.graine }}
+          path: backend/target/surefire-reports/
+
+  frontend:
+    name: Frontend (tests et build SSR)
+    needs: changements
+    if: needs.changements.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Installation des dépendances
+        run: npm ci
+
+      - name: Tests unitaires
+        run: npm test -- --watch=false
+
+      - name: Build de production (navigateur + SSR)
+        run: npm run build
+
+  infra:
+    name: Infra (contrôles de sécurité de docker-compose)
+    needs: changements
+    if: github.event_name != 'push' && needs.changements.outputs.infra == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # docker compose exige le fichier .env : valeurs factices de l'exemple
+      - name: Fichier .env factice
+        run: cp .env.exemple .env
+
+      - name: Le frontend SSR ne reçoit aucun secret
+        run: python3 infra/scripts/verifier_env_frontend.py
+
+      # Les trois modes : https (ADR 0006, certificat jetable pour le test), http (développement local) et
+      # derriere-frontal (serveur, ADR 0012). Mêmes montages que infra/docker-compose.yml.
+      - name: Configuration nginx valide (modes https, http et derrière le frontal)
+        run: |
+          mkdir -p "$RUNNER_TEMP/certificats"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=localhost" \
+            -keyout "$RUNNER_TEMP/certificats/privkey.pem" -out "$RUNNER_TEMP/certificats/fullchain.pem"
+          chmod 644 "$RUNNER_TEMP/certificats/privkey.pem"
+          for mode in https http derriere-frontal; do
+            echo "Mode $mode"
+            docker run --rm \
+              -v "$PWD/infra/nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro" \
+              -v "$PWD/infra/nginx/commun/emplacements.conf.template:/etc/nginx/templates/commun/emplacements.conf.template:ro" \
+              -v "$PWD/infra/nginx/modes/$mode.conf.template:/etc/nginx/templates/mode/serveurs.conf.template:ro" \
+              -v "$RUNNER_TEMP/certificats:/etc/nginx/certificats:ro" \
+              -e NGINX_CERTIFICAT=/etc/nginx/certificats/fullchain.pem -e NGINX_CLE_CERTIFICAT=/etc/nginx/certificats/privkey.pem \
+              -e NGINX_DEBIT_API=20r/s -e NGINX_RAFALE_API=100 -e NGINX_DEBIT_RECHERCHE=5r/s -e NGINX_RAFALE_RECHERCHE=40 \
+              -e NGINX_DEBIT_PAGES=10r/s -e NGINX_RAFALE_PAGES=80 -e NGINX_TAILLE_MAX_IMPORT=6m \
+              -e NGINX_CSP_ENTETE=Content-Security-Policy-Report-Only \
+              -e NGINX_MICRO_CACHE_ACTIF=1 -e NGINX_MICRO_CACHE_DUREE=5s nginx:1.29-alpine nginx -t
+          done
+
+      - name: Aucun secret suivi par Git (.env, clés, certificats, mots de passe nginx)
+        run: |
+          ! git ls-files | grep -E '(^|/)\.env($|\.)|\.(pem|key|htpasswd|p12|pfx)$' | grep -v '\.env\.exemple$'
+
+      - name: Frontal du serveur et scripts d'exploitation valides
+        run: |
+          bash infra/scripts/verifier_nginx_serveur.sh
+          for script in infra/serveur/boutique.sh infra/serveur/preparer-serveur.sh infra/serveur/deployer.sh infra/serveur/ssh/* infra/serveur/essai/*.sh infra/sauvegarde/*.sh infra/sauvegarde/essai/*.sh; do
+            bash -n "$script"
+          done
+
+      - name: Garde de repli du déploiement et dossier des médias de production
+        run: bash infra/serveur/essai/essai-garde-repli.sh
+
+      - name: Surveillance du serveur (décisions d'alerte et lectures)
+        run: python3 infra/surveillance/test_surveillance.py
+
+      - name: Registre des images (versions conservées)
+        run: python3 infra/scripts/test_purger_images.py
+
+      - name: En-têtes de sécurité de nginx (caméra, CSP, isolation) selon l'adresse
+        run: bash infra/scripts/verifier_entetes_nginx.sh
+
+      - name: Micro-cache des pages publiques (cookie, pages à jeton, suivi publicitaire)
+        run: bash infra/scripts/verifier_micro_cache.sh
+
+      - name: La limitation de nginx compte un /64 IPv6 comme un seul client
+        run: bash infra/scripts/verifier_limite_ipv6.sh
+
+      # Aucun jeton secret (suivi de commande, e-mails de compte) dans les journaux nginx, Referer compris
+      - name: Les journaux nginx ne contiennent aucun jeton
+        run: bash infra/scripts/verifier_journaux_nginx.sh
+
+  # Parcours d'achat avec installation dans la vraie pile (nginx, SSR, backend, base de démonstration) : les tests
+  # unitaires ne voient pas un total du tunnel différent de celui du serveur.
+  parcours:
+    name: Parcours d'achat avec installation (navigateur)
+    needs: changements
+    if: >-
+      github.event_name != 'push' && (needs.changements.outputs.backend == 'true'
+      || needs.changements.outputs.frontend == 'true' || needs.changements.outputs.infra == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      # Valeurs de l'exemple et clés jetables, propres à ce job
+      - name: Fichier .env de CI
+        run: |
+          cp .env.exemple .env
+          sed -i "s|^JWT_SECRET=.*|JWT_SECRET=$(openssl rand -base64 48 | tr -d '\n')|" .env
+          sed -i "s|^ADMIN_CLE_CHIFFREMENT=.*|ADMIN_CLE_CHIFFREMENT=$(openssl rand -base64 32 | tr -d '\n')|" .env
+
+      - name: Démarrage de la pile avec les données de démonstration
+        env:
+          DEMO: '1'
+        run: >-
+          docker compose -f infra/docker-compose.yml -f infra/docker-compose.dev.yml
+          up -d --build --wait --wait-timeout 900
+
+      - name: Attente du catalogue de démonstration
+        run: |
+          for i in $(seq 1 60); do
+            curl -fsS -o /dev/null http://localhost:8098/api/produits/samsung-split-inverter-windfree && exit 0
+            sleep 5
+          done
+          echo "::error::Le catalogue de démonstration n'est pas disponible"; exit 1
+
+      # playwright-core (pilote seul) avec le Chrome de la machine de CI, installé hors dépôt
+      - name: Parcours d'achat avec installation
+        working-directory: infra/scripts/captures
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          npm install --no-save --no-package-lock playwright-core
+          node tunnel-installation.mjs
+          node suivi-evenements.mjs
+
+      - name: Journaux de la pile
+        if: failure()
+        run: docker compose -f infra/docker-compose.yml -f infra/docker-compose.dev.yml logs --no-color --tail=200 backend frontend nginx
+
+  # Construit l'image du frontend seulement quand ce qu'elle embarque peut changer (minutes limitées)
+  image-frontend:
+    name: Image du frontend sans fichiers de démonstration
+    needs: changements
+    if: github.event_name != 'push' && needs.changements.outputs.image == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Aucune image de démonstration dans l'image Docker
+        run: bash infra/scripts/verifier_image_sans_demo.sh

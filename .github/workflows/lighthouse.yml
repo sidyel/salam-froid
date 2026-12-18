@@ -1,0 +1,191 @@
+name: Lighthouse
+
+# Performance mesurée sur une machine propre : la stack Docker complète (nginx, SSR, backend, PostgreSQL,
+# Redis) avec les données de démonstration, puis Lighthouse mobile 7 fois par page, médiane retenue
+# (la CI varie d'environ 0,5 s d'un passage à l'autre).
+# Le site est servi comme en production : nginx en mode HTTPS + HTTP/2 (infra/nginx/modes/https.conf.template),
+# avec un certificat autosigné généré pendant le job, jamais commité (ADR 0006).
+# Échec si LCP > 2,5 s, CLS > 0,1 ou poids du premier chargement > 1 Mo ; avertissement si performance < 90 ou
+# TBT > 300 ms, ou 200 ms sur une machine rapide (seuils et calcul : infra/scripts/lighthouse_mediane.py).
+# Lancements : pull request vers main qui modifie le frontend, et à la main. Aucun passage sur push (le contrôle du
+# retour arrière du navigateur en fait partie). Pas de passage hebdomadaire pour l'instant :
+# le quota de minutes est partagé avec la boutique informatique. Après une modification du backend ou de l'infra qui
+# peut peser sur les performances, le lancer à la main.
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Pages mesurées : « principales » (accueil, catégorie, fiche : environ 15 min) ou « toutes »"
+        type: choice
+        default: toutes
+        options: [toutes, principales]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  LIGHTHOUSE_VERSION: '13.6.0'
+  PASSAGES: '7'
+
+jobs:
+  lighthouse:
+    name: Lighthouse mobile (médiane de 7 passages)
+    if: github.event_name != 'schedule' || vars.LIGHTHOUSE_HEBDOMADAIRE == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Reprise d'un passage planté (contrôle du script de mesure)
+        run: python3 infra/scripts/test_lighthouse_mediane.py
+
+      - name: Installation de Lighthouse
+        run: npm install --global "lighthouse@${LIGHTHOUSE_VERSION}"
+
+      # Valeurs factices de l'exemple ; le profil prod exige une vraie clé JWT : clé jetable propre à ce job
+      - name: Fichier .env de CI
+        run: |
+          cp .env.exemple .env
+          sed -i "s|^JWT_SECRET=.*|JWT_SECRET=$(openssl rand -base64 48 | tr -d '\n')|" .env
+          grep -q '^JWT_SECRET=.\+' .env
+          # Clé de chiffrement des secrets TOTP de l'équipe (obligatoire au démarrage) : jetable, propre à ce job
+          sed -i "s|^ADMIN_CLE_CHIFFREMENT=.*|ADMIN_CLE_CHIFFREMENT=$(openssl rand -base64 32 | tr -d '\n')|" .env
+          grep -q '^ADMIN_CLE_CHIFFREMENT=.\+' .env
+          # Compte client de test, dédié à ce job : mot de passe jetable, jamais affiché (masqué dans les journaux)
+          MOT_DE_PASSE_COMPTE="$(openssl rand -hex 16)Aa1"
+          echo "::add-mask::${MOT_DE_PASSE_COMPTE}"
+          echo "DEMO_CLIENT_MOT_DE_PASSE=${MOT_DE_PASSE_COMPTE}" >> .env
+          echo "LIGHTHOUSE_COMPTE_MOT_DE_PASSE=${MOT_DE_PASSE_COMPTE}" >> "$GITHUB_ENV"
+          # Compte administrateur de test (pages /admin) : mot de passe et secret TOTP jetables, masqués, propres à ce job
+          MOT_DE_PASSE_ADMIN="$(openssl rand -hex 16)Aa1"
+          SECRET_TOTP_ADMIN="$(openssl rand 20 | base32 | tr -d '=\n')"
+          echo "::add-mask::${MOT_DE_PASSE_ADMIN}"
+          echo "::add-mask::${SECRET_TOTP_ADMIN}"
+          sed -i "s|^DEMO_ADMIN_MOT_DE_PASSE=.*|DEMO_ADMIN_MOT_DE_PASSE=${MOT_DE_PASSE_ADMIN}|" .env
+          sed -i "s|^DEMO_ADMIN_TOTP_SECRET=.*|DEMO_ADMIN_TOTP_SECRET=${SECRET_TOTP_ADMIN}|" .env
+          grep -q '^DEMO_ADMIN_MOT_DE_PASSE=.\+' .env
+          grep -q '^DEMO_ADMIN_TOTP_SECRET=.\+' .env
+          # Identifiants de suivi FACTICES : les scripts réels de Google Tag Manager et du pixel Meta sont chargés,
+          # pour que la mesure reflète le coût de la production (conteneur vide, aucun envoi utile)
+          sed -i "s|^DEMO_ID_GTM=.*|DEMO_ID_GTM=GTM-CITEST1|" .env
+          sed -i "s|^DEMO_ID_PIXEL_META=.*|DEMO_ID_PIXEL_META=1234567890123456|" .env
+          grep -q "^DEMO_ID_GTM=GTM-CITEST1" .env
+          echo "LIGHTHOUSE_ADMIN_EMAIL=admin@exemple.sn" >> "$GITHUB_ENV"
+          echo "LIGHTHOUSE_ADMIN_MOT_DE_PASSE=${MOT_DE_PASSE_ADMIN}" >> "$GITHUB_ENV"
+          echo "DEMO_ADMIN_TOTP_SECRET=${SECRET_TOTP_ADMIN}" >> "$GITHUB_ENV"
+
+      # Seule différence avec la production : le certificat (Let's Encrypt en phase 9). Clé jetable.
+      - name: Certificat autosigné pour nginx
+        run: |
+          mkdir -p infra/certificats
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj "/CN=localhost" \
+            -addext "subjectAltName=DNS:localhost,IP:127.0.0.1" \
+            -keyout infra/certificats/privkey.pem -out infra/certificats/fullchain.pem
+          chmod 644 infra/certificats/privkey.pem
+
+      - name: Démarrage de la stack avec les données de démonstration
+        working-directory: infra
+        env:
+          DEMO: '1'
+          NGINX_MODE: https
+          URL_SITE_DOCKER: https://localhost
+          # Machine de CI neuve : ports standards, pour mesurer comme en production
+          NGINX_PORT_HOTE: '80'
+          NGINX_PORT_HTTPS_HOTE: '443'
+        run: >-
+          docker compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.ci-sans-limitation-debit.yml
+          up -d --build --wait --wait-timeout 900
+
+      - name: Attente du catalogue de démonstration
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsSk https://localhost/api/accueil | python3 -c 'import json,sys; sys.exit(0 if any(s["produits"] for s in json.load(sys.stdin)["sections"]) else 1)'; then
+              echo "Catalogue prêt"; exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Le catalogue de démonstration n'est pas disponible"; exit 1
+
+      # Position de défilement au retour arrière (accueil et catégorie), à 360 px : doit être restituée à 40 px près.
+      # playwright-core (pilote seul, sans navigateur téléchargé) sert à piloter le Chrome du poste de CI ; installé hors dépôt.
+      - name: Retour arrière, position de défilement
+        working-directory: infra/scripts/captures
+        env:
+          BASE: https://localhost
+          CHROME: /usr/bin/google-chrome
+        run: |
+          npm install --no-save --no-package-lock playwright-core
+          node retour-arriere.mjs
+
+      # Pages connectées (5b) : compte de test dédié (DEMO_CLIENT_*), une session neuve par passage, limitation du débit
+      # coupée par docker-compose.ci-sans-limitation-debit.yml (sinon 7 connexions par page dépasseraient la limite horaire e-mail + IP).
+      # Pages ajoutées au fil des parties : fiche produit en 3c, panier et commande en 4b (mesurés avec un panier
+      # de démonstration : le script crée un panier invité et le présente par l'en-tête Cookie).
+      # --certificat-autosigne (Chrome --ignore-certificate-errors) : uniquement dans ce job.
+      - name: Lighthouse mobile
+        env:
+          LIGHTHOUSE_CMD: lighthouse
+          PAGES_MESUREES: ${{ inputs.pages || 'toutes' }}
+        run: |
+          # Enquête sur le fil principal : trois pages seulement, pour ménager le quota de minutes partagé
+          if [ "${PAGES_MESUREES}" = "principales" ]; then
+            python3 infra/scripts/lighthouse_mediane.py               --base https://localhost               --certificat-autosigne               --passages "${PASSAGES}"               --sortie rapports-lighthouse               --page accueil=/               --page categorie=/categorie/climatiseurs               --page fiche=/produit/lg-split-dual-inverter
+            exit 0
+          fi
+          PAGES_PRIVEES=(
+            --compte-email client@exemple.sn
+            --page-connectee compte=/compte
+            --page-connectee commandes=/compte/commandes
+            --page-connectee-panier commande-connecte=/commande
+            --page-equipe admin-tableau=/admin
+            --page-equipe admin-compte=/admin/mon-compte
+            # Pages de commande (sans trafic publicitaire) : vraie commande de démonstration, paiement fictif en base
+            # Produit peu cher et bien approvisionné : le paiement à la livraison est plafonné
+            --variante-commande tefal-fer-a-vapeur
+            --page-commande suivi
+            --page-commande retour
+            --psql "docker compose -f infra/docker-compose.yml exec -T postgres sh -c 'exec psql -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" \"\$@\"' psql"
+          )
+          python3 infra/scripts/lighthouse_mediane.py \
+            --base https://localhost \
+            --certificat-autosigne \
+            --passages "${PASSAGES}" \
+            --sortie rapports-lighthouse \
+            --page accueil=/ \
+            --page categorie=/categorie/climatiseurs \
+            --page fiche=/produit/lg-split-dual-inverter \
+            --page calculateur=/quelle-puissance-climatiseur \
+            --page connexion=/connexion \
+            --page inscription=/inscription \
+            --variante-demo lg-split-dual-inverter \
+            --page-panier panier=/panier \
+            --page-panier commande=/commande \
+            "${PAGES_PRIVEES[@]}"
+
+      - name: Rapports Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapports-lighthouse
+          path: rapports-lighthouse/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Journaux de la stack
+        if: failure()
+        working-directory: infra
+        env:
+          NGINX_MODE: https
+        run: docker compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.ci-sans-limitation-debit.yml logs --no-color --tail=200

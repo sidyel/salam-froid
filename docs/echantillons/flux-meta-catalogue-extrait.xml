@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0"><channel><title>Boutique</title><link>http://localhost</link><description>Catalogue Boutique</description>
+  <item>
+    <g:id>SAM-WF-15CV</g:id>
+    <g:item_group_id>produit-1</g:item_group_id>
+    <title>Samsung Split Inverter WindFree - 1,5 CV (12 000 BTU)</title>
+    <description>Climatiseur mural Inverter au gaz R32, conçu pour les fortes chaleurs.</description>
+    <link>http://localhost/produit/samsung-split-inverter-windfree?variante=1</link>
+    <g:image_link>https://res.cloudinary.com/exemple/image/upload/c_pad,b_white,w_1200,h_1200,f_jpg,q_auto/v1/demo/m1.jpg</g:image_link>
+    <g:availability>in stock</g:availability>
+    <g:condition>new</g:condition>
+    <g:price>389000 XOF</g:price>
+    <g:sale_price>359000 XOF</g:sale_price>
+    <g:brand>Samsung</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:google_product_category>605</g:google_product_category>
+    <g:product_type>Climatiseurs &gt; Split mural</g:product_type>
+  </item>
+  <item>
+    <g:id>LG-DI-15CV</g:id>
+    <g:item_group_id>produit-2</g:item_group_id>
+    <title>LG Split Dual Inverter - 1,5 CV (12 000 BTU)</title>
+    <description>Climatiseur mural Dual Inverter, silencieux et économe pour la chambre et le salon.</description>
+    <link>http://localhost/produit/lg-split-dual-inverter?variante=2</link>
+    <g:image_link>https://res.cloudinary.com/exemple/image/upload/c_pad,b_white,w_1200,h_1200,f_jpg,q_auto/v1/demo/m2.jpg</g:image_link>
+    <g:availability>in stock</g:availability>
+    <g:condition>new</g:condition>
+    <g:price>339000 XOF</g:price>
+    <g:brand>LG</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:google_product_category>605</g:google_product_category>
+    <g:product_type>Climatiseurs &gt; Split mural</g:product_type>
+  </item>
+  <item>
+    <g:id>MOU-BL-15</g:id>
+    <g:item_group_id>produit-39</g:item_group_id>
+    <title>Moulinex Blender avec moulin</title>
+    <description>Pour les jus de bouye et de bissap, les sauces et les épices.</description>
+    <link>http://localhost/produit/moulinex-blender-avec-moulin?variante=3</link>
+    <g:image_link>https://res.cloudinary.com/exemple/image/upload/c_pad,b_white,w_1200,h_1200,f_jpg,q_auto/v1/demo/m3.jpg</g:image_link>
+    <g:availability>in stock</g:availability>
+    <g:condition>new</g:condition>
+    <g:price>34500 XOF</g:price>
+    <g:brand>Moulinex</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:google_product_category>505666</g:google_product_category>
+    <g:product_type>Petit électroménager &gt; Mixeurs</g:product_type>
+  </item>
+</channel></rss>

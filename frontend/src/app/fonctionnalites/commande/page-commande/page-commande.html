@@ -1,0 +1,436 @@
+<div class="conteneur commande">
+  <h1 class="commande__titre">Commander</h1>
+
+  @if (!pret()) {
+    <!-- Structure réelle de la page, affichée tout de suite (rendu serveur compris) : titres des étapes et libellés du
+         formulaire sont du texte statique, seuls les champs et le récapitulatif attendent la session et le panier -->
+    <div class="commande__grille" aria-busy="true">
+      <div class="commande__etapes">
+        <section class="etape etape--ouverte" aria-labelledby="titre-etape-0">
+          <h2 class="etape__entete" id="titre-etape-0">
+            <span class="etape__numero">1</span>
+            <span class="etape__nom">Coordonnées</span>
+          </h2>
+          <div class="etape__corps">
+            <div class="attente-champ">
+              <span class="attente-champ__libelle">Nom complet</span>
+              <bi-squelette forme="bloc" hauteur="2.75rem" />
+            </div>
+            <div class="attente-champ">
+              <span class="attente-champ__libelle">Téléphone</span>
+              <bi-squelette forme="bloc" hauteur="2.75rem" />
+              <span class="attente-champ__aide">Nous vous appelons pour confirmer la livraison.</span>
+            </div>
+            <div class="attente-champ">
+              <span class="attente-champ__libelle">Adresse e-mail (facultatif)</span>
+              <bi-squelette forme="bloc" hauteur="2.75rem" />
+              <span class="attente-champ__aide">Recommandé : pour recevoir le suivi de votre commande et votre facture.</span>
+            </div>
+          </div>
+        </section>
+        @for (titre of ['Livraison', 'Paiement', 'Récapitulatif']; track titre; let i = $index) {
+          <section class="etape etape--attente" [attr.aria-label]="titre">
+            <h2 class="etape__entete">
+              <span class="etape__numero">{{ i + 2 }}</span>
+              <span class="etape__nom">{{ titre }}</span>
+            </h2>
+          </section>
+        }
+      </div>
+      <bi-squelette forme="bloc" hauteur="14rem" />
+    </div>
+  } @else if (panier.panier(); as p) {
+    @if (p.lignes.length === 0 && p.packs.length === 0) {
+      <div class="vide">
+        <bi-icone nom="panier" taille="3rem" />
+        <p class="vide__titre">Votre panier est vide.</p>
+        <a biBouton variante="principal" routerLink="/">Voir les produits</a>
+      </div>
+    } @else if (!p.commandable) {
+      <div class="vide">
+        <bi-icone nom="alerte" taille="3rem" />
+        <p class="vide__titre">Votre panier doit être vérifié avant de commander.</p>
+        <p>Un article n’est plus disponible, ou son prix a changé.</p>
+        <a biBouton variante="principal" routerLink="/panier">Revoir mon panier</a>
+      </div>
+    } @else {
+      @if (echec(); as e) {
+        <div class="echec" id="erreur-commande" role="alert" tabindex="-1">
+          <bi-icone nom="alerte" taille="1.25rem" />
+          <div>
+            <p>{{ e.message }}</p>
+            @if (e.panierARevoir) {
+              <button type="button" class="lien-bouton" (click)="revoirLePanier()">Revoir mon panier</button>
+            }
+          </div>
+        </div>
+      }
+
+      <div class="commande__grille">
+        <div class="commande__etapes">
+          <!-- 1. Coordonnées -->
+          <section class="etape" [class.etape--ouverte]="etape() === 0" aria-labelledby="titre-etape-0">
+            <h2 class="etape__entete" id="titre-etape-0">
+              <span class="etape__numero" [class.etape__numero--faite]="jusquA() > 0">
+                @if (jusquA() > 0 && etape() !== 0) { <bi-icone nom="coche" taille="1rem" /> } @else { 1 }
+              </span>
+              <span class="etape__nom">Coordonnées</span>
+              @if (etape() !== 0 && jusquA() > 0) {
+                <button type="button" class="etape__modifier" (click)="ouvrir(0)">Modifier</button>
+              }
+            </h2>
+            @if (etape() === 0) {
+              <div class="etape__corps">
+                <bi-champ libelle="Nom complet" nom="nom" autocomplete="name" requis
+                  [erreur]="erreurs().nom"
+                  [ngModel]="brouillon().nom" (ngModelChange)="maj('nom', $event)" [ngModelOptions]="{ standalone: true }" />
+                <bi-champ libelle="Téléphone" type="tel" nom="telephone" autocomplete="tel-national" modeSaisie="tel"
+                  prefixe="+221" indication="77 123 45 67" requis
+                  aide="Nous vous appelons pour confirmer la livraison."
+                  [erreur]="erreurs().telephone"
+                  [ngModel]="brouillon().telephone" (ngModelChange)="maj('telephone', $event)" [ngModelOptions]="{ standalone: true }" />
+                <bi-champ libelle="Adresse e-mail (facultatif)" type="email" nom="email" autocomplete="email"
+                  modeSaisie="email"
+                  aide="Recommandé : pour recevoir le suivi de votre commande et votre facture."
+                  [erreur]="erreurs().email"
+                  [ngModel]="brouillon().email" (ngModelChange)="maj('email', $event)" [ngModelOptions]="{ standalone: true }" />
+                <button biBouton class="etape__suite" variante="principal" type="button" (click)="continuer()">
+                  Continuer
+                </button>
+              </div>
+            } @else if (jusquA() > 0) {
+              <p class="etape__resume">
+                {{ brouillon().nom }} · {{ brouillon().telephone }}@if (brouillon().email) { · {{ brouillon().email }} }
+              </p>
+            }
+          </section>
+
+          <!-- 2. Livraison -->
+          <section class="etape" [class.etape--ouverte]="etape() === 1" [class.etape--attente]="jusquA() < 1"
+            aria-labelledby="titre-etape-1">
+            <h2 class="etape__entete" id="titre-etape-1">
+              <span class="etape__numero" [class.etape__numero--faite]="jusquA() > 1">
+                @if (jusquA() > 1 && etape() !== 1) { <bi-icone nom="coche" taille="1rem" /> } @else { 2 }
+              </span>
+              <span class="etape__nom">Livraison</span>
+              @if (etape() !== 1 && jusquA() > 1) {
+                <button type="button" class="etape__modifier" (click)="ouvrir(1)">Modifier</button>
+              }
+            </h2>
+            @if (etape() === 1) {
+              <div class="etape__corps">
+                @if (options()?.retraitMagasin) {
+                  <fieldset class="choix">
+                    <legend class="visuellement-masque">Mode de livraison</legend>
+                    <label class="choix__option" [class.choix__option--active]="!retrait()">
+                      <input type="radio" name="mode-livraison" value="DOMICILE" [checked]="!retrait()"
+                        (change)="maj('modeLivraison', 'DOMICILE')" />
+                      <span class="choix__texte"><strong>Livraison à domicile</strong>
+                        <span>Dakar et environs, selon la zone</span></span>
+                    </label>
+                    <label class="choix__option" [class.choix__option--active]="retrait()">
+                      <input type="radio" name="mode-livraison" value="RETRAIT_MAGASIN" [checked]="retrait()"
+                        (change)="maj('modeLivraison', 'RETRAIT_MAGASIN')" />
+                      <span class="choix__texte"><strong>Retrait en boutique</strong>
+                        <span>Gratuit · {{ options()?.boutiqueAdresse }}</span></span>
+                    </label>
+                  </fieldset>
+                }
+
+                @if (retrait()) {
+                  <p class="etape__note">
+                    Vous retirez votre commande à : <strong>{{ options()?.boutiqueAdresse }}</strong>. Nous vous
+                    appelons quand elle est prête.
+                  </p>
+                } @else {
+                  <div class="champ-natif">
+                    <label for="zone-commande" class="champ-natif__libelle">Zone de livraison <span class="requis" aria-hidden="true">*</span></label>
+                    <select id="zone-commande" class="champ-natif__saisie" name="zone" autocomplete="off"
+                      [attr.aria-invalid]="erreurs().zone ? true : null"
+                      (change)="choisirZone($any($event.target).value)">
+                      <option value="" [selected]="brouillon().zoneId === null">Choisir ma zone</option>
+                      @for (z of zones(); track z.id) {
+                        <option [value]="z.id" [selected]="brouillon().zoneId === z.id">
+                          {{ z.nom }} · {{ panier.panier()?.livraisonOfferte ? 'offerte' : (z.tarif | prixFcfa) }}
+                        </option>
+                      }
+                    </select>
+                    @if (erreurs().zone) { <p class="champ-natif__erreur">{{ erreurs().zone }}</p> }
+                    @if (zone(); as z) {
+                      <p class="champ-natif__aide">Délai indicatif : {{ z.delaiJours }} jour{{ z.delaiJours > 1 ? 's' : '' }} ouvré{{ z.delaiJours > 1 ? 's' : '' }}.</p>
+                    }
+                  </div>
+                  <bi-champ libelle="Ville" nom="ville" autocomplete="address-level2" requis
+                    [erreur]="erreurs().ville"
+                    [ngModel]="brouillon().ville" (ngModelChange)="maj('ville', $event)" [ngModelOptions]="{ standalone: true }" />
+                  <bi-champ libelle="Quartier" nom="quartier" autocomplete="address-level3" requis
+                    indication="Médina, Sacré-Cœur, Parcelles…"
+                    [erreur]="erreurs().quartier"
+                    [ngModel]="brouillon().quartier" (ngModelChange)="maj('quartier', $event)" [ngModelOptions]="{ standalone: true }" />
+                  <bi-champ libelle="Adresse" nom="adresse" autocomplete="street-address"
+                    indication="Rue, numéro de villa, immeuble…"
+                    [erreur]="erreurs().adresse"
+                    [ngModel]="brouillon().adresse" (ngModelChange)="maj('adresse', $event)" [ngModelOptions]="{ standalone: true }" />
+                  <bi-champ libelle="Point de repère" nom="repere" autocomplete="off"
+                    indication="Près de la mosquée, en face de la pharmacie…"
+                    aide="Le livreur vous appelle : un repère connu l’aide à vous trouver."
+                    [ngModel]="brouillon().pointDeRepere" (ngModelChange)="maj('pointDeRepere', $event)" [ngModelOptions]="{ standalone: true }" />
+                  <bi-champ libelle="Autre numéro pour la livraison (facultatif)" type="tel" nom="tel-livraison"
+                    autocomplete="off" modeSaisie="tel" prefixe="+221"
+                    aide="Si quelqu’un d’autre réceptionne la commande."
+                    [erreur]="erreurs().telephoneLivraison"
+                    [ngModel]="brouillon().telephoneLivraison" (ngModelChange)="maj('telephoneLivraison', $event)" [ngModelOptions]="{ standalone: true }" />
+                }
+
+                @if (blocage(); as message) {
+                  <p class="champ-natif__erreur" role="alert">{{ message }}
+                    <a routerLink="/panier">Revoir mon panier</a></p>
+                }
+
+                @if (avecInstallation() && !blocage() && creneaux(); as c) {
+                  <fieldset class="choix installation">
+                    <legend class="installation__titre">Date d’installation</legend>
+                    @if (creneauPerdu()) {
+                      <p class="champ-natif__erreur" role="alert">Ce créneau vient d’être pris : choisissez-en un autre.</p>
+                    }
+                    <label class="choix__option" [class.choix__option--active]="!brouillon().rendezVous">
+                      <input type="radio" name="creneau-plus-tard" [checked]="!brouillon().rendezVous"
+                        (change)="choisirCreneau(null)" />
+                      <span class="choix__texte"><strong>Je choisirai plus tard</strong>
+                        <span>Un lien vous permettra de choisir la date, ou nous la fixerons au téléphone.</span></span>
+                    </label>
+                    <bi-selecteur-creneau [jours]="c.jours" [duree]="c.dureeCreneaux" [valeur]="brouillon().rendezVous"
+                      (choisir)="choisirCreneau($event)" />
+                  </fieldset>
+                }
+                <button biBouton class="etape__suite" variante="principal" type="button" (click)="continuer()">
+                  Continuer
+                </button>
+              </div>
+            } @else if (jusquA() > 1) {
+              <p class="etape__resume">
+                @if (retrait()) {
+                  Retrait en boutique · {{ options()?.boutiqueAdresse }}
+                } @else {
+                  {{ zone()?.nom }} · {{ brouillon().quartier }}, {{ brouillon().ville }} ·
+                  {{ frais() === 0 ? 'Livraison offerte' : (frais() | prixFcfa) }}
+                }
+                @if (avecInstallation()) {
+                  <br />Installation : {{ libelleChoix() ?? 'date à choisir plus tard' }}
+                }
+              </p>
+            }
+          </section>
+
+          <!-- 3. Paiement -->
+          <section class="etape" [class.etape--ouverte]="etape() === 2" [class.etape--attente]="jusquA() < 2"
+            aria-labelledby="titre-etape-2">
+            <h2 class="etape__entete" id="titre-etape-2">
+              <span class="etape__numero" [class.etape__numero--faite]="jusquA() > 2">
+                @if (jusquA() > 2 && etape() !== 2) { <bi-icone nom="coche" taille="1rem" /> } @else { 3 }
+              </span>
+              <span class="etape__nom">Paiement</span>
+              @if (etape() !== 2 && jusquA() > 2) {
+                <button type="button" class="etape__modifier" (click)="ouvrir(2)">Modifier</button>
+              }
+            </h2>
+            @if (etape() === 2) {
+              <div class="etape__corps">
+                <fieldset class="choix" [attr.aria-describedby]="erreurs().paiement ? 'erreur-etape' : null">
+                  <legend class="visuellement-masque">Mode de paiement</legend>
+                  @if (options()?.paiementEnLigne) {
+                    <label class="choix__option" [class.choix__option--active]="brouillon().modePaiement === 'MOBILE_MONEY'">
+                      <input type="radio" name="paiement" value="MOBILE_MONEY"
+                        [checked]="brouillon().modePaiement === 'MOBILE_MONEY'"
+                        (change)="maj('modePaiement', 'MOBILE_MONEY')" />
+                      <span class="choix__texte"><strong>Mobile money</strong>
+                        <span>Wave · Orange Money · Free Money</span>
+                        <span class="choix__detail">Vous payez avec votre application, sur la page sécurisée de notre
+                          prestataire. Le paiement doit être fait dans les {{ options()?.delaiPaiementMinutes }} minutes
+                          qui suivent la commande, sinon elle est annulée.</span></span>
+                    </label>
+                  }
+                  @if (options()?.paiementLivraison) {
+                    <label class="choix__option" [class.choix__option--active]="brouillon().modePaiement === 'A_LA_LIVRAISON'"
+                      [class.choix__option--desactive]="!livraisonPossible()">
+                      <input type="radio" name="paiement" value="A_LA_LIVRAISON"
+                        [checked]="brouillon().modePaiement === 'A_LA_LIVRAISON'" [disabled]="!livraisonPossible()"
+                        (change)="maj('modePaiement', 'A_LA_LIVRAISON')" />
+                      <span class="choix__texte">
+                        <strong>Payer {{ retrait() ? 'au retrait' : 'à la livraison' }}</strong>
+                        @if (livraisonPossible()) {
+                          <span>Espèces ou mobile money</span>
+                          <span class="choix__detail">Nous vous appelons pour confirmer la commande, qui est annulée si
+                            nous ne vous joignons pas sous 24 h.</span>
+                        } @else {
+                          <span class="choix__detail">Disponible jusqu’à {{ options()?.paiementLivraisonMax | prixFcfa }}.
+                            Pour ce montant, payez en ligne.</span>
+                        }
+                      </span>
+                    </label>
+                  }
+                  @if (propositions(); as pr) {
+                    @if (pr.offres.length) {
+                      <p class="choix__groupe">Payer en plusieurs fois</p>
+                      @for (o of pr.offres; track o.mode + o.nombre) {
+                        <label class="choix__option" [class.choix__option--active]="offreActive(o)">
+                          <input type="radio" name="paiement" [checked]="offreActive(o)" (change)="choisirOffre(o)" />
+                          <span class="choix__texte"><strong>{{ titre(o) }}</strong>
+                            <ol class="versements">
+                              @for (v of o.versements; track v.rang) {
+                                <li><span>{{ v.libelle }} · {{ jour(v.date) }}</span><strong>{{ v.montant | prixFcfa }}</strong></li>
+                              }
+                            </ol>
+                            <span class="choix__detail">Total {{ o.total | prixFcfa }}.
+                              @if (o.fraisDossier === 0) { Aucun frais supplémentaire. } @else {
+                                En cas d’annulation, {{ o.fraisDossier | prixFcfa }} de frais de dossier sont retenus sur les
+                                sommes à vous rendre.
+                              }
+                              @if (o.mode === 'ECHELONNE') { Nous livrons dès que tous les versements sont reçus. }
+                              @if (pr.paiementManuel) {
+                                Premier versement par Wave ou Orange Money au {{ pr.numeroWave || pr.numeroOrangeMoney }}, avec
+                                votre numéro de commande en référence : la commande est confirmée dès que nous le recevons
+                                (elle est annulée sans versement sous 24 h).
+                              } @else {
+                                Le premier versement se paie en ligne, tout de suite.
+                              }
+                            </span>
+                          </span>
+                        </label>
+                      }
+                    }
+                    @if (pr.creditPrevu) {
+                      <label class="choix__option choix__option--desactive">
+                        <input type="radio" name="paiement" disabled />
+                        <span class="choix__texte"><strong>Payer après la livraison (crédit)</strong>
+                          <span class="choix__detail">Bientôt disponible, avec un partenaire de financement.</span></span>
+                      </label>
+                    }
+                  }
+                  @if (modesDisponibles().length === 0) {
+                    <p class="etape__note">Aucun mode de paiement n’est disponible pour le moment. Contactez-nous sur
+                      WhatsApp ou par téléphone pour commander.</p>
+                  }
+                </fieldset>
+                @if (erreurs().paiement) {
+                  <p class="champ-natif__erreur" id="erreur-etape" tabindex="-1">{{ erreurs().paiement }}</p>
+                }
+                <button biBouton class="etape__suite" variante="principal" type="button" (click)="continuer()">
+                  Continuer
+                </button>
+              </div>
+            } @else if (jusquA() > 2) {
+              <p class="etape__resume">
+                @if (brouillon().modePaiement === 'A_LA_LIVRAISON') {
+                  Payer {{ retrait() ? 'au retrait' : 'à la livraison' }}
+                } @else if (offreChoisie(); as o) {
+                  {{ titre(o) }} · {{ o.versements[0].montant | prixFcfa }} {{ o.versements[0].date ? 'aujourd’hui' : '' }}
+                } @else {
+                  Mobile money (Wave, Orange Money, Free Money)
+                }
+              </p>
+            }
+          </section>
+
+          <!-- 4. Récapitulatif -->
+          <section class="etape" [class.etape--ouverte]="etape() === 3" [class.etape--attente]="jusquA() < 3"
+            aria-labelledby="titre-etape-3">
+            <h2 class="etape__entete" id="titre-etape-3">
+              <span class="etape__numero">4</span>
+              <span class="etape__nom">Récapitulatif</span>
+            </h2>
+            @if (etape() === 3) {
+              <div class="etape__corps">
+                <p class="etape__note">Vérifiez votre commande, puis
+                  {{ libelleAction() === 'Confirmer la commande' ? 'confirmez-la' : 'passez au paiement' }}.</p>
+                @if (offreChoisie(); as o) {
+                  <ol class="versements versements--recap">
+                    @for (v of o.versements; track v.rang) {
+                      <li><span>{{ v.libelle }} · {{ jour(v.date) }}</span><strong>{{ v.montant | prixFcfa }}</strong></li>
+                    }
+                  </ol>
+                }
+                <button biBouton class="etape__suite" variante="principal" taille="lg" type="button"
+                  [chargement]="envoi()" [disabled]="envoi()" (click)="continuer()">
+                  {{ libelleAction() }} · {{ total() | prixFcfa }}
+                </button>
+                @if (envoi()) {
+                  <p class="etape__note" role="status">Envoi en cours, ne fermez pas la page…</p>
+                }
+              </div>
+            }
+          </section>
+        </div>
+
+        <!-- Récapitulatif de la commande (colonne à droite sur ordinateur, repliable sur mobile) -->
+        <aside class="recap" aria-label="Votre commande">
+          <details class="recap__details" [open]="recapOuvert()">
+            <summary class="recap__resume">
+              <span>Votre commande ({{ p.nombreArticles }} article{{ p.nombreArticles > 1 ? 's' : '' }})</span>
+              <span class="recap__montant">{{ total() | prixFcfa }}</span>
+            </summary>
+            <ul class="recap__lignes">
+              @for (pack of p.packs; track pack.id) {
+                <li class="recap__ligne">
+                  <span>{{ pack.nom }}
+                    <span class="recap__variante">Pack × {{ pack.quantite }}</span>
+                    @for (element of pack.composition; track $index) { <span class="recap__variante">{{ element }}</span> }</span>
+                  <span class="recap__prix">{{ pack.totalLigne | prixFcfa }}</span>
+                </li>
+              }
+              @for (ligne of p.lignes; track ligne.id) {
+                <li class="recap__ligne">
+                  <span>{{ ligne.marque }} {{ ligne.nomProduit }}
+                    <span class="recap__variante">{{ ligne.libelleVariante }} × {{ ligne.quantite }}</span>
+                    @if (ligne.installation?.choisie) { <span class="recap__variante">Avec installation</span> }</span>
+                  <span class="recap__prix">{{ ligne.totalLigne | prixFcfa }}</span>
+                </li>
+              }
+            </ul>
+            <dl class="recap__totaux">
+              <div><dt>Sous-total</dt><dd>{{ p.sousTotal | prixFcfa }}</dd></div>
+              @if (p.remise > 0) {
+                <div class="recap__remise"><dt>Remise {{ p.codePromo?.code }}</dt><dd>−{{ p.remise | prixFcfa }}</dd></div>
+              }
+              <div>
+                <dt>Livraison</dt>
+                <dd>
+                  @if (frais() === null) { <span class="recap__note">à choisir</span> }
+                  @else if (frais() === 0) { {{ retrait() ? 'Retrait gratuit' : 'Offerte' }} }
+                  @else { {{ frais() | prixFcfa }} }
+                </dd>
+              </div>
+              @if (installation() > 0) {
+                <div><dt>Installation par nos techniciens</dt><dd>{{ installation() | prixFcfa }}</dd></div>
+              }
+              @if (deplacement() > 0) {
+                <div><dt>Déplacement du technicien</dt><dd>{{ deplacement() | prixFcfa }}</dd></div>
+              }
+              <div class="recap__total"><dt>Total</dt><dd>{{ total() | prixFcfa }}</dd></div>
+            </dl>
+            <a class="recap__lien" routerLink="/panier">Modifier le panier</a>
+          </details>
+        </aside>
+      </div>
+
+      <!-- Mobile : action principale à portée du pouce -->
+      <div class="barre-mobile">
+        <div class="barre-mobile__total">
+          <span class="barre-mobile__libelle">Total</span>
+          <span class="barre-mobile__montant">{{ total() | prixFcfa }}</span>
+        </div>
+        <button biBouton variante="principal" taille="lg" type="button" [chargement]="envoi()"
+          [disabled]="envoi()" (click)="continuer()">
+          {{ libelleAction() }}
+        </button>
+      </div>
+    }
+  } @else {
+    <div class="vide" role="alert">
+      <bi-icone nom="alerte" taille="3rem" />
+      <p class="vide__titre">Impossible de charger votre commande.</p>
+      <p>Vérifiez votre connexion et réessayez.</p>
+      <a biBouton variante="principal" routerLink="/panier">Retour au panier</a>
+    </div>
+  }
+</div>

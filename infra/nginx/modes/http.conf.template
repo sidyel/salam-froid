@@ -1,0 +1,9 @@
+# Mode HTTP simple : DÉVELOPPEMENT LOCAL uniquement (http://localhost:8098, aucun certificat nécessaire).
+# Choisi par défaut par docker-compose.dev.yml ; jamais en production (voir ADR 0006).
+server {
+    listen 80;
+    server_name _;
+    set $schema_public $scheme;
+
+    include /etc/nginx/conf.d/commun/emplacements.conf;
+}

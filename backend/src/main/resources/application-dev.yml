@@ -1,0 +1,57 @@
+# Profil de développement local : valeurs par défaut alignées sur .env.exemple et infra/docker-compose.yml.
+POSTGRES_DB: salamfroid
+POSTGRES_USER: salamfroid
+POSTGRES_PASSWORD: salamfroid-dev
+REDIS_MOT_DE_PASSE: salamfroid-dev
+
+# Ports de cette boutique sur la machine de développement, différents de ceux de la boutique informatique pour que les
+# deux projets coexistent. Dans Docker (profil prod), les ports internes des conteneurs ne changent pas.
+server:
+  port: ${PORT_BACKEND:8100}
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${BASE_DONNEES_HOTE:localhost}:${BASE_DONNEES_PORT:5452}/${POSTGRES_DB}
+  data:
+    redis:
+      port: ${REDIS_PORT:6399}
+  mail:
+    port: ${SMTP_PORT:1045}
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    sn.boutique: DEBUG
+    org.hibernate.SQL: DEBUG
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+boutique:
+  cache:
+    redis:
+      port: ${REDIS_CACHE_PORT:6400}
+  authentification:
+    secret-ephemere-autorise: true
+    # HTTP en local (test depuis un téléphone du réseau local, curl) : cookie sans l'attribut Secure
+    cookie:
+      secure: false
+  panier:
+    cookie:
+      secure: false
+
+management:
+  health:
+    # En dev, Mailpit doit tourner : un « DOWN » signale qu'il a été oublié
+    mail:
+      enabled: true
+  endpoint:
+    health:
+      show-details: always

@@ -1,0 +1,184 @@
+@use 'information';
+@use 'points-rupture' as pr;
+
+.page-panier {
+  padding-block: var(--espace-6) var(--espace-12);
+  // Place pour la barre « Commander » fixée en bas sur mobile
+  padding-block-end: calc(var(--hauteur-barre-mobile) + var(--espace-8));
+
+  @media (min-width: pr.$ordinateur) {
+    padding-block-end: var(--espace-16);
+  }
+}
+
+.page-panier__titre {
+  margin: 0;
+}
+
+// Hauteur réservée : le nombre d'articles arrive après le chargement du panier, sans faire bouger la page
+.page-panier__nombre {
+  min-height: var(--espace-6);
+  margin: 0 0 var(--espace-2);
+  font-family: var(--police-mono);
+  font-size: var(--taille-sm);
+  font-weight: var(--graisse-normale);
+  color: var(--couleur-texte-secondaire);
+}
+
+.page-panier__grille {
+  display: grid;
+  gap: var(--espace-6);
+
+  @media (min-width: pr.$ordinateur) {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: start;
+    gap: var(--espace-8);
+  }
+}
+
+.page-panier__lignes {
+  border-block-start: var(--epaisseur-bordure) solid var(--couleur-bordure);
+}
+
+.page-panier__continuer {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-tactile);
+  margin-block-start: var(--espace-2);
+  font-weight: var(--graisse-semi-gras);
+}
+
+.page-panier__cote {
+  display: grid;
+  gap: var(--espace-4);
+
+  @media (min-width: pr.$ordinateur) {
+    position: sticky;
+    inset-block-start: var(--espace-4);
+  }
+}
+
+.bloc {
+  padding: var(--espace-4);
+  background: var(--couleur-surface);
+  border: var(--epaisseur-bordure) solid var(--couleur-bordure);
+  border-radius: var(--rayon-2);
+}
+
+.bloc__titre {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  margin: 0 0 var(--espace-3);
+  font-size: var(--taille-base);
+}
+
+.bloc__note {
+  margin: var(--espace-2) 0 0;
+  font-size: var(--taille-sm);
+  color: var(--couleur-texte-secondaire);
+}
+
+.code-form {
+  display: flex;
+  gap: var(--espace-2);
+
+  .champ-natif__saisie {
+    flex: 1;
+  }
+}
+
+.code-form__erreur {
+  margin: var(--espace-2) 0 0;
+  font-size: var(--taille-sm);
+  color: var(--couleur-danger);
+}
+
+.code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  padding: var(--espace-2) var(--espace-2) var(--espace-2) var(--espace-3);
+  background: var(--couleur-succes-fond);
+  border-radius: var(--rayon-1);
+}
+
+.code--invalide {
+  background: var(--couleur-alerte-fond);
+}
+
+.code__texte {
+  display: grid;
+  gap: var(--espace-1);
+  min-width: 0;
+  margin: 0;
+  font-size: var(--taille-sm);
+}
+
+.code__valeur {
+  font-family: var(--police-mono);
+  font-weight: var(--graisse-semi-gras);
+  overflow-wrap: anywhere;
+}
+
+.page-panier__commander {
+  margin-block-start: var(--espace-4);
+}
+
+// Sur mobile, le bouton du récapitulatif fait doublon avec la barre du bas
+.bloc--resume .page-panier__commander {
+  display: none;
+
+  @media (min-width: pr.$ordinateur) {
+    display: block;
+  }
+}
+
+.message {
+  margin: 0 0 var(--espace-3);
+  padding: var(--espace-2) var(--espace-3);
+  font-size: var(--taille-sm);
+  background: var(--couleur-info-fond);
+  border-radius: var(--rayon-1);
+}
+
+.message:not(.message--erreur) {
+  @include information.encadre;
+}
+
+.message--erreur {
+  background: var(--couleur-alerte-fond);
+  border-inline-start: var(--espace-1) solid var(--couleur-danger);
+}
+
+.squelette-ligne {
+  display: grid;
+  align-content: start;
+  // Hauteur d'une vraie ligne d'article (mesurée à 360 px) : l'arrivée du panier ne décale rien
+  min-height: 9.94rem;
+  grid-template-columns: 4.5rem 1fr;
+  gap: var(--espace-3);
+  padding-block: var(--espace-4);
+
+  div {
+    display: grid;
+    gap: var(--espace-2);
+    align-content: start;
+  }
+}
+
+.code-form .champ-natif__saisie {
+  font-family: var(--police-mono);
+  text-transform: uppercase;
+
+  &::placeholder {
+    font-family: var(--police-texte);
+    text-transform: none;
+  }
+}
+
+.page-panier__info {
+  margin: 0 0 var(--espace-3);
+  color: var(--couleur-texte-secondaire);
+}

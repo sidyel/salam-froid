@@ -1,0 +1,166 @@
+<div class="conteneur page-panier">
+  <h1 class="page-panier__titre">Mon panier</h1>
+  <p class="page-panier__nombre">
+    @if (panier.nombreArticles(); as n) {
+      {{ n }} article{{ n > 1 ? 's' : '' }}
+    }
+  </p>
+
+  <!-- Texte statique du rendu serveur : premier élément de contenu visible, avant l'arrivée du panier -->
+  @if (information(); as texte) {
+    <p class="page-panier__info">{{ texte }}</p>
+  }
+
+  @for (message of panier.panier()?.avertissements ?? []; track message) {
+    <p class="message" role="status">{{ message }}</p>
+  }
+  @if (panier.erreur(); as erreur) {
+    <p class="message message--erreur" role="alert">{{ erreur }}</p>
+  }
+
+  @let p = panier.panier();
+  @if (p && !p.lignes.length && !p.packs.length) {
+    <div class="vide">
+      <bi-icone nom="panier" taille="3rem" />
+      <p class="vide__titre">Votre panier est vide.</p>
+      <p>Parcourez nos rayons : climatiseurs, réfrigérateurs, cuisson, lavage…</p>
+      <a biBouton variante="principal" routerLink="/">Voir les produits</a>
+    </div>
+  } @else {
+    <!--
+      Une seule structure pour l'attente et pour le panier rempli : le récapitulatif n'est jamais remplacé, seul son
+      contenu change. Ainsi le texte statique reste le même élément (le LCP ne se déplace pas à l'arrivée des données).
+    -->
+    <div class="page-panier__grille" [attr.aria-busy]="p ? null : true">
+      <section class="page-panier__lignes" aria-label="Articles du panier">
+        @if (p) {
+          @for (pack of p.packs; track pack.id) {
+            <bi-ligne-pack [pack]="pack" />
+          }
+          @for (ligne of p.lignes; track ligne.id) {
+            <bi-ligne-panier [ligne]="ligne" />
+          }
+        } @else {
+          <div class="squelette-ligne">
+            <bi-squelette forme="bloc" largeur="4.5rem" hauteur="4.5rem" />
+            <div>
+              <bi-squelette forme="ligne" largeur="70%" />
+              <bi-squelette forme="ligne" largeur="35%" />
+            </div>
+          </div>
+        }
+        <a class="page-panier__continuer" routerLink="/">Continuer mes achats</a>
+      </section>
+
+      <aside class="page-panier__cote" aria-label="Récapitulatif">
+        <section class="bloc">
+          <h2 class="bloc__titre">
+            <bi-icone nom="etiquette" taille="1rem" />
+            Code promo
+          </h2>
+          @if (p) {
+            @if (p.codePromo; as code) {
+              <div class="code" [class.code--invalide]="!code.valide">
+                <p class="code__texte">
+                  <span class="code__valeur">{{ code.code }}</span>
+                  <span>{{ code.message }}</span>
+                </p>
+                <button type="button" class="lien-bouton" [disabled]="panier.enCours()" (click)="panier.retirerCode()">
+                  Retirer
+                </button>
+              </div>
+            } @else {
+              <form class="code-form" (submit)="$event.preventDefault(); appliquerCode()">
+                <label class="visuellement-masque" for="code-promo">Code promo</label>
+                <input
+                  id="code-promo"
+                  class="champ-natif__saisie"
+                  type="text"
+                  name="code"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  enterkeyhint="done"
+                  maxlength="40"
+                  placeholder="Votre code"
+                  [value]="saisieCode()"
+                  (input)="saisieCode.set($any($event.target).value)"
+                  [attr.aria-invalid]="messageCode() ? true : null"
+                  [attr.aria-describedby]="messageCode() ? 'code-promo-erreur' : null"
+                />
+                <button biBouton variante="secondaire" type="submit" [chargement]="panier.enCours()"
+                  [disabled]="!saisieCode().trim()">
+                  Appliquer
+                </button>
+              </form>
+              @if (messageCode(); as message) {
+                <p class="code-form__erreur" id="code-promo-erreur" role="alert">{{ message }}</p>
+              }
+            }
+          } @else {
+            <div class="code-form">
+              <input class="champ-natif__saisie" type="text" disabled placeholder="Votre code" aria-label="Code promo" />
+              <button biBouton variante="secondaire" type="button" disabled>Appliquer</button>
+            </div>
+          }
+        </section>
+
+        <section class="bloc">
+          <h2 class="bloc__titre">
+            <bi-icone nom="livraison" taille="1rem" />
+            <label for="zone-livraison">Estimer la livraison</label>
+          </h2>
+          @if (p) {
+            <select id="zone-livraison" class="champ-natif__saisie" autocomplete="off"
+              (change)="choisirZone($any($event.target).value)">
+              <option value="" [selected]="panier.zoneId() === null">Choisir une zone</option>
+              @for (zone of zones(); track zone.id) {
+                <option [value]="zone.id" [selected]="panier.zoneId() === zone.id">
+                  {{ zone.nom }} · {{ zone.tarif | prixFcfa }}
+                </option>
+              }
+            </select>
+          } @else {
+            <bi-squelette forme="bloc" hauteur="2.75rem" />
+          }
+          <p class="bloc__note">Le quartier et l'adresse exacte seront demandés à la commande.</p>
+        </section>
+
+        <section class="bloc bloc--resume">
+          @if (p) {
+            <bi-resume-panier [panier]="p" />
+            <div class="page-panier__commander">
+              @if (p.commandable) {
+                <a biBouton variante="principal" taille="lg" [pleineLargeur]="true" routerLink="/commande">
+                  Commander
+                </a>
+              } @else {
+                <button biBouton variante="principal" taille="lg" [pleineLargeur]="true" type="button" disabled>
+                  Commander
+                </button>
+                <p class="bloc__note">Corrigez les articles signalés pour pouvoir commander.</p>
+              }
+            </div>
+          } @else {
+            <bi-squelette forme="bloc" hauteur="7rem" />
+          }
+        </section>
+      </aside>
+    </div>
+
+    @if (p) {
+      <!-- Mobile : total et bouton principal à portée du pouce -->
+      <div class="barre-mobile">
+        <div class="barre-mobile__total">
+          <span class="barre-mobile__libelle">Total</span>
+          <span class="barre-mobile__montant">{{ p.total | prixFcfa }}</span>
+        </div>
+        @if (p.commandable) {
+          <a biBouton variante="principal" taille="lg" routerLink="/commande">Commander</a>
+        } @else {
+          <button biBouton variante="principal" taille="lg" type="button" disabled>Commander</button>
+        }
+      </div>
+    }
+  }
+</div>

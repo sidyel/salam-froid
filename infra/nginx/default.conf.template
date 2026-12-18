@@ -1,0 +1,151 @@
+# Frontal nginx : l'API, le sitemap, robots.txt et les flux produits vont au backend,
+# tout le reste au serveur de rendu Angular (SSR).
+#
+# Organisation (voir ADR 0006) :
+#  - ce fichier : réglages globaux (limitation du débit) puis inclusion des serveurs du mode choisi ;
+#  - modes/https.conf.template : base de la PRODUCTION (HTTPS, HTTP/2, redirection 80 → 443), aussi
+#    utilisée par le workflow Lighthouse avec un certificat autosigné ;
+#  - modes/http.conf.template : HTTP simple sur le port 80, pour le développement local uniquement ;
+#  - commun/emplacements.conf.template : routes et en-têtes, identiques dans les deux modes.
+# Le mode est choisi par NGINX_MODE (docker-compose.yml : https ; docker-compose.dev.yml : http par défaut).
+# Brotli et CSP complète : phase 9.
+#
+# Modèle de l'image nginx officielle : au démarrage, les ${NGINX_…} sont remplacés par les variables
+# d'environnement du conteneur (valeurs par défaut dans infra/docker-compose.yml). Seules les variables
+# définies sont substituées : les variables nginx ($remote_addr…) restent intactes.
+
+# --- Limitation du débit par IP (relecture de sécurité, M4) -------------------
+# Valeurs GÉNÉREUSES : au Sénégal, les opérateurs mobiles placent beaucoup d'abonnés derrière une même
+# IP publique (CGNAT). Le but est d'arrêter les robots qui inondent le site, pas un bureau qui navigue.
+# Chaque zone : un débit moyen et une rafale (burst) servie sans attente (nodelay).
+#  - api       : toutes les routes /api/ appelées par le navigateur ;
+#  - recherche : /api/recherche (autocomplétion à chaque frappe, requêtes pg_trgm coûteuses) ;
+#  - pages     : pages HTML rendues par le SSR. Le SSR appelle le backend directement, sans repasser par
+#                nginx : sans cette zone, des pages de liste aux filtres aléatoires feraient travailler
+#                le backend sans aucune limite. Les fichiers statiques (JS, CSS, polices, images) n'y
+#                sont pas comptés.
+# Au-delà : 429. Si un CDN est placé devant nginx, la clé doit devenir l'IP réelle (module real_ip).
+# Clé d'un client : son adresse IPv4, ou son préfixe /64 en IPv6 (un abonné en reçoit un entier et pourrait changer
+# d'adresse à chaque requête). $binary_remote_addr fait 16 octets en IPv6 : les 8 premiers sont le /64.
+# Même règle que le backend (noyau/limitation/CleReseau). Contrôlé par infra/scripts/verifier_limite_ipv6.sh.
+map $binary_remote_addr $cle_client {
+    "~(?s)^(?<prefixe64>.{8}).{8}$"  $prefixe64;
+    default                          $binary_remote_addr;
+}
+limit_req_zone $cle_client zone=api:10m rate=${NGINX_DEBIT_API};
+limit_req_zone $cle_client zone=recherche:10m rate=${NGINX_DEBIT_RECHERCHE};
+# Pages : les fichiers statiques (JS, CSS, polices, images ; une page en charge plusieurs dizaines, sans
+# rendu ni appel au backend) ont une clé vide, et nginx ne compte pas une requête à clé vide.
+map $uri $cle_pages {
+    ~*\.(?:js|mjs|css|map|woff2?|ttf|png|jpe?g|webp|avif|gif|svg|ico|webmanifest|txt)$  "";
+    default  $cle_client;
+}
+limit_req_zone $cle_pages zone=pages:10m rate=${NGINX_DEBIT_PAGES};
+limit_req_status 429;
+limit_req_log_level warn;
+
+# --- En-têtes qui dépendent de l'adresse --------------------------------------
+# Une valeur vide : l'en-tête n'est pas envoyé. Contrôlés par infra/scripts/verifier_entetes_nginx.sh.
+# Caméra : seulement dans l'administration (lecteur de codes-barres du stock).
+map $uri $politique_permissions {
+    ~^/admin(?:/|$)  "camera=(self), microphone=(), geolocation=()";
+    default          "camera=(), microphone=(), geolocation=()";
+}
+# Isolation de la fenêtre : administration et espace client. Pas sur les pages publiques : elle couperait la liaison avec
+# l'aperçu de Google Tag Assistant.
+map $uri $politique_ouvreur {
+    ~^/(?:admin|compte)(?:/|$)  "same-origin-allow-popups";
+    default                     "";
+}
+# Politique de sécurité du contenu (CSP), sur les documents seulement. D'abord en OBSERVATION (NGINX_CSP_ENTETE =
+# Content-Security-Policy-Report-Only) : rien n'est bloqué, les violations arrivent sur /api/rapports-csp et se lisent
+# avec « boutique.sh csp ». Passage en blocage : NGINX_CSP_ENTETE=Content-Security-Policy.
+# 'unsafe-inline' pour les scripts : Angular (hydratation, CSS critique) et GTM ; à remplacer par un nonce par requête
+# (docs/ENGAGEMENTS.md). Toute nouvelle origine (script, image, appel) s'ajoute ici.
+map $uri $politique_contenu {
+    ~^/(?:api|flux)/   "";
+    ~*\.(?:js|mjs|css|map|woff2?|ttf|png|jpe?g|webp|avif|gif|svg|ico|webmanifest|txt|xml)$  "";
+    default  "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://www.googletagmanager.com https://connect.facebook.net https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://api.cloudinary.com https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com https://www.googletagmanager.com https://www.facebook.com https://www.google.com https://www.google.sn https://googleads.g.doubleclick.net https://www.googleadservices.com; font-src 'self'; connect-src 'self' https://api.cloudinary.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com https://connect.facebook.net; media-src 'self' blob: https://res.cloudinary.com; frame-src https://www.youtube-nocookie.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; report-uri /api/rapports-csp";
+}
+
+# Rapports de la CSP : envoyés par les navigateurs, sans authentification
+limit_req_zone $cle_client zone=rapports:1m rate=30r/m;
+
+# --- Journaux sans jeton secret -----------------------------------------------
+# Les adresses de suivi de commande contiennent un jeton secret (/suivi/{jeton}, /api/commandes/suivi/{jeton}/…),
+# celles des e-mails de compte aussi (/compte/verifier-email?jeton=…, /compte/nouveau-mot-de-passe?jeton=…,
+# /compte/deverrouiller?jeton=…) et celles de retour de paiement (/commande/retour/{jeton}). Quiconque lit un journal d'accès ne doit pas pouvoir s'en servir : le format
+# « confidentiel » remplace le jeton par [jeton], supprime les paramètres des pages à jeton et ne garde du Referer
+# que le site d'origine (une page à jeton envoie son adresse complète comme Referer aux fichiers qu'elle charge).
+# Les mêmes règles sont appliquées aux journaux du backend (noyau/journal/MasqueJetons).
+# Ce format est utilisé par TOUS les serveurs (access_log dans chaque bloc server, qui remplace celui de nginx.conf).
+map $uri $chemin_journal {
+    ~^(?<debut>/suivi/)[^/]+(?<fin>.*)$                   "${debut}[jeton]${fin}";
+    ~^(?<debut>/api/commandes/suivi/)[^/]+(?<fin>.*)$     "${debut}[jeton]${fin}";
+    ~^(?<debut>/commande/retour/)[^/]+(?<fin>.*)$         "${debut}[jeton]${fin}";
+    ~^(?<debut>/rendez-vous/)[^/]+(?<fin>.*)$             "${debut}[jeton]${fin}";
+    ~^(?<debut>/api/rendez-vous/)[^/]+(?<fin>.*)$         "${debut}[jeton]${fin}";
+    ~^(?<debut>/mes-versements/)[^/]+(?<fin>.*)$          "${debut}[jeton]${fin}";
+    ~^(?<debut>/api/echeancier/)[^/]+(?<fin>.*)$          "${debut}[jeton]${fin}";
+    ~^(?<debut>/mon-devis/)[^/]+(?<fin>.*)$               "${debut}[jeton]${fin}";
+    ~^(?<debut>/api/mon-devis/)[^/]+(?<fin>.*)$           "${debut}[jeton]${fin}";
+    ~^(?<debut>/api/commandes/retour/)[^/]+(?<fin>.*)$    "${debut}[jeton]${fin}";
+    default                                               $uri;
+}
+map "$uri?$args" $args_journal {
+    "~^/compte/(?:verifier-email|nouveau-mot-de-passe|deverrouiller)\?"   "";
+    "~^/(?:suivi|api/commandes/suivi|commande/retour|api/commandes/retour|rendez-vous|api/rendez-vous|mes-versements|api/echeancier|mon-devis|api/mon-devis)/"  "";
+    "~*[?&;](?:jeton|token)(?:=|&|;|$)"                                    "?[parametres masques]";
+    "~\?$"                                                                 "";
+    "~\?(?<reste>.+)$"                                                     "?$reste";
+}
+map $http_referer $referer_journal {
+    ~^(?<origine>https?://[^/]+)    $origine;
+    default                         "-";
+}
+log_format confidentiel '$remote_addr [$time_local] "$request_method $chemin_journal$args_journal" '
+                        '$status $body_bytes_sent "$referer_journal" "$http_user_agent" rt=$request_time '
+                        'amont=$upstream_status cache=$upstream_cache_status';
+
+# --- Micro-cache des pages publiques (quelques secondes) ----------------------
+# But : absorber un afflux venu d'une publicité (des centaines de visiteurs sur la même page en quelques secondes) sans
+# faire rendre la page autant de fois par le SSR. Une page vue par un visiteur SANS cookie est gardée NGINX_MICRO_CACHE_DUREE
+# (5 s) et servie à tous les visiteurs sans cookie OU dont les seuls cookies sont sans effet (consentement, publicité) ; un visiteur
+# qui a un autre cookie (panier, session, accès protégé, administration…) ou un en-tête Authorization n'est JAMAIS servi du cache.
+# Liste blanche : seules les pages publiques ci-dessous sont concernées ; tout le reste (API, compte, administration,
+# technicien, pages à jeton, tunnel de commande, panier, recherche) passe toujours par le SSR. Seules les réponses 200
+# sont gardées ; une réponse qui pose un cookie n'est jamais gardée (règle de nginx).
+# Interrupteur : NGINX_MICRO_CACHE_ACTIF=0. Contrôlé par infra/scripts/verifier_micro_cache.sh.
+proxy_cache_path /var/cache/nginx/pages levels=1:2 keys_zone=pages_publiques:10m max_size=64m inactive=1m use_temp_path=off;
+map $uri $page_publique_cachable {
+    default  0;
+    ~^/$     ${NGINX_MICRO_CACHE_ACTIF};
+    ~^/(?:categorie|produit|pack|marque)/[a-z0-9][a-z0-9-]*/?$  ${NGINX_MICRO_CACHE_ACTIF};
+    ~^/(?:packs|faq|installation|blog)/?$  ${NGINX_MICRO_CACHE_ACTIF};
+    ~^/(?:installation|blog)/[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)?/?$  ${NGINX_MICRO_CACHE_ACTIF};
+}
+# Cookies SANS effet sur la page : le serveur de rendu ne lit aucun cookie (il n'utilise que l'adresse demandée), le HTML d'une
+# page publique est donc le même pour tous. Consentement, attribution publicitaire et cookies des régies (Google : _ga, _ga_*,
+# _gid, _gcl_*, _gac_* ; Meta : _fbp, _fbc) n'empêchent pas le cache. Liste BLANCHE : tout autre cookie (session, panier,
+# administration, accès protégé, cookie inconnu) désactive le cache, ni lecture ni écriture.
+map $http_cookie $cookies_sans_effet {
+    default  0;
+    ""       1;
+    "~^(?:(?:sf_consentement|sf_attribution|sf_identifiants|_ga|_ga_[A-Za-z0-9]+|_gid|_gcl_[a-z]+|_gac_[A-Za-z0-9_]+|_fbp|_fbc)=[^;]*(?:;\s*|$))+$"  1;
+}
+# 1 : pas de cache pour cette requête (ni lecture ni écriture)
+map "$page_publique_cachable:$cookies_sans_effet:$http_authorization" $micro_cache_non {
+    "1:1:"   0;
+    default  1;
+}
+# Paramètres de suivi publicitaire seuls (utm_*, fbclid, gclid…) : la page est la même, la clé de cache les ignore, sinon
+# chaque clic d'une publicité aurait sa propre entrée et le cache ne servirait à rien. Tout autre paramètre (filtre, page,
+# tri) fait partie de la clé.
+map $args $arguments_cache {
+    ""  "";
+    "~^(?:(?:utm_[a-z_]+|fbclid|gclid|gbraid|wbraid|ttclid|msclkid|_ga|_gl)=[^&]*&?)+$"  "";
+    default  "?$args";
+}
+
+# Serveurs du mode choisi (HTTPS ou HTTP simple), qui incluent les routes communes
+include /etc/nginx/conf.d/mode/serveurs.conf;

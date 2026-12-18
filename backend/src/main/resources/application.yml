@@ -1,0 +1,310 @@
+# Configuration commune à tous les profils.
+# Les valeurs sensibles viennent des variables d'environnement (voir .env.exemple à la racine).
+spring:
+  application:
+    name: boutique-backend
+  profiles:
+    default: dev
+  config:
+    # En développement, lit le fichier .env de la racine du dépôt (ignoré par Git).
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:.env[.properties]
+
+  # POSTGRES_DB / POSTGRES_USER / POSTGRES_PASSWORD : noms imposés par l'image officielle PostgreSQL,
+  # réutilisés ici pour n'avoir qu'une seule source de vérité dans .env.
+  datasource:
+    url: jdbc:postgresql://${BASE_DONNEES_HOTE:localhost}:${BASE_DONNEES_PORT:5432}/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    hikari:
+      maximum-pool-size: ${BASE_DONNEES_POOL_MAX:10}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Le schéma est géré uniquement par Flyway.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  # Instance Redis principale : compteurs de limitation du débit (256 Mo, maxmemory-policy volatile-ttl :
+  # toutes les clés expirent, Redis supprime les plus proches de leur fin au lieu de refuser les écritures).
+  # En erreur : limiteur de secours en mémoire locale (LimiteurDebit).
+  # Le cache a sa propre instance : boutique.cache.redis.
+  data:
+    redis:
+      host: ${REDIS_HOTE:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_MOT_DE_PASSE:}
+
+  jackson:
+    time-zone: Africa/Dakar
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+  servlet:
+    multipart:
+      # Images : 5 Mo par fichier, 50 Mo par envoi groupé. Les vidéos (100 Mo) vont directement du
+      # navigateur à Cloudinary (envoi signé) et ne passent jamais par le backend.
+      max-file-size: 5MB
+      max-request-size: 50MB
+
+  mail:
+    host: ${SMTP_HOTE:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_UTILISATEUR:}
+    password: ${SMTP_MOT_DE_PASSE:}
+    properties:
+      # Sans ces deux valeurs, JavaMail résout le nom de la machine (InetAddress.getLocalHost) pour
+      # l'EHLO et pour le Message-ID : jusqu'à 5 s par résolution mesurées sous Windows, soit ~10 s par
+      # e-mail. Nom EHLO en production : le domaine du site. mail.from ne sert qu'au Message-ID
+      # (l'expéditeur visible est fixé par boutique.email.expediteur).
+      mail.smtp.localhost: ${SMTP_NOM_EHLO:localhost}
+      mail.from: ${boutique.email.expediteur}
+      # STARTTLS : obligatoire avec un vrai fournisseur (SMTP_STARTTLS=true, port 587) ; coupé pour Mailpit, qui ne le
+      # propose pas. « required » : l'envoi échoue plutôt que de transmettre identifiants et message en clair.
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:false}
+      mail.smtp.starttls.required: ${SMTP_STARTTLS:false}
+      mail.smtp.ssl.checkserveridentity: true
+      # Sans ces délais, JavaMail attend indéfiniment un serveur qui ne répond pas
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 20000
+      mail.smtp.writetimeout: 20000
+
+server:
+  port: ${PORT_BACKEND:8080}
+  # IP du client derrière nginx (ADR 0003 §13) : la valve RemoteIp de Tomcat ne lit X-Forwarded-For et
+  # X-Forwarded-Proto QUE si la connexion vient d'un proxy interne (réseaux privés de Docker).
+  # Une requête qui arrive d'ailleurs garde son adresse réelle, quel que soit l'en-tête envoyé.
+  forward-headers-strategy: native
+  tomcat:
+    remoteip:
+      remote-ip-header: x-forwarded-for
+      protocol-header: x-forwarded-proto
+      # 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 (réseaux Docker). 127.0.0.1 n'en fait pas partie.
+      # Surchargeable par la variable SERVER_TOMCAT_REMOTEIP_INTERNALPROXIES.
+      internal-proxies: '10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2[0-9]|3[0-1])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}'
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  health:
+    # Un serveur SMTP indisponible ne doit pas rendre l'API « hors service » :
+    # les e-mails seront envoyés de façon asynchrone avec nouvelles tentatives.
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  paths-to-match: /api/**
+
+boutique:
+  url-site: ${URL_SITE:http://localhost:4220}
+  # API Conversions de Meta (ADR 0010) : sans jeton, rien n'est envoyé. Le pixel est celui des paramètres du site.
+  meta-capi:
+    jeton-acces: ${META_CAPI_JETON_ACCES:}
+    code-test: ${META_CAPI_CODE_TEST:}
+    version-graph: ${META_GRAPH_VERSION:v27.0}
+  # Indexation par les moteurs de recherche : true UNIQUEMENT en production (ADR 0007). Sinon robots.txt
+  # interdit tout et chaque page porte « noindex » (préproduction, démonstration, développement).
+  indexation-autorisee: ${INDEXATION_AUTORISEE:false}
+  # Flux produits Google Merchant et Meta : faux par défaut, jamais de données de démonstration publiées (ADR 0011)
+  flux:
+    actifs: ${FLUX_ACTIFS:false}
+  # Sections de produits de l'accueil (GET /api/accueil)
+  accueil:
+    produits-par-section: 12
+    # « Meilleures ventes » n'apparaît qu'à partir de ce nombre de produits vendus ;
+    # en dessous, la section s'appelle « Sélection du moment » (produits mis en avant)
+    seuil-meilleures-ventes: 8
+    anciennete-nouveautes: 90d
+  cors-origines: ${CORS_ORIGINES:http://localhost:4220}
+  # Import CSV du catalogue (6c) : taille du fichier et nombre de lignes, par envoi (nginx : NGINX_TAILLE_MAX_IMPORT)
+  import-catalogue:
+    taille-max: ${IMPORT_CATALOGUE_TAILLE_MAX:5MB}
+    lignes-max: ${IMPORT_CATALOGUE_LIGNES_MAX:2000}
+    lignes-max-export: ${EXPORT_CATALOGUE_LIGNES_MAX:20000}
+  # Les mentions légales des factures sont en base (parametres_site, réglées par l'admin). Vides, elles donnent un
+  # avertissement en développement ; le démarrage est refusé en production (INDEXATION_AUTORISEE=true ou profil prod).
+  facture:
+    mentions-obligatoires: ${FACTURE_MENTIONS_OBLIGATOIRES:true}
+  # E-mails transactionnels
+  email:
+    expediteur: ${EMAIL_EXPEDITEUR:Boutique <no-reply@exemple.sn>}
+    nom-site: ${NOM_SITE:Boutique}
+    tentatives: 3
+    # Quota du fournisseur : alerte à 80 % et à 100 % (e-mail et tableau de bord) ; 0 : non surveillé
+    quota:
+      jour: ${EMAIL_QUOTA_JOUR:0}
+      mois: ${EMAIL_QUOTA_MOIS:0}
+      seuil-pourcent: 80
+  # Alertes à l'équipe (paiement à rembourser…) : adresse facultative ; sans elle, l'alerte reste dans les journaux
+  alertes:
+    destinataire: ${EMAIL_ALERTES:}
+  # Authentification (ADR 0003)
+  authentification:
+    # Clé HMAC en Base64, 32 octets minimum : openssl rand -base64 48
+    jwt-secret: ${JWT_SECRET:}
+    # true uniquement en dev : sans JWT_SECRET valide, une clé jetable est générée au démarrage
+    secret-ephemere-autorise: false
+    emetteur: salam-froid
+    duree-jeton-acces: 15m
+    # Jeton de rafraîchissement : glissant pour les clients, absolu pour les rôles internes
+    duree-session-client: 30d
+    duree-session-interne: 12h
+    echecs-avant-verrouillage: 5
+    duree-verrouillage: 15m
+    # Liens envoyés par e-mail (usage unique)
+    duree-jeton-verification-email: 24h
+    duree-jeton-reinitialisation: 1h
+    duree-jeton-deverrouillage: 1h
+    # Purge quotidienne des jetons expirés depuis plus de 7 jours (3 h 30, heure de Dakar)
+    conservation-jetons-expires: 7d
+    purge-cron: "0 30 3 * * *"
+    cookie:
+      nom: sf_jeton_rafraichissement
+      chemin: /api/auth
+      secure: true
+  # Second facteur des comptes internes (ADR 0009). ADMIN_CLE_CHIFFREMENT est obligatoire : openssl rand -base64 32
+  # Écrit par le déploiement (deployer.sh) : dernière migration de la version de repli. Vide ailleurs.
+  deploiement:
+    repli-migration: ${REPLI_MIGRATION:}
+  second-facteur:
+    cle-chiffrement: ${ADMIN_CLE_CHIFFREMENT:}
+    cle-chiffrement-precedente: ${ADMIN_CLE_CHIFFREMENT_PRECEDENTE:}
+    emetteur: ${NOM_SITE:Boutique}
+    secret-fixe-demo: ${DEMO_ADMIN_TOTP_SECRET:}
+    secret-fixe-demo-technicien: ${DEMO_TECHNICIEN_TOTP_SECRET:}
+    duree-etape: 5m
+    duree-etape-maximale: 30m
+    essais-par-etape: 5
+    duree-reauthentification: 10m
+    duree-invitation: 48h
+    conservation-journal: 1095d
+  # Médias : Cloudinary (CLOUDINARY_URL, jamais dans Git) et contrôles des fichiers envoyés (ADR 0005)
+  # Panier (phase 4a) : cookie du panier invité (jeton aléatoire, seule son empreinte est en base),
+  # purge des paniers invités abandonnés, limite des essais de codes promo (anti-énumération ; par IP,
+  # valeur large à cause du CGNAT des opérateurs mobiles).
+  panier:
+    cookie:
+      nom: sf_panier_invite
+      chemin: /api
+      secure: true
+      duree: 30d
+    conservation-invite: 30d
+    purge-cron: "0 45 3 * * *"
+    code-promo-ip: { limite: 30, fenetre: 10m }
+  # Commande (phase 4b) : limites de débit (par IP : valeur large à cause du CGNAT des opérateurs mobiles),
+  # durée de vie des clés d'idempotence, tâches planifiées (expiration des réservations, purge des clés).
+  commande:
+    limite-ip: { limite: 60, fenetre: 1h }
+    limite-telephone: { limite: 8, fenetre: 1h }
+    limite-suivi-ip: { limite: 120, fenetre: 10m }
+    duree-cle-idempotence: 24h
+    # Facture du prestataire réutilisée tant qu'elle est valide (au moins le délai de paiement du site, 30 min)
+    validite-facture: 30m
+    # Création de facture : réservation de la commande (> délais du client HTTP) et attente des requêtes concurrentes
+    reservation-paiement: 30s
+    pause-attente-paiement: 200ms
+    # Prestataire injoignable à l'échéance d'une commande : on réessaie au passage suivant pendant cette durée
+    grace-verification-paiement: 2h
+  # Prestataire de paiement : délais courts (le client attend sa page de paiement). La somme connexion + lecture doit
+  # rester sous boutique.commande.reservation-paiement. Aucun réessai à la création d'une facture (risque de doublon).
+  paiement:
+    http:
+      delai-connexion: 3s
+      delai-lecture: 10s
+      reessais-lecture: 2
+      pause-reessai: 300ms
+    # PayDunya (https://developers.paydunya.com). Sans les trois clés, le mobile money n'est pas proposé.
+    paydunya:
+      cle-maitre: ${PAYDUNYA_CLE_MAITRE:}
+      cle-privee: ${PAYDUNYA_CLE_PRIVEE:}
+      jeton: ${PAYDUNYA_JETON:}
+      mode: ${PAYDUNYA_MODE:test}
+      nom-boutique: ${PAYDUNYA_NOM_BOUTIQUE:Salam Froid}
+  planification:
+    expiration-commandes: PT1M
+    purge-commandes-cron: "0 50 3 * * *"
+  medias:
+    cloudinary-url: ${CLOUDINARY_URL:}
+    # Dossier propre à l'environnement : dev/salamfroid ici, salamfroid en production
+    dossier-racine: dev/salamfroid
+    delai: 30s
+    images:
+      taille-max: 5MB
+      # Au-delà : refus (bombe de décompression)
+      cote-max: 8000
+      # Plus petit côté minimal, par usage
+      cote-min:
+        produit: 800
+        banniere: 600
+        partage: 315
+        favicon: 512
+        logo: 16
+      max-par-produit: 15
+    svg:
+      taille-max: 512KB
+    videos:
+      taille-max: 100MB
+      max-par-produit: 1
+      formats: [mp4, webm]
+      # Durée pendant laquelle l'envoi peut commencer (Cloudinary plafonne à 1 h)
+      # 50 min par défaut : connexions mobiles lentes (Cloudinary plafonne à 1 h)
+      validite-signature: 50m
+      # Délai supplémentaire pour déclarer la vidéo une fois l'envoi terminé (connexions lentes)
+      delai-declaration: 1h
+    youtube:
+      url-oembed: https://www.youtube.com/oembed
+      delai: 3s
+    # Suppression sur Cloudinary : 3 essais, puis enregistrement dans media_orphelin
+    suppression:
+      essais: 3
+      pause: 500ms
+  # Cache des lectures publiques, sur une instance Redis dédiée (maxmemory-policy allkeys-lru).
+  # Panne du cache : erreur journalisée, lecture en base (le site continue de répondre).
+  cache:
+    duree: 10m
+    redis:
+      hote: ${REDIS_CACHE_HOTE:localhost}
+      port: ${REDIS_CACHE_PORT:6380}
+      mot-de-passe: ${REDIS_CACHE_MOT_DE_PASSE:${REDIS_MOT_DE_PASSE:}}
+      delai: 500ms
+  # Limitation du débit (Redis, fenêtre fixe), ADR 0003 §9. Valeurs larges par IP (CGNAT des opérateurs
+  # mobiles : beaucoup d'abonnés derrière une même IP), strictes par couple (e-mail, IP). Le quota par
+  # e-mail seul ne bloque jamais la connexion : alerte au-delà, ou e-mail non envoyé (réponse inchangée).
+  limitation:
+    actif: true
+    connexion-ip: { limite: 30, fenetre: 1m }
+    connexion-email-ip: { limite: 10, fenetre: 1h }
+    connexion-email-alarme: { limite: 100, fenetre: 1h }
+    inscription-ip: { limite: 30, fenetre: 1h }
+    mot-de-passe-oublie-ip: { limite: 10, fenetre: 1h }
+    mot-de-passe-oublie-email-ip: { limite: 3, fenetre: 1h }
+    mot-de-passe-oublie-email: { limite: 10, fenetre: 1h }
+    renvoi-verification-ip: { limite: 10, fenetre: 1h }
+    renvoi-verification-email-ip: { limite: 3, fenetre: 1h }
+    renvoi-verification-email: { limite: 10, fenetre: 1h }
+    rafraichir-ip: { limite: 30, fenetre: 1m }
