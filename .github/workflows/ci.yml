@@ -1,3 +1,5 @@
+# CI de Salam Froid. Le contrôle des changements compare au commit précédent : un dépôt à commit unique ne peut pas être comparé,
+# d'où un second commit qui touche ce fichier (il déclenche tous les contrôles).
 name: CI
 
 on:
