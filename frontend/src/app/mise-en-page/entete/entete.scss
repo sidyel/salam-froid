@@ -6,9 +6,10 @@
 
 /* --- Barre supérieure graphite ------------------------------------------------------------ */
 .barre-superieure {
+  --couleur-focus: var(--couleur-texte-inverse); // le bordeaux ne se voit pas sur le bordeaux profond
   font-size: var(--taille-xs);
-  color: var(--couleur-sombre-texte-secondaire);
-  background: var(--couleur-sombre);
+  color: var(--couleur-marque-texte-secondaire);
+  background: var(--couleur-marque-sombre);
 }
 
 .barre-superieure__contenu {
@@ -20,6 +21,8 @@
 
   @media (min-width: pr.$ordinateur) {
     justify-content: space-between;
+    // Contacts à gauche, promesse de livraison à droite
+    flex-direction: row-reverse;
   }
 }
 
@@ -64,7 +67,12 @@
   inset-block-start: 0;
   z-index: var(--z-collant);
   background: var(--couleur-surface);
-  border-block-end: var(--epaisseur-bordure) solid var(--couleur-bordure);
+  // Mobile : filet bordeaux sous l'en-tête ; sur ordinateur, la barre de catégories bordeaux prend le relais
+  border-block-end: 3px solid var(--couleur-accent);
+
+  @media (min-width: pr.$ordinateur) {
+    border-block-end: 0;
+  }
 }
 
 // Mobile : [menu] [logo] [compte panier] / [recherche sur toute la largeur]
@@ -109,7 +117,9 @@
   min-height: 2.75rem;
 
   @media (min-width: pr.$ordinateur) {
-    max-width: 40rem;
+    width: 100%;
+    max-width: 44rem;
+    justify-self: center;
   }
 }
 
@@ -122,9 +132,12 @@
 .principal__categories {
   display: none;
 
+  // Ordinateur : bande bordeaux pleine largeur, liens blancs (voir mega-menu.scss)
   @media (min-width: pr.$ordinateur) {
     display: block;
-    border-block-start: var(--epaisseur-bordure) solid var(--couleur-bordure);
+    --couleur-focus: var(--couleur-texte-inverse);
+    color: var(--couleur-texte-inverse);
+    background: var(--couleur-accent);
   }
 }
 
@@ -148,6 +161,13 @@
   &:hover {
     color: var(--couleur-accent);
   }
+
+  // Ordinateur : pictogramme et libellé côte à côte
+  @media (min-width: pr.$ordinateur) {
+    flex-direction: row;
+    gap: var(--espace-2);
+    padding-inline: var(--espace-3);
+  }
 }
 
 .action__texte {
@@ -157,6 +177,7 @@
 
   @media (min-width: pr.$ordinateur) {
     display: block;
+    font-size: var(--taille-sm);
   }
 }
 

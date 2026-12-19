@@ -40,6 +40,9 @@
   --couleur-texte-inverse: var(--gris-0);
   --couleur-sombre: var(--gris-950);
   --couleur-sombre-texte-secondaire: var(--gris-300);
+  // Fonds sombres de la marque (barre supérieure, pied de page) : bordeaux profond, texte clair
+  --couleur-marque-sombre: #4a1226;
+  --couleur-marque-texte-secondaire: #e3c9d2; // 9,6:1 sur le bordeaux profond
 
   // Boutons principaux et liens : 10,0:1 avec du blanc, 9,2:1 sur le fond de page. Le bordeaux est sombre : en texte,
   // jamais sur un fond sombre (1,9:1) ; utiliser le blanc sur les fonds sombres. --couleur-accent-survol : survol, état

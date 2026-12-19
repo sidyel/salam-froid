@@ -22,7 +22,8 @@
   align-items: center;
   justify-content: space-between;
   padding-inline: var(--espace-4) var(--espace-2);
-  border-block-end: var(--epaisseur-bordure) solid var(--couleur-bordure);
+  background: var(--couleur-accent-leger);
+  border-block-end: 3px solid var(--couleur-accent);
 }
 
 .tiroir__fermer {
@@ -88,7 +89,7 @@
 
 .sous-entree--tout {
   font-weight: var(--graisse-semi-gras);
-  color: var(--couleur-accent);
+  color: var(--couleur-accent-survol);
 }
 
 .nombre {

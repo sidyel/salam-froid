@@ -83,7 +83,7 @@ import { ConsentementService } from '../../noyau/consentement/consentement.servi
       padding: var(--espace-4) var(--espace-4) calc(var(--espace-4) + env(safe-area-inset-bottom));
       background: var(--couleur-surface);
       color: var(--couleur-texte);
-      border-block-start: var(--epaisseur-bordure) solid var(--couleur-bordure);
+      border-block-start: 4px solid var(--couleur-accent);
       box-shadow: var(--ombre-2);
     }
 
@@ -93,6 +93,7 @@ import { ConsentementService } from '../../noyau/consentement/consentement.servi
         inset-block-end: var(--espace-4);
         inline-size: 28rem;
         border: var(--epaisseur-bordure) solid var(--couleur-bordure);
+        border-block-start: 4px solid var(--couleur-accent);
         border-radius: var(--rayon-2);
       }
     }

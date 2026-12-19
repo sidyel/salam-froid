@@ -13,7 +13,7 @@ describe('contrastes des couleurs du site', () => {
     });
   }
 
-  it("le bordeaux est trop sombre pour du texte sur un fond sombre (d'où le liseré blanc du focus)", () => {
+  it("le bordeaux est trop sombre pour du texte sur un fond sombre (d'où le focus blanc des zones sombres)", () => {
     expect(contraste(COULEURS.accent, COULEURS.sombre)).toBeLessThan(3);
     expect(contraste(COULEURS.surface, COULEURS.sombre)).toBeGreaterThanOrEqual(3);
   });

@@ -9,15 +9,61 @@
 }
 
 .pied {
-  margin-block-start: var(--espace-16);
+  margin-block-start: var(--espace-12);
   font-size: var(--taille-sm);
-  color: var(--couleur-sombre-texte-secondaire);
-  background: var(--couleur-sombre);
+  --couleur-focus: var(--couleur-texte-inverse); // le bordeaux ne se voit pas sur le bordeaux profond
+  color: var(--couleur-marque-texte-secondaire);
+  background: var(--couleur-marque-sombre);
   // Place pour le bouton WhatsApp flottant : il ne recouvre jamais la dernière ligne
   padding-block-end: calc(var(--espace-16) + env(safe-area-inset-bottom));
 
   @media (min-width: pr.$ordinateur) {
     padding-block-end: 0;
+  }
+}
+
+/* Bande d'appel : accent bordeaux clair sur le bordeaux profond, bouton blanc */
+.pied__appel {
+  color: var(--couleur-texte-inverse);
+  background: var(--couleur-accent);
+}
+
+.pied__appel-ligne {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-3);
+  padding-block: var(--espace-5);
+
+  @media (min-width: pr.$tablette) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.pied__appel-texte {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: var(--taille-xl);
+  font-weight: var(--graisse-semi-gras);
+  line-height: var(--interligne-titre);
+}
+
+.pied__appel-bouton {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hauteur-controle-md);
+  padding-inline: var(--espace-6);
+  font-weight: var(--graisse-semi-gras);
+  color: var(--couleur-accent);
+  text-decoration: none;
+  background: var(--couleur-surface);
+  border-radius: var(--rayon-2);
+
+  &:hover {
+    color: var(--couleur-accent-survol);
+    background: var(--couleur-accent-leger);
   }
 }
 
@@ -28,7 +74,9 @@
   padding-block: var(--espace-10);
 
   @media (min-width: pr.$ordinateur) {
-    grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr;
+    // Colonne de contact élargie, séparée des listes de liens par un filet vertical
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    column-gap: var(--espace-10);
   }
 }
 
@@ -37,6 +85,8 @@
 
   @media (min-width: pr.$ordinateur) {
     grid-column: auto;
+    padding-inline-end: var(--espace-8);
+    border-inline-end: var(--epaisseur-bordure) solid var(--couleur-accent);
   }
 }
 
@@ -46,8 +96,16 @@
   font-size: var(--taille-sm);
   font-weight: var(--graisse-gras);
   color: var(--couleur-texte-inverse);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+
+  // Petit trait de couleur sous chaque titre de colonne
+  &::after {
+    display: block;
+    width: 2rem;
+    height: 3px;
+    margin-block-start: var(--espace-2);
+    content: '';
+    background: var(--couleur-accent-decor);
+  }
 }
 
 .pied__titre--suite {
@@ -103,14 +161,14 @@
   font-size: var(--taille-xs);
   font-weight: var(--graisse-semi-gras);
   color: var(--couleur-texte-inverse);
-  border: var(--epaisseur-bordure) solid var(--gris-700);
+  border: var(--epaisseur-bordure) solid var(--couleur-accent);
   border-radius: var(--rayon-1);
 }
 
 .pied__bas {
   padding-block: var(--espace-4) calc(var(--espace-4) + var(--reserve-whatsapp));
   font-size: var(--taille-xs);
-  border-block-start: var(--epaisseur-bordure) solid var(--gris-800);
+  border-block-start: var(--epaisseur-bordure) solid var(--couleur-accent);
 }
 
 .pied__bas-ligne {

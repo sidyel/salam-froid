@@ -73,6 +73,8 @@ describe('MiseEnPagePublique', () => {
     // Pied de page : catégories, paiements, réseaux
     expect(page.querySelector('.pied')?.textContent).toContain('Paiement à la livraison');
     expect(page.querySelector('.pied a[href="https://www.facebook.com/boutique"]')).not.toBeNull();
+    // Bande d'appel du pied de page : accès direct à la demande de devis
+    expect(page.querySelector('.pied__appel a[href="/demande-de-devis"]')?.textContent).toContain('Demander un devis');
   });
 
   it('le pied de page n’annonce que les moyens de paiement actifs', async () => {
