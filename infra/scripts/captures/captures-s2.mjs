@@ -15,6 +15,16 @@ mkdirSync(SORTIE, { recursive: true });
 const LARGEURS = [360, 390, 768, 1440];
 const PAGES = {
   cadre: [['accueil', '/'], ['categorie', '/categorie/climatiseurs']],
+  achat: [
+    ['connexion', '/connexion'],
+    ['inscription', '/inscription'],
+    ['devis', '/demande-de-devis'],
+    ['panier', '/panier'],
+    ['commande', '/commande'],
+    ['compte', '/compte'],
+    ['compte-commandes', '/compte/commandes'],
+    ['compte-profil', '/compte/profil'],
+  ],
   vitrine: [
     ['accueil', '/'],
     ['categorie', '/categorie/climatiseurs'],
@@ -27,6 +37,16 @@ const PAGES = {
 // Le cadre (menu, tiroir, pied) n'est capturé que pour le lot « cadre »
 const AVEC_CADRE = LOT === 'cadre';
 
+// Lot « achat » : panier rempli (ajout depuis une fiche produit), commande, puis espace client connecté.
+// Identifiants du client de démonstration : lus dans le .env de la racine, jamais affichés.
+import { readFileSync } from 'node:fs';
+const env = Object.fromEntries(
+  readFileSync(new URL('../../../.env', import.meta.url), 'utf8')
+    .split(/\r?\n/)
+    .filter((l) => /^[A-Z_0-9]+=/.test(l))
+    .map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]),
+);
+
 let echecs = 0;
 const navigateur = await chromium.launch({ executablePath: CHROME, headless: true });
 for (const largeur of LARGEURS) {
@@ -34,7 +54,21 @@ for (const largeur of LARGEURS) {
   const page = await contexte.newPage();
   const erreurs = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
+  if (LOT === 'achat') {
+    await page.goto(BASE + '/produit/samsung-split-inverter-windfree', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /Ajouter au panier/ }).first().click();
+    await page.waitForTimeout(1500);
+  }
+  let connecte = false;
   for (const [nom, chemin] of PAGES[LOT] ?? []) {
+    if (nom.startsWith('compte') && !connecte) {
+      await page.goto(BASE + '/connexion', { waitUntil: 'networkidle' });
+      await page.getByLabel(/e-mail/i).first().fill(env.DEMO_CLIENT_EMAIL);
+      await page.getByLabel(/mot de passe/i).first().fill(env.DEMO_CLIENT_MOT_DE_PASSE);
+      await page.getByRole('button', { name: /se connecter|connexion/i }).first().click();
+      await page.waitForTimeout(2500);
+      connecte = true;
+    }
     const reponse = await page.goto(BASE + chemin, { waitUntil: 'networkidle' });
     if (!reponse || reponse.status() !== 200) {
       echecs++;

@@ -40,6 +40,8 @@
 .suivi__titre {
   margin: 0;
   font-size: var(--taille-xl);
+  padding-inline-start: var(--espace-3);
+  border-inline-start: 4px solid var(--couleur-accent);
 }
 
 .suivi__numero {
@@ -198,7 +200,8 @@
   padding: var(--espace-4);
   background: var(--couleur-surface);
   border: var(--epaisseur-bordure) solid var(--couleur-bordure);
-  border-radius: var(--rayon-2);
+  border-block-start: 4px solid var(--couleur-accent);
+  border-radius: var(--rayon-1);
 
   p {
     margin: 0 0 var(--espace-3);

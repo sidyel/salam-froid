@@ -13,6 +13,8 @@ header,
 
 h1 {
   margin: 0;
+  padding-inline-start: var(--espace-3);
+  border-inline-start: 4px solid var(--couleur-accent);
   font-size: var(--taille-xl);
 }
 

@@ -13,6 +13,8 @@
 
 .page-panier__titre {
   margin: 0;
+  padding-inline-start: var(--espace-3);
+  border-inline-start: 4px solid var(--couleur-accent);
 }
 
 // Hauteur réservée : le nombre d'articles arrive après le chargement du panier, sans faire bouger la page
@@ -37,7 +39,7 @@
 }
 
 .page-panier__lignes {
-  border-block-start: var(--epaisseur-bordure) solid var(--couleur-bordure);
+  border-block-start: 3px solid var(--couleur-accent);
 }
 
 .page-panier__continuer {
@@ -59,10 +61,13 @@
 }
 
 .bloc {
+  // Blocs du côté : filet bordeaux en haut, ombre légère
   padding: var(--espace-4);
   background: var(--couleur-surface);
   border: var(--epaisseur-bordure) solid var(--couleur-bordure);
-  border-radius: var(--rayon-2);
+  border-block-start: 4px solid var(--couleur-accent);
+  border-radius: var(--rayon-1);
+  box-shadow: var(--ombre-1);
 }
 
 .bloc__titre {

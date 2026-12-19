@@ -190,6 +190,11 @@
   position: absolute;
   inset-block-start: calc(-1 * var(--espace-2));
   inset-inline-end: calc(-1 * var(--espace-2));
+
+  // Libellé « Panier » à côté de l'icône : la pastille ne doit pas le recouvrir
+  @media (min-width: pr.$ordinateur) {
+    inset-inline-end: calc(-1 * var(--espace-1));
+  }
   min-width: 1.125rem;
   padding-inline: var(--espace-1);
   font-family: var(--police-prix);

@@ -4,9 +4,17 @@
 }
 
 .auth {
+  // Fiche centrée : fond blanc, filet bordeaux en haut, ombre légère
   max-width: 26rem;
-  margin-inline: auto;
-  padding-block: var(--espace-8);
+  // Marge de page sur téléphone (la fiche ne touche pas les bords), centrée au-delà
+  width: calc(100% - 2 * var(--marge-page));
+  margin: var(--espace-8) auto;
+  padding: var(--espace-6);
+  background: var(--couleur-surface);
+  border: var(--epaisseur-bordure) solid var(--couleur-bordure);
+  border-block-start: 4px solid var(--couleur-accent);
+  border-radius: var(--rayon-1);
+  box-shadow: var(--ombre-1);
 }
 
 .auth__titre {
