@@ -1,5 +1,9 @@
 # 0021 — Boutique autonome, un serveur par boutique (E8) — remplace l'ADR 0020
 
+> **Hérité, applicable** : écrite pour `boutique-electromenager`, cette décision vaut aussi pour Salam Froid, qui est une boutique
+> autonome sur son propre serveur (voir l'ADR 0022). « Cette boutique » désigne ici Salam Froid ; ce qui touche la boutique
+> informatique et `sidyel/infra-serveur` est sans objet.
+
 Statut : **décidé**. Le propriétaire abandonne le serveur commun (ADR 0020) : les deux boutiques sont des **projets
 indépendants** et ne partagent **rien** : ni serveur, ni frontal, ni dépôt d'infrastructure, ni scripts, ni comptes
 (e-mails, médias), ni quotas. Chacune se déploie seule sur son propre serveur ; le propriétaire peut n'en lancer qu'une.

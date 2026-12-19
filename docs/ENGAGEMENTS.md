@@ -18,6 +18,33 @@ Les points à traiter avant l'ouverture sont regroupés, avec leur responsable, 
 - Frontend : `npx ng test --watch=false` **et** `npm run build` (les tests ne vérifient pas tous les gabarits).
 - Migrations : `python -I infra/scripts/verifier_migrations.py --base main`.
 
+## Salam Froid : projet indépendant (S0 à S2, 2026-12-19)
+
+Ce dépôt est **Salam Froid** (ADR 0022), issu du code de `boutique-electromenager` mais indépendant : historique neuf, mêmes
+fonctionnalités, interface cliente refaite (palette bordeaux, disposition), administration inchangée. Les phases et engagements
+ci-dessous viennent du projet d'origine ; ceux de la boutique informatique ou de `infra-serveur` sont **sans objet**.
+
+- [x] S0 — Dépôt `sidyel/salam-froid` (public), identifiants propres (projet Docker, ports, base, cookies `sf_`, Redis,
+  Cloudinary), nom « Salam Froid » (V63), rulesets de `main` (PR et CI obligatoires, sans contournement).
+- [x] S1 — Palette bordeaux, promotion en vermillon, erreurs en rouge, Bricolage Grotesque ; interface interne figée en bleu
+  (`_palette-interne.scss`) ; e-mails en bordeaux. — PR n° 1
+- [x] S2 lot 1 — Cadre : en-tête, bande de catégories bordeaux, tiroir, pied de page et bande d'appel au devis. — PR n° 2
+- [x] S2 lot 2 — Vitrine : accueil, listes, cartes produit et pack, fiche produit. — PR n° 3
+- [x] S2 lot 3 — Achat et compte : panier, commande, suivi, authentification, compte, devis. — PR n° 4
+- [ ] **CLS des pages connectées** non mesuré (limitation des tentatives de connexion déclenchée par les captures) : relancer
+  `mesure-cls.mjs /compte` après le délai.
+- [ ] **Images de démonstration** (`infra/demo/images-sources`) : filets bleus restés dans les bandeaux de démonstration (non livrés
+  en production) ; à passer au bordeaux si des captures cohérentes sont voulues.
+- [ ] Contrôle de contraste du **texte blanc sur les fonds du pied de page et de la barre supérieure** dans le guide de style
+  (`/guide-style`) : ajouté en S2, à relire avec la charte validée par le client.
+- [ ] Liste de lancement propre à Salam Froid : [exploitation/liste-de-lancement.md](exploitation/liste-de-lancement.md),
+  section « Propre à Salam Froid ».
+- [x] Quota de minutes GitHub Actions : **sans objet** ici (dépôt public, minutes gratuites). `consommation.yml` reste en place.
+- [ ] Lorsqu'une CI échoue sur un téléchargement (`wget` de Maven, `npm ci`), **relancer le contrôle** avant de chercher une
+  cause : incident vu sur la PR n° 4, sans rapport avec le code.
+- [ ] **Limitation des tentatives de connexion** : les scripts de capture qui se connectent (client de démonstration) la
+  déclenchent après quelques essais ; se connecter une fois par exécution, jamais par largeur d'écran.
+
 ## Seconde boutique : électroménager, climatisation et froid (E0, 2026-12-08)
 
 Ce dépôt est une copie de la boutique informatique. Les phases 0 à 9 ci-dessous ont été réalisées là-bas : leurs
