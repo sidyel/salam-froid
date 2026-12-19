@@ -9,12 +9,17 @@
   flex-direction: column;
   height: 100%;
   background: var(--couleur-surface);
-  border: var(--epaisseur-bordure) solid var(--couleur-bordure);
+  // Pas de cadre : une ombre légère ; au survol, un filet bordeaux se déploie en bas de la carte
+  border-block-end: 3px solid transparent;
   border-radius: var(--rayon-2);
-  transition: border-color var(--duree-rapide) var(--courbe-standard);
+  box-shadow: var(--ombre-1);
+  transition:
+    border-color var(--duree-rapide) var(--courbe-standard),
+    box-shadow var(--duree-rapide) var(--courbe-standard);
 
   &:hover {
-    border-color: var(--couleur-texte-secondaire);
+    border-block-end-color: var(--couleur-accent);
+    box-shadow: var(--ombre-2);
   }
 
   &:has(.carte__lien:focus-visible) {
@@ -25,8 +30,12 @@
 .carte__photo {
   position: relative;
   aspect-ratio: var(--ratio-photo);
-  margin: var(--espace-2);
+  // Photo pleine largeur, séparée du texte par un filet
+  margin: 0;
   background: var(--couleur-fond-photo);
+  border-block-end: var(--epaisseur-bordure) solid var(--couleur-bordure);
+  border-start-start-radius: var(--rayon-2);
+  border-start-end-radius: var(--rayon-2);
 
   img {
     object-fit: contain;
@@ -42,7 +51,7 @@
   flex: 1;
   flex-direction: column;
   gap: var(--espace-1);
-  padding: 0 var(--espace-3) var(--espace-3);
+  padding: var(--espace-3);
 }
 
 .carte__etat {
@@ -50,17 +59,15 @@
 }
 
 .carte__marque {
-  font-size: var(--taille-2xs);
+  font-size: var(--taille-xs);
   font-weight: var(--graisse-semi-gras);
-  color: var(--couleur-texte-secondaire);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: var(--couleur-accent-survol);
 }
 
 .carte__titre {
   display: -webkit-box;
   overflow: hidden;
-  font-family: var(--police-texte);
+  font-family: var(--police-titre);
   font-size: var(--taille-sm);
   font-weight: var(--graisse-semi-gras);
   line-height: var(--interligne-serre);
@@ -92,8 +99,8 @@
   grid-template-columns: fit-content(4.5rem) minmax(0, 1fr);
   gap: var(--espace-px) var(--espace-2);
   margin-block: var(--espace-1);
-  padding-block: var(--espace-2);
-  border-block: var(--epaisseur-bordure) solid var(--couleur-bordure);
+  padding-block: var(--espace-2) 0;
+  border-block-start: var(--epaisseur-bordure) dashed var(--couleur-bordure-forte);
 
   div {
     display: contents;

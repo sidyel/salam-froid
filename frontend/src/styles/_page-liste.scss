@@ -12,9 +12,14 @@
 }
 
 .entete {
+  // Bandeau de titre : fond bordeaux léger, filet bordeaux à gauche
   display: grid;
   gap: var(--espace-2);
-  margin-block: var(--espace-2) var(--espace-4);
+  margin-block: var(--espace-2) var(--espace-5);
+  padding: var(--espace-4) var(--espace-5);
+  background: var(--couleur-accent-leger);
+  border-inline-start: 4px solid var(--couleur-accent);
+  border-radius: var(--rayon-1);
 }
 
 .entete--squelette {
@@ -23,6 +28,7 @@
 
 .entete__titre {
   margin: 0;
+  color: var(--couleur-accent-survol);
   font-size: var(--taille-2xl);
   overflow-wrap: anywhere;
 
@@ -71,17 +77,21 @@
   gap: var(--espace-2);
   min-height: var(--cible-tactile);
   padding-inline: var(--espace-4);
-  border: var(--epaisseur-bordure) solid var(--couleur-bordure-forte);
-  border-radius: var(--rayon-2);
-  background: var(--couleur-surface);
+  border: var(--epaisseur-bordure) solid transparent;
+  border-radius: var(--rayon-rond);
+  background: var(--couleur-surface-alt);
   color: var(--couleur-texte);
   font-weight: var(--graisse-semi-gras);
   text-decoration: none;
   white-space: nowrap;
 
   &:hover {
-    border-color: var(--couleur-accent);
-    color: var(--couleur-accent);
+    background: var(--couleur-accent);
+    color: var(--couleur-texte-inverse);
+
+    .rayon__nombre {
+      color: inherit;
+    }
   }
 
   &[aria-current] {
@@ -102,7 +112,7 @@
   max-width: 48rem;
   margin-block-start: var(--espace-12);
   padding-block-start: var(--espace-6);
-  border-block-start: var(--epaisseur-bordure) solid var(--couleur-bordure);
+  border-block-start: 3px solid var(--couleur-accent);
   color: var(--couleur-texte-secondaire);
 
   p {
