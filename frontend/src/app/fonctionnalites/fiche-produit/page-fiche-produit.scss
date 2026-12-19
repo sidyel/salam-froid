@@ -22,6 +22,17 @@
   gap: var(--espace-4);
 }
 
+// Bloc d'achat en panneau : prix, choix et bouton réunis sous un filet bordeaux
+.produit__infos bi-bloc-achat {
+  display: block;
+  padding: var(--espace-4);
+  background: var(--couleur-surface);
+  border: var(--epaisseur-bordure) solid var(--couleur-bordure);
+  border-block-start: 4px solid var(--couleur-accent);
+  border-radius: var(--rayon-1);
+  box-shadow: var(--ombre-1);
+}
+
 .squelette-infos {
   gap: var(--espace-3);
 }
@@ -38,10 +49,8 @@
   min-height: var(--cible-tactile);
   font-size: var(--taille-sm);
   font-weight: var(--graisse-semi-gras);
-  color: var(--couleur-accent);
+  color: var(--couleur-accent-survol);
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 
   &:hover {
     text-decoration: underline;
@@ -115,7 +124,9 @@
 
 .section__titre {
   margin: 0 0 var(--espace-4);
+  padding-inline-start: var(--espace-3);
   font-size: var(--taille-xl);
+  border-inline-start: 4px solid var(--couleur-accent);
 }
 
 /* --- Caractéristiques -------------------------------------------------------------------------- */
@@ -145,9 +156,14 @@
   border-collapse: collapse;
   font-size: var(--taille-sm);
 
+  // Lignes alternées : lecture facile d'une longue liste de caractéristiques
+  tbody tr:nth-child(odd) {
+    background: var(--couleur-surface-alt);
+  }
+
   th,
   td {
-    padding: var(--espace-2) var(--espace-3) var(--espace-2) 0;
+    padding: var(--espace-2) var(--espace-3);
     text-align: start;
     vertical-align: top;
     border-block-end: var(--epaisseur-bordure) solid var(--couleur-bordure);
@@ -169,7 +185,7 @@
   padding-block-end: var(--espace-2);
   font-size: var(--taille-xs);
   font-weight: var(--graisse-semi-gras);
-  color: var(--couleur-texte);
+  color: var(--couleur-accent-survol);
   text-align: start;
   text-transform: uppercase;
   letter-spacing: 0.04em;

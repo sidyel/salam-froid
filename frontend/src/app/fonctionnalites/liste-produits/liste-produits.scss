@@ -21,8 +21,13 @@
     max-height: calc(100vh - var(--espace-8));
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-inline-end: var(--espace-2);
+    padding: var(--espace-3);
     scrollbar-width: thin;
+    // Panneau : fond blanc, filet bordeaux en haut
+    background: var(--couleur-surface);
+    border: var(--epaisseur-bordure) solid var(--couleur-bordure);
+    border-block-start: 3px solid var(--couleur-accent);
+    border-radius: var(--rayon-1);
   }
 }
 
@@ -40,6 +45,9 @@
   gap: var(--espace-4);
   min-height: var(--cible-tactile);
   margin-block-end: var(--espace-3);
+  padding-inline: var(--espace-3);
+  background: var(--couleur-surface-alt);
+  border-radius: var(--rayon-1);
 }
 
 .barre__compte {

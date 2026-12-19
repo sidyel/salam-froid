@@ -46,9 +46,11 @@ import { PrixFcfaPipe } from '../../pipes/prix-fcfa.pipe';
       display: flex;
       flex-direction: column;
       height: 100%;
-      border: var(--epaisseur-bordure) solid var(--couleur-bordure);
+      /* Comme les cartes produit : ombre légère et filet bordeaux plein (un pack est une offre groupée) */
+      border-block-end: 3px solid var(--couleur-accent);
       border-radius: var(--rayon-2);
       background: var(--couleur-surface);
+      box-shadow: var(--ombre-1);
 
       &:has(.lien:focus-visible) {
         box-shadow: var(--anneau-focus);
