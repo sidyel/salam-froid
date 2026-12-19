@@ -19,13 +19,17 @@
   justify-content: space-between;
   border-block-end: 1px solid var(--couleur-bordure);
 
+  // Ordinateur : menu en panneau (fond blanc, filet bordeaux en haut)
   @media (min-width: 48rem) {
     flex-direction: column;
     justify-content: flex-start;
+    align-self: start;
     overflow: visible;
-    border-block-end: 0;
-    border-inline-end: 1px solid var(--couleur-bordure);
-    padding-inline-end: var(--espace-4);
+    padding: var(--espace-2);
+    background: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-block-start: 4px solid var(--couleur-accent);
+    border-radius: var(--rayon-1);
   }
 
   a {
@@ -49,7 +53,8 @@
     }
 
     &.actif {
-      color: var(--couleur-accent);
+      color: var(--couleur-accent-survol);
+      background: var(--couleur-accent-leger);
       border-color: var(--couleur-accent);
     }
   }
@@ -63,6 +68,8 @@
 .espace__titre {
   margin: 0 0 var(--espace-2);
   font-size: var(--taille-2xl);
+  padding-inline-start: var(--espace-3);
+  border-inline-start: 4px solid var(--couleur-accent);
 }
 
 .espace__sous-titre,

@@ -12,6 +12,8 @@
 
 .commande__titre {
   margin: 0 0 var(--espace-4);
+  padding-inline-start: var(--espace-3);
+  border-inline-start: 4px solid var(--couleur-accent);
 }
 
 .commande__grille {
@@ -40,13 +42,17 @@
 // --- Étapes repliables ----------------------------------------------------------------------
 
 .etape {
+  // Filet vertical à gauche de chaque étape, bordeaux pour l'étape en cours (même épaisseur partout : rien ne bouge)
   background: var(--couleur-surface);
   border: var(--epaisseur-bordure) solid var(--couleur-bordure);
-  border-radius: var(--rayon-2);
+  border-inline-start: 4px solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-1);
 }
 
 .etape--ouverte {
   border-color: var(--couleur-bordure-forte);
+  border-inline-start-color: var(--couleur-accent);
+  box-shadow: var(--ombre-1);
 }
 
 .etape--attente .etape__entete {
@@ -209,7 +215,9 @@
 .recap {
   background: var(--couleur-surface);
   border: var(--epaisseur-bordure) solid var(--couleur-bordure);
-  border-radius: var(--rayon-2);
+  border-block-start: 4px solid var(--couleur-accent);
+  border-radius: var(--rayon-1);
+  box-shadow: var(--ombre-1);
 
   @media (min-width: pr.$ordinateur) {
     position: sticky;
