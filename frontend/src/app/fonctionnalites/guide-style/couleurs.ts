@@ -11,6 +11,8 @@ export const COULEURS = {
   texteSecondaire: '#5B6573',
   texte: '#1C2128',
   sombre: '#0E1116',
+  marqueSombre: '#4A1226',
+  marqueTexteSecondaire: '#E3C9D2',
   accentLeger: '#FBEFF3',
   accentDecor: '#B03A5B',
   accent: '#7A1F3D',
@@ -50,9 +52,11 @@ export const PAIRES: Paire[] = [
   { usage: 'Texte d’accent sur une surface grise', texte: 'accentSurvol', fond: 'surfaceAlt', minimum: 4.5 },
   { usage: 'Texte courant sur un encadré d’accent', texte: 'texte', fond: 'accentLeger', minimum: 4.5 },
   { usage: 'Anneau de focus sur le fond de page', texte: 'accent', fond: 'fond', minimum: 3 },
-  // Le bordeaux est trop sombre pour se détacher d'un fond sombre : l'anneau (--anneau-focus) porte un liseré blanc intérieur
-  { usage: 'Anneau de focus sur un fond sombre (liseré blanc)', texte: 'surface', fond: 'sombre', minimum: 3 },
+  // Le bordeaux est trop sombre pour se détacher d'un fond sombre : dans les zones sombres, --couleur-focus devient blanc
+  { usage: 'Anneau de focus blanc sur un fond sombre', texte: 'surface', fond: 'sombre', minimum: 3 },
   { usage: 'Décor (icône, puce) sur blanc', texte: 'accentDecor', fond: 'surface', minimum: 3 },
+  { usage: 'Texte blanc sur le bordeaux profond (barre supérieure, pied de page)', texte: 'surface', fond: 'marqueSombre', minimum: 4.5 },
+  { usage: 'Texte secondaire sur le bordeaux profond', texte: 'marqueTexteSecondaire', fond: 'marqueSombre', minimum: 4.5 },
   { usage: 'Information', texte: 'info', fond: 'infoFond', minimum: 4.5 },
   { usage: 'Reconditionné', texte: 'reconditionne', fond: 'reconditionneFond', minimum: 4.5 },
   { usage: 'En stock', texte: 'succes', fond: 'succesFond', minimum: 4.5 },

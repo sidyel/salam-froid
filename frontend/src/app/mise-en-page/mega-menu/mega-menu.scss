@@ -19,21 +19,31 @@
   font: inherit;
   font-size: var(--taille-sm);
   font-weight: var(--graisse-semi-gras);
-  color: var(--couleur-texte);
+  // Sur la bande bordeaux de l'en-tête : texte blanc (10,0:1) ; survol plus foncé avec filet blanc
+  color: var(--couleur-texte-inverse);
   text-decoration: none;
   background: none;
   border: 0;
-  border-block-end: 2px solid transparent;
+  border-block-end: 3px solid transparent;
   cursor: pointer;
 
   bi-icone {
     transition: transform var(--duree-rapide) var(--courbe-standard);
   }
 
-  &:hover,
-  &--ouverte {
+  &:hover {
+    color: var(--couleur-texte-inverse);
+    background: var(--couleur-accent-survol);
+    border-block-end-color: var(--couleur-texte-inverse);
+  }
+
+  // Entrée ouverte : onglet blanc qui se prolonge dans le panneau
+  &--ouverte,
+  &--ouverte:hover {
+    --couleur-focus: var(--couleur-accent);
     color: var(--couleur-accent);
-    border-block-end-color: var(--couleur-accent);
+    background: var(--couleur-surface);
+    border-block-end-color: var(--couleur-surface);
   }
 
   &--ouverte bi-icone {
@@ -43,12 +53,13 @@
 
 /* Panneau sous toute la largeur de l'en-tête */
 .panneau {
+  --couleur-focus: var(--couleur-accent); // fond blanc : le focus redevient bordeaux
   position: absolute;
   inset-inline: 0;
   inset-block-start: 100%;
   z-index: var(--z-panneau);
   background: var(--couleur-surface);
-  border-block: var(--epaisseur-bordure) solid var(--couleur-bordure);
+  border-block-end: var(--epaisseur-bordure) solid var(--couleur-bordure);
   box-shadow: var(--ombre-2);
 }
 
