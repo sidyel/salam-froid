@@ -1,5 +1,8 @@
 # 0020 — Serveur commun aux deux boutiques (E8)
 
+> **Hérité, sans objet pour Salam Froid** : décision du projet d'origine (`boutique-electromenager`), abandonnée avant même la
+> création de ce dépôt. Conservée pour l'historique. Voir l'ADR 0022.
+
 Statut : **REMPLACÉE par l'ADR 0021** (serveur commun abandonné : les deux boutiques sont des projets indépendants). Conservée
 pour l'historique ; ce qui reste valable est repris dans l'ADR 0021. Ancien statut : décidé (plan validé par le propriétaire). Préparation locale seulement : aucune action sur un serveur,
 aucun achat, aucune inscription, **rien de modifié dans la boutique informatique** (les changements qui la touchent sont
